@@ -1,0 +1,166 @@
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-accent-2, #011f42);
+      color: rgba(255,255,255,0.75);
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      padding: 4rem 2rem 2rem;
+    }
+    #footer .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    #footer .footer-brand [data-lpb-logo] {
+      display: block;
+      margin-bottom: 1rem;
+    }
+    #footer .footer-brand p {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.6);
+      margin: 0;
+      max-width: 240px;
+    }
+    #footer .footer-brand .footer-contact-block {
+      margin-top: 1.25rem;
+    }
+    #footer .footer-brand .footer-contact-block a {
+      display: block;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      line-height: 1.8;
+    }
+    #footer .footer-brand .footer-contact-block a:hover {
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-col h4 {
+      font-family: var(--font-display, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent, #dd5802);
+      margin: 0 0 1rem;
+    }
+    #footer .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    #footer .footer-col ul li a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-col ul li a:hover {
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 2rem;
+    }
+    #footer .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      margin: 0;
+      line-height: 1.6;
+    }
+    #footer .footer-bottom .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    #footer .footer-bottom .footer-legal span {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    @media (max-width: 900px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+    @media (max-width: 540px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy">
+        <p>AI-powered signal intelligence for industrial machines. Detect faults before failure. Cut downtime. Extend asset life.</p>
+        <div class="footer-contact-block">
+          <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#platform-overview">Overview</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#fault-detection">Fault Detection</a></li>
+          <li><a href="#platform-capabilities">Capabilities</a></li>
+          <li><a href="#why-signate">Why SignaTE</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#who-its-for">Who It's For</a></li>
+          <li><a href="#roi-savings">ROI &amp; Savings</a></li>
+          <li><a href="#tata-elxsi-heritage">Our Heritage</a></li>
+          <li><a href="#problem">The Problem</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="#free-health-check">Free Health Check</a></li>
+          <li><a href="#pilot-programme">90-Day Pilot</a></li>
+          <li><a href="#conversion-cta">Request a Demo</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 SignaTE by Tata Elxsi. All rights reserved. A product of Tata Elxsi Limited.</p>
+      <div class="footer-legal">
+        <span>Products &amp; Engineering, Tata Elxsi</span>
+      </div>
+    </div>
+  </div>
+</footer>
