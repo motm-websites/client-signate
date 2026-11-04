@@ -39,31 +39,92 @@
     #nav .nav-desktop {
       display: flex;
       align-items: center;
-      gap: 0;
+      gap: 0.25rem;
       flex: 1;
       justify-content: center;
-      overflow: hidden;
     }
-    #nav .nav-desktop a {
-      font-size: 0.72rem;
+    #nav .nav-desktop > a,
+    #nav .nav-group-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--brand-fg, #000000);
       text-decoration: none;
-      padding: 0.35rem 0.55rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem 0.85rem;
       border-radius: 4px;
       white-space: nowrap;
       transition: color 0.2s ease, background 0.2s ease;
       opacity: 0.75;
     }
-    #nav .nav-desktop a:hover,
-    #nav .nav-desktop a.nav-active {
+    #nav .nav-desktop > a:hover,
+    #nav .nav-desktop > a.nav-active,
+    #nav .nav-group-toggle:hover,
+    #nav .nav-group-toggle.nav-active,
+    #nav .nav-group.open .nav-group-toggle {
       color: var(--brand-accent, #dd5802);
       opacity: 1;
       background: rgba(221,88,2,0.07);
     }
+    #nav .nav-group-toggle svg {
+      transition: transform 0.2s ease;
+    }
+    #nav .nav-group:hover .nav-group-toggle svg,
+    #nav .nav-group.open .nav-group-toggle svg {
+      transform: rotate(180deg);
+    }
+    #nav .nav-group {
+      position: relative;
+    }
+    #nav .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      padding: 0.5rem;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(1,31,66,0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    #nav .nav-group:hover .nav-dropdown,
+    #nav .nav-group.open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav .nav-dropdown a {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      padding: 0.6rem 0.75rem;
+      border-radius: 4px;
+      opacity: 0.8;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav .nav-dropdown a:hover,
+    #nav .nav-dropdown a.nav-active {
+      color: var(--brand-accent, #dd5802);
+      background: rgba(221,88,2,0.07);
+      opacity: 1;
+    }
     #nav .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
       flex-shrink: 0;
       margin-left: 1rem;
     }
@@ -80,13 +141,24 @@
       text-transform: uppercase;
       text-decoration: none;
       padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
       border-radius: 4px;
       white-space: nowrap;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
     #nav .nav-cta a:hover {
       background: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
       transform: translateY(-1px);
+    }
+    #nav .nav-cta a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-cta a.nav-cta-secondary:hover {
+      background: var(--brand-accent-2, #011f42);
+      color: #ffffff;
     }
     #nav .nav-hamburger {
       display: none;
@@ -135,16 +207,22 @@
     #nav.nav-open .nav-mobile-panel {
       max-height: 85vh;
     }
+    #nav .nav-mobile-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent, #dd5802);
+      padding: 1rem 2rem 0.35rem;
+    }
     #nav .nav-mobile-panel a {
       display: block;
       font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
       color: var(--brand-fg, #000000);
       text-decoration: none;
-      padding: 0.85rem 2rem;
+      padding: 0.7rem 2rem;
       border-bottom: 1px solid rgba(0,0,0,0.05);
       transition: color 0.2s ease, background 0.2s ease;
       opacity: 0.8;
@@ -155,10 +233,14 @@
       background: rgba(221,88,2,0.05);
       opacity: 1;
     }
-    #nav .nav-mobile-panel .nav-mobile-cta {
-      margin: 1rem 2rem 1.5rem;
-      display: inline-flex;
-      align-items: center;
+    #nav .nav-mobile-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.25rem 2rem 1.5rem;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a {
+      display: flex;
       justify-content: center;
       background: var(--brand-accent, #dd5802);
       color: #ffffff;
@@ -166,15 +248,15 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      text-decoration: none;
       padding: 0.75rem 1.5rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
       border-radius: 4px;
-      border-bottom: none;
-      transition: background 0.2s ease;
-    }
-    #nav .nav-mobile-panel .nav-mobile-cta:hover {
-      background: var(--brand-accent-2, #011f42);
       opacity: 1;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
     }
 
     @media (max-width: 1100px) {
@@ -199,23 +281,37 @@
     </a>
 
     <div class="nav-desktop" role="navigation" aria-label="Main navigation">
-      <a href="#problem">The Problem</a>
-      <a href="#platform-overview">The Platform</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#fault-detection">Fault Detection</a>
-      <a href="#why-signate">Why SignaTE</a>
-      <a href="#platform-capabilities">Capabilities</a>
-      <a href="#industries">Industries</a>
-      <a href="#roi-savings">ROI &amp; Savings</a>
-      <a href="#free-health-check">Free Health Check</a>
-      <a href="#pilot-programme">90-Day Pilot</a>
-      <a href="#tata-elxsi-heritage">Our Heritage</a>
-      <a href="#who-its-for">Who It's For</a>
-      <a href="#conversion-cta">Get Started</a>
-      <a href="#contact">Contact</a>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-platform">Platform <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-platform">
+          <a href="#platform-overview">Platform Overview</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#fault-detection">Fault Detection</a>
+          <a href="#platform-capabilities">Capabilities</a>
+          <a href="#why-signate">Why SignaTE</a>
+          <a href="#problem">The Problem</a>
+          <a href="#pilot-programme">90-Day Pilot</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-industries">Industries <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-industries">
+          <a href="#industries">Industries We Serve</a>
+          <a href="#who-its-for">Who It's For</a>
+        </div>
+      </div>
+      <a href="#roi-savings">ROI Calculator</a>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-about">About Us <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-about">
+          <a href="#tata-elxsi-heritage">Our Heritage</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
     </div>
 
     <div class="nav-cta">
+      <a href="#conversion-cta" class="nav-cta-secondary">Book a Demo</a>
       <a href="#free-health-check">Free Health Check</a>
     </div>
 
@@ -227,21 +323,26 @@
   </div>
 
   <div class="nav-mobile-panel" id="nav-mobile-panel" role="navigation" aria-label="Mobile navigation">
-    <a href="#problem">The Problem</a>
-    <a href="#platform-overview">The Platform</a>
+    <div class="nav-mobile-label">Platform</div>
+    <a href="#platform-overview">Platform Overview</a>
     <a href="#how-it-works">How It Works</a>
     <a href="#fault-detection">Fault Detection</a>
-    <a href="#why-signate">Why SignaTE</a>
     <a href="#platform-capabilities">Capabilities</a>
-    <a href="#industries">Industries</a>
-    <a href="#roi-savings">ROI &amp; Savings</a>
-    <a href="#free-health-check">Free Health Check</a>
+    <a href="#why-signate">Why SignaTE</a>
+    <a href="#problem">The Problem</a>
     <a href="#pilot-programme">90-Day Pilot</a>
-    <a href="#tata-elxsi-heritage">Our Heritage</a>
+    <div class="nav-mobile-label">Industries</div>
+    <a href="#industries">Industries We Serve</a>
     <a href="#who-its-for">Who It's For</a>
-    <a href="#conversion-cta">Get Started</a>
+    <div class="nav-mobile-label">ROI</div>
+    <a href="#roi-savings">ROI Calculator</a>
+    <div class="nav-mobile-label">About Us</div>
+    <a href="#tata-elxsi-heritage">Our Heritage</a>
     <a href="#contact">Contact</a>
-    <a href="#free-health-check" class="nav-mobile-cta">Free Health Check</a>
+    <div class="nav-mobile-ctas">
+      <a href="#free-health-check">Free Health Check</a>
+      <a href="#conversion-cta" class="nav-cta-secondary">Book a Demo</a>
+    </div>
   </div>
 
   <script>
@@ -250,6 +351,7 @@
         var nav = document.getElementById('nav');
         var hamburger = nav ? nav.querySelector('.nav-hamburger') : null;
         var panel = document.getElementById('nav-mobile-panel');
+        var groups = nav ? nav.querySelectorAll('.nav-group') : [];
 
         if (nav) {
           window.addEventListener('scroll', function () {
@@ -274,6 +376,42 @@
             }
           });
         }
+
+        // Desktop dropdowns: hover opens them via CSS; click and keyboard use the toggle button.
+        function closeGroups(except) {
+          groups.forEach(function (g) {
+            if (g === except) return;
+            g.classList.remove('open');
+            g.querySelector('.nav-group-toggle').setAttribute('aria-expanded', 'false');
+          });
+        }
+        groups.forEach(function (group) {
+          var toggle = group.querySelector('.nav-group-toggle');
+          toggle.addEventListener('click', function () {
+            var isOpen = group.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            closeGroups(group);
+          });
+          group.addEventListener('focusout', function (e) {
+            if (!group.contains(e.relatedTarget)) closeGroups();
+          });
+          group.querySelectorAll('.nav-dropdown a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              closeGroups();
+              link.blur();
+            });
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (nav && !nav.contains(e.target)) closeGroups();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            var openGroup = nav ? nav.querySelector('.nav-group.open') : null;
+            closeGroups();
+            if (openGroup) openGroup.querySelector('.nav-group-toggle').focus();
+          }
+        });
 
         var allLinks = nav ? nav.querySelectorAll('a[href^="#"]') : [];
         function setActive() {
@@ -301,6 +439,9 @@
               link.classList.remove('nav-active');
             }
           });
+          groups.forEach(function (g) {
+            g.querySelector('.nav-group-toggle').classList.toggle('nav-active', !!g.querySelector('.nav-dropdown a.nav-active'));
+          });
         }
 
         window.addEventListener('scroll', setActive, { passive: true });
@@ -312,7 +453,9 @@
             var target = document.getElementById(targetId);
             if (target) {
               e.preventDefault();
-              var navHeight = nav ? nav.offsetHeight : 64;
+              // Bar height only, so an open mobile panel doesn't shorten the scroll.
+              var bar = nav ? nav.querySelector('.nav-inner') : null;
+              var navHeight = bar ? bar.offsetHeight : 64;
               var top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
               window.scrollTo({ top: top, behavior: 'smooth' });
             }
