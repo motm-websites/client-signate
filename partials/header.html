@@ -36,6 +36,13 @@
     #nav .nav-logo [data-lpb-logo] {
       display: block;
     }
+    /* logo file has ~20% built-in padding, so 58px shows the mark at a readable size in the 64px bar */
+    #nav .nav-logo img {
+      height: 58px;
+      width: auto;
+      display: block;
+      margin-left: -0.6rem;
+    }
     #nav .nav-desktop {
       display: flex;
       align-items: center;
@@ -277,7 +284,7 @@
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="SignaTE home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo">
     </a>
 
     <div class="nav-desktop" role="navigation" aria-label="Main navigation">

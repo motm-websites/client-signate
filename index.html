@@ -268,7 +268,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
 .page-hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('assets/Hero-image.webp');
+  background-image: url('assets/signate-hero-motor-intelligence.webp');
   background-size: cover;
   background-position: center 40%;
 }
@@ -1729,6 +1729,13 @@ p { line-height: 1.7; color: var(--text-secondary); }
     #nav .nav-logo [data-lpb-logo] {
       display: block;
     }
+    /* logo file has ~20% built-in padding, so 58px shows the mark at a readable size in the 64px bar */
+    #nav .nav-logo img {
+      height: 58px;
+      width: auto;
+      display: block;
+      margin-left: -0.6rem;
+    }
     #nav .nav-desktop {
       display: flex;
       align-items: center;
@@ -1970,7 +1977,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="SignaTE home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo">
     </a>
 
     <div class="nav-desktop" role="navigation" aria-label="Main navigation">
@@ -2263,7 +2270,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
       </div>
       <div class="split-band reveal">
         <div class="split-image-col">
-          <img src="assets/platform-dashboard-overview.webp" alt="Engineer reviewing motor health dashboard on tablet in industrial motor control room" loading="lazy">
+          <img src="assets/SignaTE-Motor-Intelligence-Platform.webp" alt="Engineer checking a motor health score on a tablet, linked to a SignaTE sensor in the motor control panel" loading="lazy">
         </div>
         <div class="split-content-col">
           <p>SignaTE is a continuous condition monitoring and motor intelligence platform built on Electrical Signature Analysis (ESA) and Motor Current Signature Analysis (MCSA), combined with edge computing and AI. It monitors every connected motor around the clock, delivering real-time health scores, fault alerts and degradation curves to a single fleet-scale dashboard.</p>
@@ -2292,7 +2299,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
       </div>
       <div class="steps-layout">
         <div class="steps-image reveal">
-          <img src="assets/ct-clamp-installation.webp" alt="Field engineer installing CT clamp sensor at motor control panel outside switchgear" loading="lazy">
+          <img src="assets/From-Installation-to-First-Health-Report-in-7-Days.webp" alt="Engineer fitting a CT clamp in a control panel, with the four steps from installation on day 0 to a health report on day 7" loading="lazy">
         </div>
         <div class="steps-list reveal-stagger">
           <div class="step-item">
@@ -2693,7 +2700,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
           </div>
         </div>
         <div class="offer-image reveal">
-          <img src="assets/health-check-report.webp" alt="Engineer holding motor health report at industrial motor control panel" loading="lazy">
+          <img src="assets/Free-72-Hour-Motor-Health-Check.webp" alt="SignaTE fleet dashboard showing health scores for each motor in a hot strip mill" loading="lazy">
         </div>
       </div>
     </div>
@@ -2798,7 +2805,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
           </div>
         </div>
         <div class="heritage-image reveal">
-          <img src="assets/tata-elxsi-engineering.webp" alt="Engineering team reviewing industrial product design schematics in modern studio" loading="lazy">
+          <img src="assets/Built-by-Tata-Elxsi.webp" alt="Tata Elxsi engineers reviewing a motor design next to the SignaTE sensor, with IP66, -10 to +60°C, IEC 61000-4 and ATEX Zone 2 ratings" loading="lazy">
         </div>
       </div>
     </div>
@@ -3009,10 +3016,22 @@ p { line-height: 1.7; color: var(--text-secondary); }
 <footer id="footer">
   <style>
     #footer {
-      background: var(--brand-accent-2, #011f42);
-      color: rgba(255,255,255,0.75);
+      position: relative;
+      background: #ffffff;
+      color: var(--text-secondary, #4a5568);
       font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
-      padding: 4rem 2rem 2rem;
+      padding: 4.5rem 2rem 2rem;
+      border-top: 1px solid rgba(1,31,66,0.08);
+    }
+    /* brand accent line across the top of the footer */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #dd5802) 0%, var(--brand-accent, #dd5802) 30%, var(--brand-accent-2, #011f42) 100%);
     }
     #footer .footer-inner {
       max-width: 1400px;
@@ -3020,44 +3039,74 @@ p { line-height: 1.7; color: var(--text-secondary); }
     }
     #footer .footer-top {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
       gap: 3rem;
       padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(1,31,66,0.1);
     }
-    #footer .footer-brand [data-lpb-logo] {
+    #footer .footer-logo {
+      display: inline-block;
+      margin: -0.5rem 0 0.75rem -0.6rem;
+    }
+    #footer .footer-logo img {
+      height: 72px;
+      width: auto;
       display: block;
-      margin-bottom: 1rem;
     }
     #footer .footer-brand p {
-      font-size: 0.82rem;
-      line-height: 1.65;
-      color: rgba(255,255,255,0.6);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #4a5568);
       margin: 0;
-      max-width: 240px;
+      max-width: 300px;
     }
     #footer .footer-brand .footer-contact-block {
-      margin-top: 1.25rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(1,31,66,0.08);
+      max-width: 300px;
     }
     #footer .footer-brand .footer-contact-block a {
-      display: block;
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.65);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
       text-decoration: none;
       transition: color 0.2s ease;
-      line-height: 1.8;
+    }
+    #footer .footer-brand .footer-contact-block a svg {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgba(221,88,2,0.1);
+      color: var(--brand-accent, #dd5802);
     }
     #footer .footer-brand .footer-contact-block a:hover {
       color: var(--brand-accent, #dd5802);
     }
     #footer .footer-col h4 {
       font-family: var(--font-display, 'Open Sans', system-ui, sans-serif);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--brand-accent, #dd5802);
-      margin: 0 0 1rem;
+      color: var(--brand-accent-2, #011f42);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      position: relative;
+    }
+    #footer .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      height: 2px;
+      background: var(--brand-accent, #dd5802);
     }
     #footer .footer-col ul {
       list-style: none;
@@ -3065,17 +3114,18 @@ p { line-height: 1.7; color: var(--text-secondary); }
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.65rem;
     }
     #footer .footer-col ul li a {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.65);
+      font-size: 0.875rem;
+      color: var(--text-secondary, #4a5568);
       text-decoration: none;
       line-height: 1.4;
-      transition: color 0.2s ease;
+      transition: color 0.2s ease, padding-left 0.2s ease;
     }
     #footer .footer-col ul li a:hover {
       color: var(--brand-accent, #dd5802);
+      padding-left: 4px;
     }
     #footer .footer-bottom {
       display: flex;
@@ -3083,11 +3133,11 @@ p { line-height: 1.7; color: var(--text-secondary); }
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
-      padding-top: 2rem;
+      padding-top: 1.75rem;
     }
     #footer .footer-bottom p {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      color: var(--text-muted, #718096);
       margin: 0;
       line-height: 1.6;
     }
@@ -3097,17 +3147,24 @@ p { line-height: 1.7; color: var(--text-secondary); }
       gap: 1.5rem;
     }
     #footer .footer-bottom .footer-legal span {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.35);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
     }
 
     @media (max-width: 900px) {
       #footer .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem 2rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
       }
     }
     @media (max-width: 540px) {
+      #footer {
+        padding: 3.5rem 1.5rem 2rem;
+      }
       #footer .footer-top {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -3123,10 +3180,12 @@ p { line-height: 1.7; color: var(--text-secondary); }
     <div class="footer-top">
 
       <div class="footer-brand">
-        <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy">
+        <a href="/" class="footer-logo" aria-label="SignaTE home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" loading="lazy">
+        </a>
         <p>AI-powered signal intelligence for industrial machines. Detect faults before failure. Cut downtime. Extend asset life.</p>
         <div class="footer-contact-block">
-          <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>
+          <a href="mailto:products@tataelxsi.co.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>products@tataelxsi.co.in</a>
         </div>
       </div>
 
