@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiln, Mill &amp; Conveyor Motor Monitoring for Cement and Mining | SignaTE</title>
+<meta name="description" content="Continuous health monitoring for ball mill drives, kiln drives, crushers and conveyors in dusty, high-temperature sites. ESA fault detection with a cement and mining ROI calculator.">
+<meta property="og:title" content="Kiln, Mill &amp; Conveyor Motor Monitoring for Cement and Mining | SignaTE">
+<meta property="og:description" content="Continuous health monitoring for ball mill drives, kiln drives, crushers and conveyors in dusty, high-temperature sites. ESA fault detection with a cement and mining ROI calculator.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#dd5802">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23dd5802'/><rect x='8' y='10' width='16' height='3' rx='1.5' fill='white'/><rect x='8' y='15' width='11' height='3' rx='1.5' fill='white'/><rect x='8' y='20' width='14' height='3' rx='1.5' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does dust affect the measurement?","acceptedAnswer":{"@type":"Answer","text":"No. The CT clamp sits at the motor control panel, usually in an electrical room, so dust on the motor doesn't affect it."}},{"@type":"Question","name":"Can it cover remote conveyors and crushers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The edge device connects through its embedded 4G SIM and needs no site network, which suits remote or spread-out equipment."}},{"@type":"Question","name":"How many motors can we start with?","acceptedAnswer":{"@type":"Answer","text":"The Free 72-Hour Motor Health Check covers up to 5 critical motors. The 90-Day Pilot can cover a larger set."}},{"@type":"Question","name":"What does the maintenance team receive?","acceptedAnswer":{"@type":"Answer","text":"Mobile and email alerts with the fault type, severity trend and recommended maintenance window, plus a monthly executive PDF report."}}]}</script>
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    #nav.scrolled {
+      box-shadow: 0 2px 24px rgba(0,0,0,0.10);
+    }
+    #nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: calc(var(--container-max, 1240px) + 2 * var(--gutter, 2rem));
+      margin: 0 auto;
+      padding: 0 var(--gutter, 2rem);
+      height: 64px;
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brand-fg, #000000);
+      letter-spacing: -0.01em;
+    }
+    #nav .nav-logo [data-lpb-logo] {
+      display: block;
+    }
+    /* logo file has ~20% built-in padding, so 58px shows the mark at a readable size in the 64px bar */
+    #nav .nav-logo img {
+      height: 58px;
+      width: auto;
+      display: block;
+      margin-left: -0.6rem;
+    }
+    #nav .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex: 1;
+      justify-content: center;
+    }
+    #nav .nav-desktop > a,
+    #nav .nav-group-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem 0.85rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+      opacity: 0.75;
+    }
+    #nav .nav-desktop > a:hover,
+    #nav .nav-desktop > a.nav-active,
+    #nav .nav-group-toggle:hover,
+    #nav .nav-group-toggle.nav-active,
+    #nav .nav-group.open .nav-group-toggle {
+      color: var(--brand-accent, #dd5802);
+      opacity: 1;
+      background: rgba(221,88,2,0.07);
+    }
+    #nav .nav-group-toggle svg {
+      transition: transform 0.2s ease;
+    }
+    #nav .nav-group:hover .nav-group-toggle svg,
+    #nav .nav-group.open .nav-group-toggle svg {
+      transform: rotate(180deg);
+    }
+    #nav .nav-group {
+      position: relative;
+    }
+    #nav .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 250px;
+      padding: 0.5rem;
+      background: var(--brand-bg, #ffffff);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(1,31,66,0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    #nav .nav-group:hover .nav-dropdown,
+    #nav .nav-group.open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #nav .nav-dropdown a {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      padding: 0.6rem 0.75rem;
+      border-radius: 4px;
+      opacity: 0.8;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav .nav-dropdown a:hover,
+    #nav .nav-dropdown a.nav-active {
+      color: var(--brand-accent, #dd5802);
+      background: rgba(221,88,2,0.07);
+      opacity: 1;
+    }
+    #nav .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    #nav .nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-accent, #dd5802);
+      color: #ffffff;
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    #nav .nav-cta a:hover {
+      background: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+      transform: translateY(-1px);
+    }
+    #nav .nav-cta a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-cta a.nav-cta-secondary:hover {
+      background: var(--brand-accent-2, #011f42);
+      color: #ffffff;
+    }
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #000000);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav.nav-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav .nav-mobile-panel {
+      display: none;
+      flex-direction: column;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid rgba(0,0,0,0.08);
+      max-height: 0;
+      overflow: hidden;
+      overflow-y: auto;
+      transition: max-height 0.35s ease;
+    }
+    #nav.nav-open .nav-mobile-panel {
+      max-height: 85vh;
+    }
+    #nav .nav-m-group {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    #nav .nav-m-group summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem var(--gutter, 2rem);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-m-group summary::-webkit-details-marker { display: none; }
+    #nav .nav-m-group summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--brand-accent, #dd5802);
+    }
+    #nav .nav-m-group[open] summary::after { content: '\2212'; }
+    #nav .nav-m-group[open] summary { color: var(--brand-accent, #dd5802); }
+    #nav .nav-mobile-panel .nav-m-group a { padding-left: calc(var(--gutter, 2rem) + 0.75rem); }
+    #nav .nav-mobile-panel a {
+      display: block;
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brand-fg, #000000);
+      text-decoration: none;
+      padding: 0.7rem var(--gutter, 2rem);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: color 0.2s ease, background 0.2s ease;
+      opacity: 0.8;
+    }
+    #nav .nav-mobile-panel a:hover,
+    #nav .nav-mobile-panel a.nav-active {
+      color: var(--brand-accent, #dd5802);
+      background: rgba(221,88,2,0.05);
+      opacity: 1;
+    }
+    #nav .nav-mobile-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.25rem var(--gutter, 2rem) 1.5rem;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a {
+      display: flex;
+      justify-content: center;
+      background: var(--brand-accent, #dd5802);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      border: 1.5px solid var(--brand-accent, #dd5802);
+      border-radius: 4px;
+      opacity: 1;
+    }
+    #nav .nav-mobile-panel .nav-mobile-ctas a.nav-cta-secondary {
+      background: transparent;
+      color: var(--brand-accent-2, #011f42);
+      border-color: var(--brand-accent-2, #011f42);
+    }
+
+    @media (max-width: 1100px) {
+      #nav .nav-desktop {
+        display: none;
+      }
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+      #nav .nav-mobile-panel {
+        display: flex;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="SignaTE home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo">
+    </a>
+
+    <div class="nav-desktop" role="navigation" aria-label="Main navigation">
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-platform">Platform <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-platform">
+          <a href="/platform/">Platform Overview</a>
+          <a href="/platform/#how-it-works">How It Works</a>
+          <a href="/platform/#fault-detection">Fault Detection</a>
+          <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+          <a href="/platform/#pilot-programme">90-Day Pilot</a>
+          <a href="/platform/#who-its-for">Who It's For</a>
+          <a href="/#tata-elxsi-heritage">Built by Tata Elxsi</a>
+          <a href="/#contact">Contact</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-industries">Industries <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-industries">
+          <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+          <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+          <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+          <a href="/industries/power-energy/">Power &amp; Energy</a>
+          <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+          <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+          <a href="/industries/">All Industries</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-roi">ROI Calculator <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-roi">
+          <a href="/industries/steel-metals/#roi-calculator">Steel &amp; Metals ROI Calculator</a>
+          <a href="/industries/oil-gas/#roi-calculator">Oil &amp; Gas ROI Calculator</a>
+          <a href="/industries/chemicals/#roi-calculator">Chemicals ROI Calculator</a>
+          <a href="/industries/power-energy/#roi-calculator">Power &amp; Energy ROI Calculator</a>
+          <a href="/industries/cement-mining/#roi-calculator">Cement &amp; Mining ROI Calculator</a>
+          <a href="/industries/water-wastewater/#roi-calculator">Water &amp; Wastewater ROI Calculator</a>
+          <a href="/roi-calculator/">All ROI Calculators</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-resources">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-resources">
+          <a href="/resources/">All Resources</a>
+          <a href="/resources/blogs/">Blogs</a>
+          <a href="/resources/white-papers/">White Papers</a>
+          <a href="/resources/benchmark-reports/">Benchmark Reports</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-cta">
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
+      <a href="/#free-health-check">Free Health Check</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" role="navigation" aria-label="Mobile navigation">
+    <details class="nav-m-group">
+      <summary>Platform</summary>
+      <a href="/platform/">Platform Overview</a>
+      <a href="/platform/#how-it-works">How It Works</a>
+      <a href="/platform/#fault-detection">Fault Detection</a>
+      <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+      <a href="/platform/#pilot-programme">90-Day Pilot</a>
+      <a href="/platform/#who-its-for">Who It's For</a>
+      <a href="/#tata-elxsi-heritage">Built by Tata Elxsi</a>
+      <a href="/#contact">Contact</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Industries</summary>
+      <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+      <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+      <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+      <a href="/industries/power-energy/">Power &amp; Energy</a>
+      <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+      <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+      <a href="/industries/">All Industries</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>ROI Calculator</summary>
+      <a href="/industries/steel-metals/#roi-calculator">Steel &amp; Metals ROI Calculator</a>
+      <a href="/industries/oil-gas/#roi-calculator">Oil &amp; Gas ROI Calculator</a>
+      <a href="/industries/chemicals/#roi-calculator">Chemicals ROI Calculator</a>
+      <a href="/industries/power-energy/#roi-calculator">Power &amp; Energy ROI Calculator</a>
+      <a href="/industries/cement-mining/#roi-calculator">Cement &amp; Mining ROI Calculator</a>
+      <a href="/industries/water-wastewater/#roi-calculator">Water &amp; Wastewater ROI Calculator</a>
+      <a href="/roi-calculator/">All ROI Calculators</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Resources</summary>
+      <a href="/resources/">All Resources</a>
+      <a href="/resources/blogs/">Blogs</a>
+      <a href="/resources/white-papers/">White Papers</a>
+      <a href="/resources/benchmark-reports/">Benchmark Reports</a>
+    </details>
+    <div class="nav-mobile-ctas">
+      <a href="/#free-health-check">Free Health Check</a>
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        if (!nav) return;
+        var hamburger = nav.querySelector('.nav-hamburger');
+        var panel = document.getElementById('nav-mobile-panel');
+        var groups = nav.querySelectorAll('.nav-group');
+
+        window.addEventListener('scroll', function () {
+          nav.classList.toggle('scrolled', window.scrollY > 10);
+        }, { passive: true });
+
+        if (hamburger && panel) {
+          hamburger.addEventListener('click', function () {
+            var isOpen = nav.classList.toggle('nav-open');
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+          panel.addEventListener('click', function (e) {
+            if (e.target && e.target.tagName === 'A') {
+              nav.classList.remove('nav-open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        // Desktop dropdowns: hover opens them via CSS; click and keyboard use the toggle button.
+        function closeGroups(except) {
+          groups.forEach(function (g) {
+            if (g === except) return;
+            g.classList.remove('open');
+            g.querySelector('.nav-group-toggle').setAttribute('aria-expanded', 'false');
+          });
+        }
+        groups.forEach(function (group) {
+          var toggle = group.querySelector('.nav-group-toggle');
+          toggle.addEventListener('click', function () {
+            var isOpen = group.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            closeGroups(group);
+          });
+          group.addEventListener('focusout', function (e) {
+            if (!group.contains(e.relatedTarget)) closeGroups();
+          });
+          group.querySelectorAll('.nav-dropdown a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              closeGroups();
+              link.blur();
+            });
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!nav.contains(e.target)) closeGroups();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            var openGroup = nav.querySelector('.nav-group.open');
+            closeGroups();
+            if (openGroup) openGroup.querySelector('.nav-group-toggle').focus();
+          }
+        });
+
+        // Highlight the link and the menu group for the page being viewed.
+        var path = location.pathname.replace(/index\.html$/, '');
+        nav.querySelectorAll('.nav-dropdown a, .nav-m-group a').forEach(function (a) {
+          var u = new URL(a.getAttribute('href'), location.href);
+          if (path !== '/' && u.pathname === path && !u.hash) a.classList.add('nav-active');
+        });
+        groups.forEach(function (g) {
+          var hit = Array.prototype.some.call(g.querySelectorAll('.nav-dropdown a'), function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            return u.pathname !== '/' && !u.hash && path.indexOf(u.pathname) === 0;
+          });
+          g.querySelector('.nav-group-toggle').classList.toggle('nav-active', hit);
+        });
+      } catch (err) {}
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<main id="main" tabindex="-1">
+  <section class="page-hero page-hero--sub" aria-label="Cement &amp; Mining">
+    <div class="page-hero-bg" role="presentation" aria-hidden="true" style="background-image:url('/assets/health-check-report.webp')"></div>
+    <div class="page-hero-scrim" aria-hidden="true"></div>
+    <div class="page-hero-content">
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/industries/">Industries</a><span aria-hidden="true">/</span><span aria-current="page">Cement &amp; Mining</span></nav>
+          <span class="page-hero-kicker">Cement &amp; Mining</span>
+          <h1>See Motor Faults Through the Dust and Heat</h1>
+          <p class="hero-lede">Dust and heat make kilns, mills and crushers hard to inspect, and vibration sensors are hard to keep reliable there. SignaTE monitors these motors from the panel, whatever the conditions on the floor.</p>
+          <div class="page-hero-actions">
+            <a href="#roi-calculator" class="btn btn-primary btn-lg">Calculate Your ROI</a>
+            <a href="/?msg=I'd%20like%20to%20book%20a%20Free%2072-Hour%20Motor%20Health%20Check%20for%20our%20Cement%20%26%20Mining%20plant.#contact" class="btn btn-outline-white btn-lg">Book a Free Motor Health Check</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="critical-assets" class="section-pad bg-panel">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Critical Motor Assets</span>
+        <h2 class="section-heading">The Motors That Matter Most in Cement &amp; Mining</h2>
+        <div class="section-divider"></div>
+        <p class="section-lede">Motors in harsh environments where one stop can idle the whole process.</p>
+      </div>
+      <div class="card-grid reveal-stagger">
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 12h5M6 7V5h7v2M6 17v2h7v-2"/></svg></div><h3>Ball Mill Drives</h3><p>High-power grinding drives that run for long continuous campaigns.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 12h5M6 7V5h7v2M6 17v2h7v-2"/></svg></div><h3>Kiln Drives</h3><p>An unplanned kiln stop means a long, costly restart.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 12h5M6 7V5h7v2M6 17v2h7v-2"/></svg></div><h3>Conveyor Motors</h3><p>Long conveyor runs where one motor can stop the material flow.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 12h5M6 7V5h7v2M6 17v2h7v-2"/></svg></div><h3>Crusher Drives</h3><p>Severe shock loading at the start of the process.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="failure-modes" class="section-pad bg-canvas">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Failure Modes</span>
+        <h2 class="section-heading">Common Ways These Motors Fail</h2>
+        <div class="section-divider"></div>
+        <p class="section-lede">Most of these faults develop gradually, which gives your team a window to act if someone is watching.</p>
+      </div>
+      <div class="card-grid reveal-stagger">
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Bearing degradation</h3><p>Abrasive dust gets past seals and wears bearings quickly.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Rotor faults</h3><p>Heavy starts on loaded mills and crushers stress rotor bars.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Winding insulation failure</h3><p>Dust build-up blocks cooling, so windings run hot.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Mechanical faults</h3><p>Girth gear, coupling and conveyor drive misalignment under shock load.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Phase imbalance</h3><p>Long cable runs and remote supplies on mine sites.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-signate-helps" class="section-pad bg-panel">
+    <div class="container">
+      <div class="split2">
+        <div class="reveal">
+          <span class="section-label">How SignaTE Helps</span>
+          <h2 class="section-heading">From Electrical Signature to Planned Maintenance</h2>
+          <div class="section-divider"></div>
+          <p class="section-lede">Panel-based measurement keeps working where dust and heat make on-motor sensors unreliable.</p>
+          <ul class="check-list">
+            <li>Continuously monitors each motor's electrical signature from the control panel</li>
+            <li>Detects developing rotor, bearing and winding faults at the electrical source</li>
+            <li>Tracks a 0 to 100 health score for every motor</li>
+            <li>Shows the degradation trend and how fast a fault is progressing</li>
+            <li>Gives maintenance teams a recommended window to plan intervention</li>
+            <li>Reduces the risk of unexpected downtime on critical assets</li>
+          </ul>
+          <a class="link-arrow" href="/platform/">Explore the platform</a>
+        </div>
+        <div class="reveal">
+        <div class="health-card" data-health>
+          <div class="health-card-top">
+            <div class="hring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="val" cx="50" cy="50" r="46"/></svg>
+              <div class="hring-num"><b>0</b><span>Health</span></div></div>
+            <div><h4>Ball Mill Drives: <span data-health-label>Healthy</span></h4>
+              <p data-health-desc>No developing fault detected. Monitoring continues.</p></div>
+          </div>
+          <div class="health-controls" role="group" aria-label="Show an example health state">
+            <button type="button" data-score="92" data-label="Healthy" data-desc="No developing fault detected. Monitoring continues." aria-pressed="true">Healthy</button>
+            <button type="button" data-score="64" data-label="Watch" data-desc="Bearing-related signature developing. Plan intervention at the next suitable stop." aria-pressed="false">Watch</button>
+            <button type="button" data-score="31" data-label="Act now" data-desc="Fault progressing quickly. Recommended window: schedule maintenance urgently." aria-pressed="false">Act now</button>
+          </div>
+          <div class="health-rows">
+            <div class="health-row"><span>Dashboard refresh</span><b>Every 10 s</b></div>
+            <div class="health-row"><span>AI baseline</span><b>7 days, per motor</b></div>
+            <div class="health-row"><span>Alerts</span><b>Mobile app + email</b></div>
+          </div>
+          <p class="note health-note">Example states for illustration.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installation" class="section-pad bg-canvas">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Installation</span>
+        <h2 class="section-heading">Live in 3 Steps, With No Shutdown</h2>
+        <div class="section-divider"></div>
+        <p class="section-lede">Non-intrusive installation at the panel. Your motors keep running throughout.</p>
+      </div>
+      <div class="steps3 reveal-stagger">
+        <div class="step3"><h3>Clamp &amp; Connect</h3><p>CT clamps fit at the motor control panel, outside the switchgear. Up to 5 motors are connected in under 2 hours, with no shutdown and no hot work permit. The edge device connects over 4G.</p><span class="tag">Zero production shutdown</span></div>
+        <div class="step3"><h3>Baseline &amp; Score</h3><p>An AI baseline is built for each motor over 7 days of real production, accounting for load, VFD harmonics and operating states. Every motor gets a 0 to 100 health score.</p><span class="tag">7-day baseline</span></div>
+        <div class="step3"><h3>Alert &amp; Maintain</h3><p>Alerts arrive by mobile app and email with the fault type, severity trend and recommended window. They can raise work orders in SAP PM or Maximo.</p><span class="tag">Report within 7 days</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roi-calculator" class="section-pad bg-panel">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">ROI Calculator</span>
+        <h2 class="section-heading">Cement &amp; Mining ROI Calculator</h2>
+        <div class="section-divider"></div>
+        <p class="section-lede">Estimate what avoidable motor failures cost your plant each year. Enter your own figures; the formulas are shown below the inputs.</p>
+      </div>
+      <div data-roi="cement-mining"><noscript><p class="note">The calculator needs JavaScript. <a href="/?msg=I'd%20like%20an%20ROI%20assessment%20for%20Cement%20%26%20Mining.#contact">Request an ROI assessment</a> instead.</p></noscript></div>
+    </div>
+  </section>
+
+  <section id="scenario" class="section-pad bg-canvas">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Scenario</span>
+        <h2 class="section-heading">How Early Detection Changes the Outcome</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="scenario reveal">
+        <span class="tag tag-navy">Illustrative scenario</span>
+        <h3>A ball mill drive repaired before the campaign ends badly</h3>
+        <div class="timeline">
+          <div class="tl-step"><b>Detection</b><p>A ball mill drive motor shows a rotor-related signature and its health score starts to fall.</p></div>
+          <div class="tl-step"><b>Tracking</b><p>Weekly trends show the rate of decline. The reliability engineer confirms that the motor can reach the planned stop.</p></div>
+          <div class="tl-step"><b>Planning</b><p>The repair is aligned with the next scheduled liner change, so the mill stops only once.</p></div>
+          <div class="tl-step"><b>Outcome</b><p>The grinding circuit avoids an unplanned stop and the kiln feed stays stable.</p></div>
+        </div>
+        <p class="note">This is a hypothetical example to show how monitoring works. It is not a customer case study, and the scores and timings are illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" class="section-pad bg-panel">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Related Resources</span>
+        <h2 class="section-heading">Learn More About Cement &amp; Mining Motor Reliability</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="res-grid reveal-stagger">
+        <a class="res-card" href="/resources/blogs/prioritize-critical-motors/" data-type="blog" data-industries="steel-metals oil-gas chemicals power-energy cement-mining water-wastewater">
+          <div class="res-card-img"><img src="/assets/personas-industrial-team.webp" alt="Plant director, maintenance head and reliability engineer reviewing motor data in a control room" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag">Blog</span>
+            <h3>How to Prioritize Critical Motors in Manufacturing Plants</h3>
+            <p>A simple, practical way to decide which motors to monitor first, based on consequence, lead time and access.</p>
+            <div class="res-meta"><span>6 min read</span><span class="link-arrow">Read More</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/resources/white-papers/motor-monitoring-implementation-guide/" data-type="white-paper" data-industries="steel-metals oil-gas chemicals power-energy cement-mining water-wastewater">
+          <div class="res-card-img"><img src="/assets/SignaTE-Motor-Intelligence-Platform.webp" alt="Engineer checking a motor health score on a tablet next to a SignaTE sensor in a panel" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag tag-navy">White Paper</span>
+            <h3>Industrial Motor Monitoring: A Practical Implementation Guide</h3>
+            <p>From selecting motors to integrating alerts into SAP PM or Maximo: a step-by-step guide to rolling out motor monitoring.</p>
+            <div class="res-meta"><span>Implementation guide</span><span class="link-arrow">Request Download</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/resources/benchmark-reports/downtime-cost-benchmark/" data-type="benchmark" data-industries="steel-metals oil-gas chemicals power-energy cement-mining water-wastewater">
+          <div class="res-card-img"><img src="/assets/Hero-image.webp" alt="Industrial motor in a process plant" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag tag-navy">Benchmark Report</span>
+            <h3>Downtime Cost Benchmark Across Critical Industries</h3>
+            <p>A planned comparison of how unplanned motor downtime costs are structured across six process industries.</p>
+            <div class="res-meta"><span>In preparation</span><span class="link-arrow">Register Interest</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-pad bg-canvas">
+    <div class="container">
+      <div class="reveal section-head-center">
+        <span class="section-label">FAQs</span>
+        <h2 class="section-heading">Cement &amp; Mining: Frequently Asked Questions</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Does dust affect the measurement?</summary><div class="faq-a"><p>No. The CT clamp sits at the motor control panel, usually in an electrical room, so dust on the motor doesn't affect it.</p></div></details>
+        <details class="faq-item"><summary>Can it cover remote conveyors and crushers?</summary><div class="faq-a"><p>Yes. The edge device connects through its embedded 4G SIM and needs no site network, which suits remote or spread-out equipment.</p></div></details>
+        <details class="faq-item"><summary>How many motors can we start with?</summary><div class="faq-a"><p>The Free 72-Hour Motor Health Check covers up to 5 critical motors. The 90-Day Pilot can cover a larger set.</p></div></details>
+        <details class="faq-item"><summary>What does the maintenance team receive?</summary><div class="faq-a"><p>Mobile and email alerts with the fault type, severity trend and recommended maintenance window, plus a monthly executive PDF report.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="get-started">
+    <div class="container reveal">
+      <h2>Know the Health of Your Critical Motors Before They Fail.</h2>
+      <p>Start with up to 5 critical motors. Installation takes under 2 hours with no shutdown, and you get a full report within 7 days. No cost, no commitment.</p>
+      <div class="section-cta-row">
+        <a href="/?msg=I'd%20like%20to%20book%20a%20Free%2072-Hour%20Motor%20Health%20Check%20for%20our%20Cement%20%26%20Mining%20plant.#contact" class="btn btn-primary btn-lg">Book Your Free Motor Health Check</a>
+        <a href="/industries/" class="btn btn-outline-white btn-lg">Explore Other Industries</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/roi.js" defer></script>
+<script src="/assets/js/chatbot.js" defer></script>
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      position: relative;
+      background: #ffffff;
+      color: var(--text-secondary, #4a5568);
+      font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
+      padding: clamp(3.5rem, 2.5rem + 3vw, 4.5rem) var(--gutter, 2rem) var(--space-4, 2rem);
+      border-top: 1px solid rgba(1,31,66,0.08);
+    }
+    /* brand accent line across the top of the footer */
+    #footer::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #dd5802) 0%, var(--brand-accent, #dd5802) 30%, var(--brand-accent-2, #011f42) 100%);
+    }
+    #footer .footer-inner {
+      max-width: var(--container-max, 1240px);
+      margin: 0 auto;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(1,31,66,0.1);
+    }
+    #footer .footer-logo {
+      display: inline-block;
+      margin: -0.5rem 0 0.75rem -0.6rem;
+    }
+    #footer .footer-logo img {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+    #footer .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #4a5568);
+      margin: 0;
+      max-width: 300px;
+    }
+    #footer .footer-brand .footer-contact-block {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(1,31,66,0.08);
+      max-width: 300px;
+    }
+    #footer .footer-brand .footer-contact-block a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-brand .footer-contact-block a svg {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgba(221,88,2,0.1);
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-brand .footer-contact-block a:hover {
+      color: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-col h4 {
+      font-family: var(--font-display, 'Open Sans', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #011f42);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      position: relative;
+    }
+    #footer .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      height: 2px;
+      background: var(--brand-accent, #dd5802);
+    }
+    #footer .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    #footer .footer-col ul li a {
+      font-size: 0.875rem;
+      color: var(--text-secondary, #4a5568);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    #footer .footer-col ul li a:hover {
+      color: var(--brand-accent, #dd5802);
+      padding-left: 4px;
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.75rem;
+    }
+    #footer .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--text-muted, #718096);
+      margin: 0;
+      line-height: 1.6;
+    }
+    #footer .footer-bottom .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    #footer .footer-bottom .footer-legal span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-accent-2, #011f42);
+    }
+
+    @media (max-width: 1100px) and (min-width: 901px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 900px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 2rem;
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 540px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="SignaTE home">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" loading="lazy">
+        </a>
+        <p>AI-powered signal intelligence for industrial machines. Detect faults before failure. Cut downtime. Extend asset life.</p>
+        <div class="footer-contact-block">
+          <a href="mailto:products@tataelxsi.co.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>products@tataelxsi.co.in</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/platform/">Overview</a></li>
+          <li><a href="/platform/#how-it-works">How It Works</a></li>
+          <li><a href="/platform/#fault-detection">Fault Detection</a></li>
+          <li><a href="/platform/#platform-capabilities">Capabilities</a></li>
+          <li><a href="/platform/#why-signate">Why SignaTE</a></li>
+          <li><a href="/platform/#problem">The Problem</a></li>
+          <li><a href="/platform/#who-its-for">Who It's For</a></li>
+          <li><a href="/#tata-elxsi-heritage">Our Heritage</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="/industries/steel-metals/">Steel &amp; Metals</a></li>
+          <li><a href="/industries/oil-gas/">Oil &amp; Gas</a></li>
+          <li><a href="/industries/chemicals/">Chemicals</a></li>
+          <li><a href="/industries/power-energy/">Power &amp; Energy</a></li>
+          <li><a href="/industries/cement-mining/">Cement &amp; Mining</a></li>
+          <li><a href="/industries/water-wastewater/">Water &amp; Wastewater</a></li>
+          <li><a href="/industries/">All Industries</a></li>
+          <li><a href="/roi-calculator/">ROI &amp; Savings</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/resources/">All Resources</a></li>
+          <li><a href="/resources/blogs/">Blogs</a></li>
+          <li><a href="/resources/white-papers/">White Papers</a></li>
+          <li><a href="/resources/benchmark-reports/">Benchmark Reports</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="/#free-health-check">Free Health Check</a></li>
+          <li><a href="/platform/#pilot-programme">90-Day Pilot</a></li>
+          <li><a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact">Request a Demo</a></li>
+          <li><a href="/#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 SignaTE by Tata Elxsi. All rights reserved. A product of Tata Elxsi Limited.</p>
+      <div class="footer-legal">
+        <span>Products &amp; Engineering, Tata Elxsi</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>

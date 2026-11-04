@@ -18,1676 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ═══════════════════════════════════════════════════
-   BRAND TOKENS
-═══════════════════════════════════════════════════ */
-:root {
-  --brand-bg: #ffffff;
-  --brand-fg: #000000;
-  --brand-accent: #dd5802;
-  --brand-accent-2: #011f42;
-  --brand-accent-hover: #c24e02;
-  --brand-accent-2-hover: #02306a;
-  --canvas: #f7f8fa;
-  --panel: #ffffff;
-  --panel-raised: #ffffff;
-  --text-primary: #0d1117;
-  --text-secondary: #4a5568;
-  --text-muted: #718096;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e0;
-  --font-display: 'Open Sans', system-ui, sans-serif;
-  --font-body: 'Open Sans', system-ui, sans-serif;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
-  --shadow-lg: 0 20px 48px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
-}
-
-/* ═══════════════════════════════════════════════════
-   GLOBAL RESET & BASE
-═══════════════════════════════════════════════════ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  overflow-x: clip;
-  background: var(--brand-bg);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-}
-
-body {
-  overflow-x: clip;
-  background: var(--brand-bg);
-  -webkit-font-smoothing: antialiased;
-  animation: pageIn 0.4s var(--ease-out) both;
-}
-
-/* opacity only: a transform on body would stop the fixed header from sticking to the top */
-@keyframes pageIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-img, svg, video { max-width: 100%; height: auto; display: block; }
-
-a { color: inherit; text-decoration: none; }
-
-ul, ol { list-style: none; }
-
-h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.2; color: var(--text-primary); }
-
-p { line-height: 1.7; color: var(--text-secondary); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ═══════════════════════════════════════════════════
-   SKIP LINK
-═══════════════════════════════════════════════════ */
-.skip-link {
-  position: fixed;
-  top: -100%;
-  left: 1rem;
-  z-index: 9999;
-  background: var(--brand-accent);
-  color: #fff;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  transition: top 0.2s;
-}
-.skip-link:focus { top: 1rem; }
-
-/* ═══════════════════════════════════════════════════
-   BUTTONS
-═══════════════════════════════════════════════════ */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-md);
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
-  text-align: center;
-  white-space: nowrap;
-}
-.btn:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
-.btn-primary {
-  background: var(--brand-accent);
-  color: #fff;
-  border-color: var(--brand-accent);
-}
-.btn-primary:hover {
-  background: var(--brand-accent-hover);
-  border-color: var(--brand-accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(221,88,2,0.28);
-}
-.btn-secondary {
-  background: transparent;
-  color: var(--brand-accent-2);
-  border-color: var(--brand-accent-2);
-}
-.btn-secondary:hover {
-  background: var(--brand-accent-2);
-  color: #fff;
-  transform: translateY(-1px);
-}
-.btn-outline-white {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255,255,255,0.6);
-}
-.btn-outline-white:hover {
-  background: rgba(255,255,255,0.12);
-  border-color: #fff;
-  transform: translateY(-1px);
-}
-.btn-lg { padding: 1rem 2rem; font-size: 1rem; }
-
-@media (pointer: coarse) {
-  .btn { min-height: 44px; }
-}
-
-/* ═══════════════════════════════════════════════════
-   SECTION SHARED
-═══════════════════════════════════════════════════ */
-.section-label {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brand-accent);
-  margin-bottom: 1rem;
-}
-
-.section-heading {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.2;
-  margin-bottom: 1.25rem;
-}
-
-.section-lede {
-  font-size: 1.0625rem;
-  color: var(--text-secondary);
-  max-width: 68ch;
-  line-height: 1.75;
-}
-
-.section-pad {
-  padding: 5rem 0;
-}
-
-.section-pad-lg {
-  padding: 6rem 0;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.container-narrow {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-/* ═══════════════════════════════════════════════════
-   SCROLL REVEAL
-═══════════════════════════════════════════════════ */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-}
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-}
-.reveal-stagger.in > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
-.reveal-stagger.in > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.12s; }
-.reveal-stagger.in > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.19s; }
-.reveal-stagger.in > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.26s; }
-.reveal-stagger.in > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.33s; }
-.reveal-stagger.in > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.40s; }
-.reveal-stagger.in > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 0.47s; }
-.reveal-stagger.in > *:nth-child(8) { opacity: 1; transform: translateY(0); transition-delay: 0.54s; }
-.reveal-stagger.in > *:nth-child(9) { opacity: 1; transform: translateY(0); transition-delay: 0.61s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-stagger > * {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-/* ═══════════════════════════════════════════════════
-   HERO
-═══════════════════════════════════════════════════ */
-.page-hero {
-  position: relative;
-  min-height: 92vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--brand-accent-2);
-  margin-top: 64px; /* clear fixed header (64px tall) */
-}
-
-.page-hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('assets/signate-hero-motor-intelligence.webp');
-  background-size: cover;
-  background-position: center 40%;
-}
-
-.page-hero-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, rgba(1,31,66,0.88) 0%, rgba(1,31,66,0.6) 45%, rgba(1,31,66,0.1) 100%);
-}
-
-.page-hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 100% 80% at 20% 50%, rgba(1,31,66,0.6) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.page-hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  align-items: center;
-}
-
-/* match header width so hero text lines up with the logo */
-.page-hero .container {
-  width: 100%;
-  max-width: 1400px;
-  padding: 0 2rem;
-}
-
-.page-hero-inner {
-  max-width: 760px;
-  padding: 5rem 1.5rem 5rem 0;
-}
-
-.page-hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand-accent);
-  margin-bottom: 1.5rem;
-}
-
-.page-hero-kicker::before {
-  content: '';
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--brand-accent);
-  flex-shrink: 0;
-}
-
-.page-hero-inner h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.15;
-  margin-bottom: 1.5rem;
-}
-
-.page-hero-inner h1 .accent-word {
-  color: var(--brand-accent);
-  position: relative;
-}
-
-.page-hero-inner h1 .accent-word::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  background: var(--brand-accent);
-  opacity: 0.5;
-}
-
-.hero-lede {
-  font-size: 1.0625rem;
-  color: rgba(255,255,255,0.82);
-  line-height: 1.75;
-  max-width: 60ch;
-  margin-bottom: 1.25rem;
-}
-
-.hero-subtext {
-  font-size: 0.9375rem;
-  color: rgba(255,255,255,0.65);
-  line-height: 1.6;
-  max-width: 60ch;
-  margin-bottom: 2.5rem;
-}
-
-.page-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.875rem;
-  align-items: center;
-}
-
-.hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.5rem;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.875rem;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 100px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: rgba(255,255,255,0.88);
-  backdrop-filter: blur(8px);
-}
-
-.hero-badge .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand-accent);
-  flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-  .page-hero { min-height: 100svh; }
-  .page-hero-inner { padding: 4rem 0 3rem; }
-  .page-hero-actions { flex-direction: column; align-items: flex-start; }
-  .btn-lg { width: 100%; }
-}
-
-/* ═══════════════════════════════════════════════════
-   MARQUEE STRIP
-═══════════════════════════════════════════════════ */
-.marquee-strip {
-  background: var(--brand-accent-2);
-  border-top: 1px solid rgba(255,255,255,0.08);
-  overflow: hidden;
-  padding: 0.9rem 0;
-}
-
-.marquee-track {
-  display: flex;
-  gap: 0;
-  width: max-content;
-  animation: marqueeScroll 32s linear infinite;
-}
-
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
-
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0 2.5rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.72);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.marquee-item .sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--brand-accent);
-  flex-shrink: 0;
-}
-
-/* ═══════════════════════════════════════════════════
-   PROBLEM SECTION
-═══════════════════════════════════════════════════ */
-#problem {
-  background: var(--canvas);
-  padding: 5rem 0;
-}
-
-.problem-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-
-.problem-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  position: relative;
-  overflow: hidden;
-  transition: box-shadow 0.22s var(--ease-out), transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
-}
-
-.problem-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 100%;
-  background: var(--brand-accent);
-  opacity: 0;
-  transition: opacity 0.22s var(--ease-out);
-}
-
-.problem-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  border-color: var(--brand-accent);
-}
-
-.problem-card:hover::before { opacity: 1; }
-
-.problem-num {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--brand-accent);
-  opacity: 0.18;
-  line-height: 1;
-  margin-bottom: 1rem;
-  font-family: var(--font-display);
-}
-
-.problem-card h3 {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-}
-
-.problem-card p {
-  font-size: 0.9375rem;
-  line-height: 1.7;
-}
-
-/* ═══════════════════════════════════════════════════
-   PLATFORM OVERVIEW
-═══════════════════════════════════════════════════ */
-#platform-overview {
-  padding: 5rem 0;
-  background: var(--panel);
-}
-
-.split-band {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: stretch;
-  margin-top: 3rem;
-}
-
-.split-image-col {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  position: relative;
-  align-self: stretch;
-}
-
-.split-image-col img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  min-height: 320px;
-}
-
-.split-content-col {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.25rem;
-}
-
-.split-content-col p {
-  font-size: 0.9875rem;
-  line-height: 1.75;
-}
-
-.platform-pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.5rem;
-}
-
-.platform-pill {
-  padding: 0.3rem 0.875rem;
-  background: rgba(221,88,2,0.08);
-  border: 1px solid rgba(221,88,2,0.2);
-  border-radius: 100px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--brand-accent);
-}
-
-@media (max-width: 768px) {
-  .split-band { grid-template-columns: 1fr; gap: 2rem; }
-  .split-image-col { min-height: 240px; }
-}
-
-/* ═══════════════════════════════════════════════════
-   HOW IT WORKS
-═══════════════════════════════════════════════════ */
-#how-it-works {
-  background: var(--canvas);
-  padding: 5rem 0;
-}
-
-.steps-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
-  margin-top: 3rem;
-}
-
-.steps-image {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  position: sticky;
-  top: 100px;
-}
-
-.steps-image img {
-  width: 100%;
-  display: block;
-}
-
-.steps-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.step-item {
-  display: flex;
-  gap: 1.25rem;
-  padding: 1.75rem 0;
-  border-bottom: 1px solid var(--border);
-  position: relative;
-}
-
-.step-item:last-child { border-bottom: none; }
-
-.step-num-col {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-.step-num {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--brand-accent-2);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.875rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-family: var(--font-display);
-}
-
-.step-line {
-  width: 2px;
-  flex: 1;
-  background: var(--border);
-  margin-top: 8px;
-  min-height: 1.5rem;
-}
-
-.step-item:last-child .step-line { display: none; }
-
-.step-body h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
-}
-
-.step-body p {
-  font-size: 0.9375rem;
-  line-height: 1.7;
-}
-
-@media (max-width: 768px) {
-  .steps-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .steps-image { position: static; }
-}
-
-/* ═══════════════════════════════════════════════════
-   FAULT DETECTION
-═══════════════════════════════════════════════════ */
-#fault-detection {
-  background: var(--panel);
-  padding: 5rem 0;
-}
-
-.fault-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  margin-top: 3rem;
-}
-
-.fault-content p + p { margin-top: 1rem; }
-
-.fault-categories {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.fault-cat {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 1.25rem;
-  background: var(--canvas);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-}
-
-.fault-cat:hover {
-  border-color: var(--brand-accent);
-  box-shadow: var(--shadow-sm);
-}
-
-.fault-cat-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  background: rgba(221,88,2,0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--brand-accent);
-}
-
-.fault-cat-icon svg { width: 18px; height: 18px; }
-
-.fault-cat-body h4 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-}
-
-.fault-cat-body p {
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.fault-image {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.score-visual {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  background: var(--brand-accent-2);
-  border-radius: var(--radius-lg);
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.score-ring {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  position: relative;
-}
-
-.score-ring svg {
-  width: 72px;
-  height: 72px;
-  transform: rotate(-90deg);
-}
-
-.score-ring-track {
-  fill: none;
-  stroke: rgba(255,255,255,0.15);
-  stroke-width: 6;
-}
-
-.score-ring-fill {
-  fill: none;
-  stroke: var(--brand-accent);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 170;
-  stroke-dashoffset: 42;
-}
-
-.score-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(0deg);
-}
-
-.score-num {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #fff;
-  font-family: var(--font-display);
-}
-
-.score-sub {
-  font-size: 0.6rem;
-  color: rgba(255,255,255,0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.score-text h4 {
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-}
-
-.score-text p {
-  color: rgba(255,255,255,0.65);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-
-@media (max-width: 768px) {
-  .fault-layout { grid-template-columns: 1fr; gap: 2rem; }
-}
-
-/* ═══════════════════════════════════════════════════
-   WHY SIGNATE
-═══════════════════════════════════════════════════ */
-#why-signate {
-  background: var(--canvas);
-  padding: 5rem 0;
-}
-
-.differentiators-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 3rem;
-}
-
-.diff-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
-}
-
-.diff-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  border-color: rgba(221,88,2,0.3);
-}
-
-.diff-icon {
-  width: 44px;
-  height: 44px;
-  background: rgba(221,88,2,0.1);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-accent);
-  margin-bottom: 1rem;
-}
-
-.diff-icon svg { width: 22px; height: 22px; }
-
-.diff-card h3 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin-bottom: 0.6rem;
-  color: var(--text-primary);
-}
-
-.diff-card p {
-  font-size: 0.875rem;
-  line-height: 1.65;
-}
-
-@media (max-width: 1024px) {
-  .differentiators-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 600px) {
-  .differentiators-grid { grid-template-columns: 1fr; }
-}
-
-/* ═══════════════════════════════════════════════════
-   PLATFORM CAPABILITIES
-═══════════════════════════════════════════════════ */
-#platform-capabilities {
-  background: var(--panel);
-  padding: 5rem 0;
-}
-
-.capabilities-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-  margin-top: 3rem;
-}
-
-.cap-card {
-  background: var(--canvas);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  display: flex;
-  gap: 1.25rem;
-  transition: box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
-}
-
-.cap-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: rgba(221,88,2,0.25);
-}
-
-.cap-icon {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  background: rgba(1,31,66,0.08);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-accent-2);
-}
-
-.cap-icon svg { width: 20px; height: 20px; }
-
-.cap-body h3 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-  color: var(--text-primary);
-}
-
-.cap-body p {
-  font-size: 0.875rem;
-  line-height: 1.65;
-}
-
-@media (max-width: 700px) {
-  .capabilities-grid { grid-template-columns: 1fr; }
-}
-
-/* ═══════════════════════════════════════════════════
-   INDUSTRIES
-═══════════════════════════════════════════════════ */
-#industries {
-  background: var(--canvas);
-  padding: 5rem 0;
-}
-
-.industries-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 3rem;
-}
-
-.industry-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  transition: box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-}
-
-.industry-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--brand-accent);
-  transform: translateY(-2px);
-}
-
-.industry-card .ind-icon {
-  width: 40px;
-  height: 40px;
-  background: rgba(221,88,2,0.1);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-accent);
-  margin-bottom: 0.875rem;
-}
-
-.industry-card .ind-icon svg { width: 20px; height: 20px; }
-
-.industry-card h3 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
-}
-
-.industry-card p {
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-
-.industries-image-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin-top: 2.5rem;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.industries-image-row img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-}
-
-@media (max-width: 1024px) {
-  .industries-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 540px) {
-  .industries-grid { grid-template-columns: 1fr; }
-  .industries-image-row { grid-template-columns: 1fr; }
-}
-
-/* ═══════════════════════════════════════════════════
-   ROI SAVINGS
-═══════════════════════════════════════════════════ */
-#roi-savings {
-  background: var(--panel);
-  padding: 5rem 0;
-}
-
-.roi-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
-  margin-top: 3rem;
-}
-
-.roi-categories {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.roi-cat {
-  display: flex;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: var(--canvas);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-}
-
-.roi-cat-num {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--brand-accent);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.875rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.roi-cat h3 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-}
-
-.roi-cat p {
-  font-size: 0.875rem;
-  line-height: 1.65;
-}
-
-.roi-cta-panel {
-  background: var(--brand-accent-2);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  position: sticky;
-  top: 100px;
-}
-
-.roi-cta-panel h3 {
-  font-size: 1.25rem;
-  color: #fff;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.roi-cta-panel p {
-  color: rgba(255,255,255,0.75);
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  margin-bottom: 1.75rem;
-}
-
-@media (max-width: 768px) {
-  .roi-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .roi-cta-panel { position: static; }
-}
-
-/* ═══════════════════════════════════════════════════
-   FREE HEALTH CHECK
-═══════════════════════════════════════════════════ */
-#free-health-check {
-  background: var(--canvas);
-  padding: 5rem 0;
-}
-
-.offer-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  margin-top: 3rem;
-}
-
-.offer-body p + p { margin-top: 1rem; }
-
-.offer-highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin: 2rem 0;
-}
-
-.offer-highlight {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.offer-check {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(221,88,2,0.1);
-  color: var(--brand-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.offer-check svg { width: 12px; height: 12px; }
-
-.offer-highlight p {
-  font-size: 0.9375rem;
-  color: var(--text-primary);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.offer-image {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.offer-badge-row {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-top: 0.5rem;
-}
-
-.offer-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.875rem;
-  background: rgba(1,31,66,0.06);
-  border: 1px solid rgba(1,31,66,0.15);
-  border-radius: 100px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--brand-accent-2);
-}
-
-@media (max-width: 768px) {
-  .offer-layout { grid-template-columns: 1fr; gap: 2rem; }
-}
-
-/* ═══════════════════════════════════════════════════
-   PILOT PROGRAMME
-═══════════════════════════════════════════════════ */
-#pilot-programme {
-  background: var(--panel);
-  padding: 5rem 0;
-}
-
-.pilot-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
-  margin-top: 3rem;
-}
-
-.pilot-body p + p { margin-top: 1rem; }
-
-.pilot-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.pilot-milestone {
-  display: flex;
-  gap: 1.25rem;
-  padding-bottom: 1.5rem;
-  position: relative;
-}
-
-.pilot-milestone:last-child { padding-bottom: 0; }
-
-.pilot-m-track {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.pilot-m-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--brand-accent);
-  margin-top: 4px;
-}
-
-.pilot-m-line {
-  width: 2px;
-  flex: 1;
-  background: var(--border);
-  margin-top: 4px;
-}
-
-.pilot-milestone:last-child .pilot-m-line { display: none; }
-
-.pilot-m-body {
-  flex: 1;
-  padding-bottom: 0.5rem;
-}
-
-.pilot-m-body .m-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-accent);
-  margin-bottom: 0.25rem;
-}
-
-.pilot-m-body h4 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-}
-
-.pilot-m-body p {
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-  .pilot-inner { grid-template-columns: 1fr; gap: 2rem; }
-}
-
-/* ═══════════════════════════════════════════════════
-   TATA ELXSI HERITAGE
-═══════════════════════════════════════════════════ */
-#tata-elxsi-heritage {
-  background: var(--brand-accent-2);
-  padding: 5rem 0;
-}
-
-#tata-elxsi-heritage .section-label { color: rgba(221,88,2,1); }
-
-#tata-elxsi-heritage .section-heading {
-  color: #fff;
-}
-
-.heritage-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  margin-top: 3rem;
-}
-
-.heritage-body p {
-  color: rgba(255,255,255,0.78);
-  font-size: 0.9875rem;
-  line-height: 1.75;
-}
-
-.heritage-body p + p { margin-top: 1rem; }
-
-.heritage-specs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.heritage-spec {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
-}
-
-.heritage-spec .spec-val {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--brand-accent);
-  font-family: var(--font-display);
-  margin-bottom: 0.25rem;
-}
-
-.heritage-spec .spec-label {
-  font-size: 0.8125rem;
-  color: rgba(255,255,255,0.65);
-  line-height: 1.4;
-}
-
-.heritage-image {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-@media (max-width: 768px) {
-  .heritage-layout { grid-template-columns: 1fr; gap: 2rem; }
-}
-
-/* ═══════════════════════════════════════════════════
-   WHO IT'S FOR
-═══════════════════════════════════════════════════ */
-#who-its-for {
-  background: var(--canvas);
-  padding: 5rem 0;
-}
-
-.personas-image-top {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-bottom: 3rem;
-  max-height: 360px;
-}
-
-.personas-image-top img {
-  width: 100%;
-  height: 360px;
-  object-fit: cover;
-  display: block;
-}
-
-.personas-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 0;
-}
-
-.persona-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  transition: box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
-}
-
-.persona-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: rgba(221,88,2,0.3);
-}
-
-.persona-role-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
-  background: rgba(1,31,66,0.06);
-  border-radius: 100px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--brand-accent-2);
-  margin-bottom: 1rem;
-}
-
-.persona-card h3 {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  color: var(--text-primary);
-}
-
-.persona-card p {
-  font-size: 0.875rem;
-  line-height: 1.7;
-}
-
-@media (max-width: 900px) {
-  .personas-grid { grid-template-columns: 1fr; }
-}
-
-/* ═══════════════════════════════════════════════════
-   CONVERSION CTA BAND
-═══════════════════════════════════════════════════ */
-#conversion-cta {
-  position: relative;
-  padding: 6rem 0;
-  overflow: hidden;
-}
-
-.cta-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('assets/cta-industrial-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.18;
-}
-
-.cta-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--brand-accent-2) 0%, #022660 100%);
-  opacity: 0.95;
-}
-
-.cta-content {
-  position: relative;
-  z-index: 2;
-}
-
-.cta-heading {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 1rem;
-}
-
-.cta-subhead {
-  font-size: 1.0625rem;
-  color: rgba(255,255,255,0.75);
-  max-width: 60ch;
-  line-height: 1.65;
-  margin-bottom: 3rem;
-}
-
-.cta-cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-bottom: 3rem;
-}
-
-.cta-card {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
-  backdrop-filter: blur(4px);
-}
-
-.cta-card:hover {
-  background: rgba(255,255,255,0.14);
-  border-color: rgba(221,88,2,0.5);
-}
-
-.cta-card h3 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.6rem;
-}
-
-.cta-card p {
-  font-size: 0.8125rem;
-  color: rgba(255,255,255,0.68);
-  line-height: 1.6;
-}
-
-.cta-primary-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-}
-
-@media (max-width: 1100px) {
-  .cta-cards { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 540px) {
-  .cta-cards { grid-template-columns: 1fr; }
-  .cta-primary-row { flex-direction: column; align-items: flex-start; }
-}
-
-/* ═══════════════════════════════════════════════════
-   CONTACT SECTION
-═══════════════════════════════════════════════════ */
-#contact {
-  background: var(--canvas);
-  padding: 5rem 0;
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 4rem;
-  align-items: start;
-  margin-top: 3rem;
-}
-
-.contact-info h3 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.contact-info p {
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
-}
-
-.contact-detail {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.contact-detail-icon {
-  width: 36px;
-  height: 36px;
-  background: rgba(221,88,2,0.1);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-accent);
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.contact-detail-icon svg { width: 16px; height: 16px; }
-
-.contact-detail-body .cd-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.15rem;
-}
-
-.contact-detail-body a,
-.contact-detail-body span {
-  font-size: 0.9375rem;
-  color: var(--brand-accent-2);
-  font-weight: 500;
-}
-
-.contact-detail-body a:hover { color: var(--brand-accent); }
-
-.contact-form-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
-}
-
-.form-group label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-  width: 100%;
-  padding: 0.65rem 0.875rem;
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  color: var(--text-primary);
-  background: var(--canvas);
-  transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-  border-color: var(--brand-accent);
-  box-shadow: 0 0 0 3px rgba(221,88,2,0.12);
-}
-
-.form-group textarea { resize: vertical; min-height: 110px; }
-
-.form-status {
-  margin-top: 0.75rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: none;
-  padding: 0.65rem 0.875rem;
-  border-radius: var(--radius-md);
-}
-
-.form-status.success {
-  display: block;
-  background: rgba(16,185,129,0.1);
-  color: #047857;
-  border: 1px solid rgba(16,185,129,0.25);
-}
-
-.form-status.error {
-  display: block;
-  background: rgba(239,68,68,0.08);
-  color: #b91c1c;
-  border: 1px solid rgba(239,68,68,0.2);
-}
-
-@media (max-width: 768px) {
-  .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-  .form-row { grid-template-columns: 1fr; }
-}
-
-/* ═══════════════════════════════════════════════════
-   DIVIDERS & MISC
-═══════════════════════════════════════════════════ */
-.section-divider {
-  width: 48px;
-  height: 3px;
-  background: var(--brand-accent);
-  margin: 1.25rem 0 1.5rem;
-  border-radius: 2px;
-}
-
-.text-accent { color: var(--brand-accent); }
-
-@media (max-width: 540px) {
-  .contact-form-panel { padding: 1.5rem; }
-}
-</style>
-<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does SignaTE monitor?","acceptedAnswer":{"@type":"Answer","text":"SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score."}},{"@type":"Question","name":"Do we need to shut down the plant to install it?","acceptedAnswer":{"@type":"Answer","text":"No. CT clamps fit at the motor control panel, outside the switchgear, on live equipment. Up to 5 motors are connected in under 2 hours, with no shutdown, no hot work permit and no IT team."}},{"@type":"Question","name":"How is it different from vibration monitoring?","acceptedAnswer":{"@type":"Answer","text":"Vibration reads the mechanical symptom once it has developed. Electrical Signature Analysis reads the electrical signature of the fault, and covers submersible, hazardous-area and remote motors from the panel. Most plants use both."}},{"@type":"Question","name":"Does it work on VFD-driven motors?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each motor gets its own AI baseline over 7 days of real production, which accounts for load profile, VFD harmonics and operating states."}},{"@type":"Question","name":"Does it need our IT network?","acceptedAnswer":{"@type":"Answer","text":"No. The edge device connects through its own embedded 4G SIM, so there is no site network integration, firewall change or IT ticket."}},{"@type":"Question","name":"What do we get from the free health check?","acceptedAnswer":{"@type":"Answer","text":"A full health report for up to 5 critical motors within 7 days. It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment."}}]}</script>
 </head>
 <body>
 <!-- lpb-header:start — edit partials/header.html, not this block -->
@@ -1711,9 +43,9 @@ p { line-height: 1.7; color: var(--text-secondary); }
       display: flex;
       align-items: center;
       justify-content: space-between;
-      max-width: 1400px;
+      max-width: calc(var(--container-max, 1240px) + 2 * var(--gutter, 2rem));
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 var(--gutter, 2rem);
       height: 64px;
     }
     #nav .nav-logo {
@@ -1787,7 +119,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
       position: absolute;
       top: 100%;
       left: 0;
-      min-width: 230px;
+      min-width: 250px;
       padding: 0.5rem;
       background: var(--brand-bg, #ffffff);
       border: 1px solid rgba(0,0,0,0.08);
@@ -1907,14 +239,32 @@ p { line-height: 1.7; color: var(--text-secondary); }
     #nav.nav-open .nav-mobile-panel {
       max-height: 85vh;
     }
-    #nav .nav-mobile-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent, #dd5802);
-      padding: 1rem 2rem 0.35rem;
+    #nav .nav-m-group {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
     }
+    #nav .nav-m-group summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem var(--gutter, 2rem);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #011f42);
+    }
+    #nav .nav-m-group summary::-webkit-details-marker { display: none; }
+    #nav .nav-m-group summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--brand-accent, #dd5802);
+    }
+    #nav .nav-m-group[open] summary::after { content: '\2212'; }
+    #nav .nav-m-group[open] summary { color: var(--brand-accent, #dd5802); }
+    #nav .nav-mobile-panel .nav-m-group a { padding-left: calc(var(--gutter, 2rem) + 0.75rem); }
     #nav .nav-mobile-panel a {
       display: block;
       font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
@@ -1922,7 +272,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
       font-weight: 600;
       color: var(--brand-fg, #000000);
       text-decoration: none;
-      padding: 0.7rem 2rem;
+      padding: 0.7rem var(--gutter, 2rem);
       border-bottom: 1px solid rgba(0,0,0,0.05);
       transition: color 0.2s ease, background 0.2s ease;
       opacity: 0.8;
@@ -1937,7 +287,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
-      padding: 1.25rem 2rem 1.5rem;
+      padding: 1.25rem var(--gutter, 2rem) 1.5rem;
     }
     #nav .nav-mobile-panel .nav-mobile-ctas a {
       display: flex;
@@ -1984,35 +334,54 @@ p { line-height: 1.7; color: var(--text-secondary); }
       <div class="nav-group">
         <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-platform">Platform <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="nav-dropdown" id="nav-dd-platform">
-          <a href="#platform-overview">Platform Overview</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#fault-detection">Fault Detection</a>
-          <a href="#platform-capabilities">Capabilities</a>
-          <a href="#why-signate">Why SignaTE</a>
-          <a href="#problem">The Problem</a>
-          <a href="#pilot-programme">90-Day Pilot</a>
+          <a href="/platform/">Platform Overview</a>
+          <a href="/platform/#how-it-works">How It Works</a>
+          <a href="/platform/#fault-detection">Fault Detection</a>
+          <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+          <a href="/platform/#pilot-programme">90-Day Pilot</a>
+          <a href="/platform/#who-its-for">Who It's For</a>
+          <a href="/#tata-elxsi-heritage">Built by Tata Elxsi</a>
+          <a href="/#contact">Contact</a>
         </div>
       </div>
       <div class="nav-group">
         <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-industries">Industries <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="nav-dropdown" id="nav-dd-industries">
-          <a href="#industries">Industries We Serve</a>
-          <a href="#who-its-for">Who It's For</a>
+          <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+          <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+          <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+          <a href="/industries/power-energy/">Power &amp; Energy</a>
+          <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+          <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+          <a href="/industries/">All Industries</a>
         </div>
       </div>
-      <a href="#roi-savings">ROI Calculator</a>
       <div class="nav-group">
-        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-about">About Us <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <div class="nav-dropdown" id="nav-dd-about">
-          <a href="#tata-elxsi-heritage">Our Heritage</a>
-          <a href="#contact">Contact</a>
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-roi">ROI Calculator <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-roi">
+          <a href="/industries/steel-metals/#roi-calculator">Steel &amp; Metals ROI Calculator</a>
+          <a href="/industries/oil-gas/#roi-calculator">Oil &amp; Gas ROI Calculator</a>
+          <a href="/industries/chemicals/#roi-calculator">Chemicals ROI Calculator</a>
+          <a href="/industries/power-energy/#roi-calculator">Power &amp; Energy ROI Calculator</a>
+          <a href="/industries/cement-mining/#roi-calculator">Cement &amp; Mining ROI Calculator</a>
+          <a href="/industries/water-wastewater/#roi-calculator">Water &amp; Wastewater ROI Calculator</a>
+          <a href="/roi-calculator/">All ROI Calculators</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-resources">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-resources">
+          <a href="/resources/">All Resources</a>
+          <a href="/resources/blogs/">Blogs</a>
+          <a href="/resources/white-papers/">White Papers</a>
+          <a href="/resources/benchmark-reports/">Benchmark Reports</a>
         </div>
       </div>
     </div>
 
     <div class="nav-cta">
-      <a href="#conversion-cta" class="nav-cta-secondary">Book a Demo</a>
-      <a href="#free-health-check">Free Health Check</a>
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
+      <a href="/#free-health-check">Free Health Check</a>
     </div>
 
     <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -2023,25 +392,47 @@ p { line-height: 1.7; color: var(--text-secondary); }
   </div>
 
   <div class="nav-mobile-panel" id="nav-mobile-panel" role="navigation" aria-label="Mobile navigation">
-    <div class="nav-mobile-label">Platform</div>
-    <a href="#platform-overview">Platform Overview</a>
-    <a href="#how-it-works">How It Works</a>
-    <a href="#fault-detection">Fault Detection</a>
-    <a href="#platform-capabilities">Capabilities</a>
-    <a href="#why-signate">Why SignaTE</a>
-    <a href="#problem">The Problem</a>
-    <a href="#pilot-programme">90-Day Pilot</a>
-    <div class="nav-mobile-label">Industries</div>
-    <a href="#industries">Industries We Serve</a>
-    <a href="#who-its-for">Who It's For</a>
-    <div class="nav-mobile-label">ROI</div>
-    <a href="#roi-savings">ROI Calculator</a>
-    <div class="nav-mobile-label">About Us</div>
-    <a href="#tata-elxsi-heritage">Our Heritage</a>
-    <a href="#contact">Contact</a>
+    <details class="nav-m-group">
+      <summary>Platform</summary>
+      <a href="/platform/">Platform Overview</a>
+      <a href="/platform/#how-it-works">How It Works</a>
+      <a href="/platform/#fault-detection">Fault Detection</a>
+      <a href="/platform/#platform-capabilities">Capabilities &amp; Integrations</a>
+      <a href="/platform/#pilot-programme">90-Day Pilot</a>
+      <a href="/platform/#who-its-for">Who It's For</a>
+      <a href="/#tata-elxsi-heritage">Built by Tata Elxsi</a>
+      <a href="/#contact">Contact</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Industries</summary>
+      <a href="/industries/steel-metals/">Steel &amp; Metals</a>
+      <a href="/industries/oil-gas/">Oil &amp; Gas</a>
+      <a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a>
+      <a href="/industries/power-energy/">Power &amp; Energy</a>
+      <a href="/industries/cement-mining/">Cement &amp; Mining</a>
+      <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
+      <a href="/industries/">All Industries</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>ROI Calculator</summary>
+      <a href="/industries/steel-metals/#roi-calculator">Steel &amp; Metals ROI Calculator</a>
+      <a href="/industries/oil-gas/#roi-calculator">Oil &amp; Gas ROI Calculator</a>
+      <a href="/industries/chemicals/#roi-calculator">Chemicals ROI Calculator</a>
+      <a href="/industries/power-energy/#roi-calculator">Power &amp; Energy ROI Calculator</a>
+      <a href="/industries/cement-mining/#roi-calculator">Cement &amp; Mining ROI Calculator</a>
+      <a href="/industries/water-wastewater/#roi-calculator">Water &amp; Wastewater ROI Calculator</a>
+      <a href="/roi-calculator/">All ROI Calculators</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>Resources</summary>
+      <a href="/resources/">All Resources</a>
+      <a href="/resources/blogs/">Blogs</a>
+      <a href="/resources/white-papers/">White Papers</a>
+      <a href="/resources/benchmark-reports/">Benchmark Reports</a>
+    </details>
     <div class="nav-mobile-ctas">
-      <a href="#free-health-check">Free Health Check</a>
-      <a href="#conversion-cta" class="nav-cta-secondary">Book a Demo</a>
+      <a href="/#free-health-check">Free Health Check</a>
+      <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="nav-cta-secondary">Book a Demo</a>
     </div>
   </div>
 
@@ -2049,26 +440,20 @@ p { line-height: 1.7; color: var(--text-secondary); }
     (function () {
       try {
         var nav = document.getElementById('nav');
-        var hamburger = nav ? nav.querySelector('.nav-hamburger') : null;
+        if (!nav) return;
+        var hamburger = nav.querySelector('.nav-hamburger');
         var panel = document.getElementById('nav-mobile-panel');
-        var groups = nav ? nav.querySelectorAll('.nav-group') : [];
+        var groups = nav.querySelectorAll('.nav-group');
 
-        if (nav) {
-          window.addEventListener('scroll', function () {
-            if (window.scrollY > 10) {
-              nav.classList.add('scrolled');
-            } else {
-              nav.classList.remove('scrolled');
-            }
-          }, { passive: true });
-        }
+        window.addEventListener('scroll', function () {
+          nav.classList.toggle('scrolled', window.scrollY > 10);
+        }, { passive: true });
 
-        if (hamburger && panel && nav) {
+        if (hamburger && panel) {
           hamburger.addEventListener('click', function () {
             var isOpen = nav.classList.toggle('nav-open');
             hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           });
-
           panel.addEventListener('click', function (e) {
             if (e.target && e.target.tagName === 'A') {
               nav.classList.remove('nav-open');
@@ -2103,63 +488,28 @@ p { line-height: 1.7; color: var(--text-secondary); }
           });
         });
         document.addEventListener('click', function (e) {
-          if (nav && !nav.contains(e.target)) closeGroups();
+          if (!nav.contains(e.target)) closeGroups();
         });
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
-            var openGroup = nav ? nav.querySelector('.nav-group.open') : null;
+            var openGroup = nav.querySelector('.nav-group.open');
             closeGroups();
             if (openGroup) openGroup.querySelector('.nav-group-toggle').focus();
           }
         });
 
-        var allLinks = nav ? nav.querySelectorAll('a[href^="#"]') : [];
-        function setActive() {
-          var scrollY = window.scrollY + 80;
-          var sections = [];
-          allLinks.forEach(function (link) {
-            var id = link.getAttribute('href').slice(1);
-            var el = document.getElementById(id);
-            if (el) {
-              sections.push({ id: id, top: el.getBoundingClientRect().top + window.scrollY, link: link });
-            }
+        // Highlight the link and the menu group for the page being viewed.
+        var path = location.pathname.replace(/index\.html$/, '');
+        nav.querySelectorAll('.nav-dropdown a, .nav-m-group a').forEach(function (a) {
+          var u = new URL(a.getAttribute('href'), location.href);
+          if (path !== '/' && u.pathname === path && !u.hash) a.classList.add('nav-active');
+        });
+        groups.forEach(function (g) {
+          var hit = Array.prototype.some.call(g.querySelectorAll('.nav-dropdown a'), function (a) {
+            var u = new URL(a.getAttribute('href'), location.href);
+            return u.pathname !== '/' && !u.hash && path.indexOf(u.pathname) === 0;
           });
-          sections.sort(function (a, b) { return a.top - b.top; });
-          var current = null;
-          for (var i = 0; i < sections.length; i++) {
-            if (sections[i].top <= scrollY) {
-              current = sections[i].id;
-            }
-          }
-          allLinks.forEach(function (link) {
-            var id = link.getAttribute('href').slice(1);
-            if (id === current) {
-              link.classList.add('nav-active');
-            } else {
-              link.classList.remove('nav-active');
-            }
-          });
-          groups.forEach(function (g) {
-            g.querySelector('.nav-group-toggle').classList.toggle('nav-active', !!g.querySelector('.nav-dropdown a.nav-active'));
-          });
-        }
-
-        window.addEventListener('scroll', setActive, { passive: true });
-        setActive();
-
-        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-          anchor.addEventListener('click', function (e) {
-            var targetId = anchor.getAttribute('href').slice(1);
-            var target = document.getElementById(targetId);
-            if (target) {
-              e.preventDefault();
-              // Bar height only, so an open mobile panel doesn't shorten the scroll.
-              var bar = nav ? nav.querySelector('.nav-inner') : null;
-              var navHeight = bar ? bar.offsetHeight : 64;
-              var top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
-              window.scrollTo({ top: top, behavior: 'smooth' });
-            }
-          });
+          g.querySelector('.nav-group-toggle').classList.toggle('nav-active', hit);
         });
       } catch (err) {}
     })();
@@ -2179,11 +529,10 @@ p { line-height: 1.7; color: var(--text-secondary); }
         <div class="page-hero-inner">
           <span class="page-hero-kicker">Motor Intelligence Platform</span>
           <h1>Know Your Motors Are <span class="accent-word">Failing</span> Before Your Plant Does</h1>
-          <p class="hero-lede">SignaTE continuously monitors industrial electric motors using Electrical Signature Analysis, edge computing and AI, detecting rotor faults, bearing degradation and winding failures before they cause unplanned downtime.</p>
-          <p class="hero-subtext">For plant directors: know the financial exposure of every critical motor before it becomes an emergency. For reliability engineers: see the fault, its trajectory and the recommended maintenance window.</p>
+          <p class="hero-lede">SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.</p>
           <div class="page-hero-actions">
-            <a href="#contact" class="btn btn-primary btn-lg">Book a Free 72-Hour Motor Health Check</a>
-            <a href="#conversion-cta" class="btn btn-outline-white btn-lg">Book a Demo</a>
+            <a href="#free-health-check" class="btn btn-primary btn-lg">Book a Free 72-Hour Motor Health Check</a>
+            <a href="/roi-calculator/" class="btn btn-outline-white btn-lg">Calculate Your ROI</a>
           </div>
           <div class="hero-badges">
             <span class="hero-badge"><span class="dot"></span>Non-Intrusive</span>
@@ -2226,331 +575,113 @@ p { line-height: 1.7; color: var(--text-secondary); }
     </div>
   </div>
 
-  <!-- ═══════════════════ PROBLEM ═══════════════════ -->
-  <section id="problem" class="section-pad">
+  <!-- ═══════════════════ AT A GLANCE ═══════════════════ -->
+  <section id="key-numbers" class="section-pad bg-panel">
     <div class="container">
       <div class="reveal">
         <span class="section-label">The Problem</span>
-        <h2 class="section-heading">Four Ways Industrial Motor Maintenance Leaves Plants Exposed</h2>
+        <h2 class="section-heading">Motor Failures Give Warning. Most Plants Can't See It.</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">Most industrial plants are running with significant gaps in their motor health visibility. Each of the four dominant maintenance approaches has a structural weakness that only becomes visible when a motor fails.</p>
+        <p class="section-lede">Calendar servicing, late control-system alarms and vibration blind spots leave critical motors unwatched between inspections. SignaTE closes that gap quickly.</p>
       </div>
-      <div class="problem-grid reveal-stagger">
-        <div class="problem-card">
-          <div class="problem-num">01</div>
-          <h3>Reactive and Breakdown Maintenance</h3>
-          <p>Plants that fix motors after they fail face unplanned line stoppages, emergency logistics and rush repairs. For plant directors, every unexpected failure is both an operational crisis and an unbudgeted cost event. For reliability engineers, it means being permanently reactive rather than in control.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-num">02</div>
-          <h3>Calendar-Based Preventive Maintenance Blind Spots</h3>
-          <p>Fixed service dates create two distinct problems. Healthy motors are serviced unnecessarily, consuming budget. Meanwhile, motors that begin degrading mid-interval are missed entirely. The gap between service dates is a 90-day window during which a deteriorating motor can progress from early fault to failure.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-num">03</div>
-          <h3>Vibration Monitoring Cannot Reach Every Motor</h3>
-          <p>Vibration sensors detect mechanical faults only after physical development has begun, reading the consequence rather than the cause. They cannot practically be deployed on submersible motors, motors in hazardous-area classifications or hard-to-reach assets. Dust, heat and classified environments prevent coverage of every critical motor.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-num">04</div>
-          <h3>DCS Alarms That Fire Too Late</h3>
-          <p>Control systems alarm when a parameter crosses a threshold. By the time a DCS alarm fires, the fault condition has already developed. There is no advance maintenance window, only confirmation that a problem has arrived. Threshold alarms and predictive intelligence are not the same thing.</p>
-        </div>
+      <div class="stats-band reveal-stagger">
+        <div class="stat"><div class="stat-val">&lt;2<small>hrs</small></div><p>to connect up to 5 motors on a live plant</p></div>
+        <div class="stat"><div class="stat-val">7<small>days</small></div><p>to the first full motor health report</p></div>
+        <div class="stat"><div class="stat-val">10<small>s</small></div><p>dashboard refresh across your whole fleet</p></div>
+        <div class="stat"><div class="stat-val">0</div><p>sensors mounted on the motor body</p></div>
       </div>
+      <p class="section-more"><a class="link-arrow" href="/platform/#problem">Why conventional maintenance leaves plants exposed</a></p>
     </div>
   </section>
 
-  <!-- ═══════════════════ PLATFORM OVERVIEW ═══════════════════ -->
-  <section id="platform-overview" class="section-pad">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">The Platform</span>
-        <h2 class="section-heading">The SignaTE Motor Intelligence Platform</h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="split-band reveal">
-        <div class="split-image-col">
-          <img src="assets/SignaTE-Motor-Intelligence-Platform.webp" alt="Engineer checking a motor health score on a tablet, linked to a SignaTE sensor in the motor control panel" loading="lazy">
-        </div>
-        <div class="split-content-col">
-          <p>SignaTE is a continuous condition monitoring and motor intelligence platform built on Electrical Signature Analysis (ESA) and Motor Current Signature Analysis (MCSA), combined with edge computing and AI. It monitors every connected motor around the clock, delivering real-time health scores, fault alerts and degradation curves to a single fleet-scale dashboard.</p>
-          <p>The hardware is a CT clamp that connects at the motor control panel, outside the switchgear, with no disassembly and no sensors mounted on the motor body. Because the measurement is taken from the electrical supply, SignaTE can monitor motors that vibration-based monitoring cannot physically reach: submersible pumps, motors in ATEX hazardous-area zones and remote or hard-to-access assets.</p>
-          <p>This is what makes SignaTE distinct: it reads the electrical cause of a fault rather than the physical symptom that develops later. An AI baseline is built for each individual motor over 7 days of real production, accounting for load profile, VFD harmonics and ambient conditions. The first full health report is delivered within 7 days of deployment.</p>
-          <div class="platform-pill-row">
-            <span class="platform-pill">ESA / MCSA</span>
-            <span class="platform-pill">Edge AI</span>
-            <span class="platform-pill">CT Clamp Hardware</span>
-            <span class="platform-pill">Fleet Dashboard</span>
-            <span class="platform-pill">7-Day Go-Live</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ HOW IT WORKS ═══════════════════ -->
+  <!-- ═══════════════════ 3-STEP OVERVIEW ═══════════════════ -->
   <section id="how-it-works" class="section-pad">
     <div class="container">
       <div class="reveal">
         <span class="section-label">How It Works</span>
-        <h2 class="section-heading">From Installation to First Health Report in 7 Days</h2>
+        <h2 class="section-heading">Clamp. Baseline. Alert. Live in 7 Days.</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">SignaTE is designed for live industrial environments. Every step in the deployment sequence is built around the operational constraints of a running plant.</p>
       </div>
-      <div class="steps-layout">
-        <div class="steps-image reveal">
-          <img src="assets/From-Installation-to-First-Health-Report-in-7-Days.webp" alt="Engineer fitting a CT clamp in a control panel, with the four steps from installation on day 0 to a health report on day 7" loading="lazy">
+      <div class="steps-with-image">
+        <div class="rounded-img reveal">
+          <img src="/assets/From-Installation-to-First-Health-Report-in-7-Days.webp" alt="Engineer fitting a CT clamp in a control panel, with the four steps from installation on day 0 to a health report on day 7" loading="lazy">
         </div>
-        <div class="steps-list reveal-stagger">
-          <div class="step-item">
-            <div class="step-num-col">
-              <div class="step-num">1</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <h3>CT Clamp Installation at the Panel (Under 2 Hours)</h3>
-              <p>A SignaTE field engineer installs the CT clamp at the motor control panel, outside the switchgear, with no disassembly of the motor or the switchgear itself. Up to 5 motors are connected in under 2 hours. No plant shutdown is required, no hot work permit is needed and no IT team involvement is necessary. The motor continues running throughout.</p>
-            </div>
-          </div>
-          <div class="step-item">
-            <div class="step-num-col">
-              <div class="step-num">2</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <h3>Edge Device Connects Automatically via 4G</h3>
-              <p>The SignaTE edge device auto-connects via its embedded 4G SIM. No site network integration, no firewall configuration, no IT ticket. Within hours of deployment, the motors appear on the dashboard and health data begins streaming. The dashboard auto-refreshes every 10 seconds.</p>
-            </div>
-          </div>
-          <div class="step-item">
-            <div class="step-num-col">
-              <div class="step-num">3</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <h3>Per-Motor AI Baseline Built Over 7 Days</h3>
-              <p>Over the first 7 days of real production, SignaTE builds an individual AI baseline for each connected motor, accounting for load profile, VFD harmonics and ambient operating conditions. Operating states are segmented so that a healthy motor running under transient load does not trigger a steady-state alert. The baseline re-anchors automatically after a confirmed maintenance event.</p>
-            </div>
-          </div>
-          <div class="step-item">
-            <div class="step-num-col">
-              <div class="step-num">4</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <h3>First Health Report Delivered Within 7 Days</h3>
-              <p>Within 7 days of deployment, the first full motor health report is delivered, covering health scores per motor, any faults detected, the degradation trajectory for each fault and the recommended maintenance window. From this point, the platform monitors continuously and alerts via mobile app and email when fault type, severity trend or recommended action changes.</p>
-            </div>
-          </div>
+        <div class="steps3 reveal-stagger">
+          <div class="step3"><h3>Clamp &amp; Connect</h3><p>CT clamps fit at the motor control panel, with no shutdown and no IT work. The device connects over 4G.</p></div>
+          <div class="step3"><h3>Baseline &amp; Score</h3><p>A 7-day AI baseline for each motor, then a live 0 to 100 health score.</p></div>
+          <div class="step3"><h3>Alert &amp; Maintain</h3><p>Fault type, trend and the recommended maintenance window, sent to the right people.</p></div>
         </div>
       </div>
+      <p class="section-more"><a class="link-arrow" href="/platform/#how-it-works">See the full deployment timeline</a></p>
     </div>
   </section>
 
-  <!-- ═══════════════════ FAULT DETECTION ═══════════════════ -->
-  <section id="fault-detection" class="section-pad">
+  <!-- ═══════════════════ CAPABILITIES (interactive walkthrough) ═══════════════════ -->
+  <section id="capabilities" class="section-pad bg-canvas">
     <div class="container">
       <div class="reveal">
-        <span class="section-label">Fault Detection</span>
-        <h2 class="section-heading">Detecting Faults at the Electrical Source, Not the Mechanical Symptom</h2>
+        <span class="section-label">The Platform</span>
+        <h2 class="section-heading">One Platform From Fault Signature to Work Order</h2>
         <div class="section-divider"></div>
       </div>
-      <div class="fault-layout">
-        <div class="fault-content reveal">
-          <p>SignaTE uses ESA to read the electrical fault signature carried in the motor's current waveform. Because it reads the electrical cause of a fault rather than the physical consequence, it identifies problems at inception, before any mechanical symptom has developed to the point where vibration monitoring would detect it.</p>
-          <div class="fault-categories">
-            <div class="fault-cat">
-              <div class="fault-cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>
-              </div>
-              <div class="fault-cat-body">
-                <h4>Rotor Faults</h4>
-                <p>Rotor bar integrity degradation is detectable in the current waveform long before any mechanical vibration or audible symptom emerges. SignaTE detects this signature and tracks its progression on the health score curve.</p>
-              </div>
-            </div>
-            <div class="fault-cat">
-              <div class="fault-cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 2"/></svg>
-              </div>
-              <div class="fault-cat-body">
-                <h4>Bearing Degradation</h4>
-                <p>ESA captures bearing-related fault signatures in the current spectrum, providing an independent detection path that does not depend on physical access to the motor body, particularly significant for submersible and hazardous-area motors.</p>
-              </div>
-            </div>
-            <div class="fault-cat">
-              <div class="fault-cat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              </div>
-              <div class="fault-cat-body">
-                <h4>Winding Failures</h4>
-                <p>Insulation degradation and turn-to-turn faults produce characteristic changes in the motor's electrical behaviour. Early detection gives maintenance teams the opportunity to plan a controlled rewind or replacement rather than responding to an in-service breakdown.</p>
-              </div>
-            </div>
-          </div>
-          <div class="score-visual">
-            <div class="score-ring">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <circle class="score-ring-track" cx="24" cy="24" r="20"/>
-                <circle class="score-ring-fill" cx="24" cy="24" r="20"/>
-              </svg>
-              <div class="score-label">
-                <span class="score-num">75</span>
-                <span class="score-sub">Score</span>
-              </div>
-            </div>
-            <div class="score-text">
-              <h4>0 to 100 Health Score</h4>
-              <p>Rather than a binary alarm, every motor receives a degradation curve reflecting fault severity, rate of decline and criticality weighting. Plan intervention at the right moment, not after the fact.</p>
-            </div>
-          </div>
+      <div class="tabs reveal" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Platform capabilities">
+          <button type="button" class="tab-btn" role="tab" id="tab-detect" aria-controls="panel-detect" aria-selected="true">Detect</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-score" aria-controls="panel-score" aria-selected="false" tabindex="-1">Score</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-alert" aria-controls="panel-alert" aria-selected="false" tabindex="-1">Alert</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-integrate" aria-controls="panel-integrate" aria-selected="false" tabindex="-1">Integrate</button>
         </div>
-        <div class="fault-image reveal">
-          <img src="assets/fault-detection-esa.webp" alt="Industrial motor rotor with electrical signature analysis waveform visualisation" loading="lazy">
+        <div class="tab-panel" role="tabpanel" id="panel-detect" aria-labelledby="tab-detect">
+          <div>
+            <h3>Faults caught at the electrical source</h3>
+            <p>Electrical Signature Analysis reads the cause of a fault in the motor's current, before mechanical symptoms appear.</p>
+            <ul><li>Rotor faults</li><li>Bearing degradation</li><li>Winding failures</li></ul>
+            <a class="link-arrow" href="/platform/#fault-detection">How fault detection works</a>
+          </div>
+          <div class="rounded-img tab-visual"><img src="/assets/fault-detection-esa.webp" alt="Industrial motor with rotor, bearing and winding fault signatures and a falling health score trend" loading="lazy"></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ WHY SIGNATE ═══════════════════ -->
-  <section id="why-signate" class="section-pad">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Why SignaTE</span>
-        <h2 class="section-heading">Why Engineering Teams and Plant Directors Choose SignaTE</h2>
-        <div class="section-divider"></div>
-        <p class="section-lede">SignaTE is designed to close the coverage and detection gaps that existing monitoring programmes leave open. Each differentiator addresses a specific limitation of conventional approaches.</p>
-      </div>
-      <div class="differentiators-grid reveal-stagger">
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3H8l-2 4h12l-2-4z"/></svg>
+        <div class="tab-panel" role="tabpanel" id="panel-score" aria-labelledby="tab-score" hidden>
+          <div>
+            <h3>A health score, not just an alarm</h3>
+            <p>Every motor gets a 0 to 100 score that reflects fault severity, rate of decline and criticality. Try the example states.</p>
+            <ul><li>Per-motor AI baseline, aware of load and VFDs</li><li>Degradation trend for every fault</li><li>Fleet view filtered by score, fault and location</li></ul>
           </div>
-          <h3>Monitors From the Panel, Not the Motor</h3>
-          <p>The CT clamp connects at the motor control panel outside the switchgear. No sensors are mounted on the motor body, which means SignaTE can monitor submersible motors, motors in remote locations and motors in ATEX hazardous-area zones that vibration monitoring cannot practically cover.</p>
+          <div class="health-card" data-health>
+          <div class="health-card-top">
+            <div class="hring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="val" cx="50" cy="50" r="46"/></svg>
+              <div class="hring-num"><b>0</b><span>Health</span></div></div>
+            <div><h4>Hot strip mill drive: <span data-health-label>Healthy</span></h4>
+              <p data-health-desc>No developing fault detected. Monitoring continues.</p></div>
+          </div>
+          <div class="health-controls" role="group" aria-label="Show an example health state">
+            <button type="button" data-score="92" data-label="Healthy" data-desc="No developing fault detected. Monitoring continues." aria-pressed="true">Healthy</button>
+            <button type="button" data-score="64" data-label="Watch" data-desc="Bearing-related signature developing. Plan intervention at the next suitable stop." aria-pressed="false">Watch</button>
+            <button type="button" data-score="31" data-label="Act now" data-desc="Fault progressing quickly. Recommended window: schedule maintenance urgently." aria-pressed="false">Act now</button>
+          </div>
+          <div class="health-rows">
+            <div class="health-row"><span>Dashboard refresh</span><b>Every 10 s</b></div>
+            <div class="health-row"><span>AI baseline</span><b>7 days, per motor</b></div>
+            <div class="health-row"><span>Alerts</span><b>Mobile app + email</b></div>
+          </div>
+          <p class="note health-note">Example states for illustration.</p>
         </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          </div>
-          <h3>Detects Faults Before Vibration Symptoms Appear</h3>
-          <p>ESA reads the electrical cause of a fault. Vibration monitoring reads the physical consequence after it has already developed. By detecting faults at the electrical signature stage, SignaTE gives maintenance teams advance notice and a planned maintenance window rather than a reactive emergency.</p>
         </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div class="tab-panel" role="tabpanel" id="panel-alert" aria-labelledby="tab-alert" hidden>
+          <div>
+            <h3>The right alert, with a maintenance window</h3>
+            <p>Alerts tell your team what is wrong, how fast it is progressing and when to act.</p>
+            <ul><li>Mobile app and email alerts</li><li>Fault type, severity trend and recommended window</li><li>Monthly executive PDF report</li></ul>
           </div>
-          <h3>Per-Motor AI Baseline With Load and VFD Awareness</h3>
-          <p>Every connected motor receives its own baseline, built over 7 days of real production on that specific asset. The baseline accounts for load profile, VFD harmonics and ambient conditions, preventing transient operating states from generating false alerts on healthy motors.</p>
+          <div class="rounded-img tab-visual"><img src="/assets/health-check-report.webp" alt="Engineer holding a motor health report beside an industrial motor control panel" loading="lazy"></div>
         </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="tab-panel" role="tabpanel" id="panel-integrate" aria-labelledby="tab-integrate" hidden>
+          <div>
+            <h3>Works with the systems you already use</h3>
+            <p>Motor health data flows into your plant and maintenance systems, so alerts can become work orders.</p>
+            <ul><li>DCS, SCADA, PI System, SAP PM and Maximo</li><li>OPC-UA, Modbus TCP and REST/Webhooks</li><li>Embedded 4G: no site network or IT ticket</li></ul>
+            <a class="link-arrow" href="/platform/#platform-capabilities">All capabilities</a>
           </div>
-          <h3>Zero-Shutdown Deployment</h3>
-          <p>Installation across 5 motors takes under 2 hours on a live plant. No shutdown, no hot work permit, no IT team. The edge device connects via embedded 4G SIM and appears on the dashboard within hours. Plants can deploy SignaTE without scheduling a production stop.</p>
-        </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l4-4 4 4"/><path d="M12 2v10.5"/><path d="M5 10H3a1 1 0 00-1 1v9a1 1 0 001 1h18a1 1 0 001-1v-9a1 1 0 00-1-1h-2"/></svg>
-          </div>
-          <h3>Live in 7 Days</h3>
-          <p>Health scores update in real time from Day 1 of deployment. The first full motor health report, covering health scores, detected faults, degradation curves and recommended maintenance windows, is delivered within 7 days. Time-to-value is measured in days, not months.</p>
-        </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          </div>
-          <h3>Fleet-Scale Dashboard Across All Sites</h3>
-          <p>Every monitored motor across every plant site appears in a single dashboard. Engineers can filter by health score, fault type, physical location and asset criticality. The dashboard auto-refreshes every 10 seconds, so the view is always current.</p>
-        </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </div>
-          <h3>Integration With DCS, SCADA, PI System, SAP PM and Maximo</h3>
-          <p>SignaTE connects to existing plant systems via OPC-UA, Modbus TCP and REST/Webhooks. Motor health data flows into the systems reliability engineers and maintenance planners already use. SAP PM and Maximo integration means fault alerts can directly inform work order creation.</p>
-        </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>Complements Existing Vibration Programmes</h3>
-          <p>ESA and vibration monitoring detect different things at different points in the fault timeline. Most plants that add SignaTE keep their vibration programme running. SignaTE fills the coverage gaps (submersible, hazardous-area, remote motors) and the detection timing gap, while vibration monitoring continues to serve what it covers well.</p>
-        </div>
-        <div class="diff-card">
-          <div class="diff-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          </div>
-          <h3>Built by Tata Elxsi</h3>
-          <p>SignaTE is a product of Tata Elxsi, bringing industrial-grade engineering discipline to hardware, firmware and the AI platform. The hardware is rated IP66, operates from minus 10 to plus 60 degrees Celsius, is EMI-hardened and IEC 61000-4 certified. ATEX Zone 2 option available.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ PLATFORM CAPABILITIES ═══════════════════ -->
-  <section id="platform-capabilities" class="section-pad">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Capabilities</span>
-        <h2 class="section-heading">Platform and Hardware Capabilities</h2>
-        <div class="section-divider"></div>
-        <p class="section-lede">SignaTE is built for the operational and technical requirements of large industrial facilities. The platform, hardware and integration architecture are specified to meet the conditions and system demands of heavy industry.</p>
-      </div>
-      <div class="capabilities-grid reveal-stagger">
-        <div class="cap-card">
-          <div class="cap-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          </div>
-          <div class="cap-body">
-            <h3>Real-Time Dashboard Refreshing Every 10 Seconds</h3>
-            <p>The fleet dashboard updates every 10 seconds, giving operations teams a current view of motor health across all monitored assets. Filter options include health score, fault type, physical location and asset criticality, so engineers can direct attention to the motors that need it most.</p>
-          </div>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="cap-body">
-            <h3>Hardware Rated for Industrial Environments</h3>
-            <p>IP66 ingress protection rating. Temperature range: minus 10 to plus 60 degrees Celsius. EMI-hardened and IEC 61000-4 certified, designed to function reliably in motor control centres and industrial switchrooms. ATEX Zone 2 certified option available for hazardous-area deployments.</p>
-          </div>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </div>
-          <div class="cap-body">
-            <h3>Plant System Integrations via OPC-UA, Modbus TCP and REST/Webhooks</h3>
-            <p>SignaTE integrates with DCS, SCADA, PI System, SAP PM and Maximo. Motor health data and fault alerts can be surfaced directly within the systems maintenance planners already work in, and fault events can trigger work orders in SAP PM or Maximo without manual data transfer.</p>
-          </div>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.14 1.2 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z"/></svg>
-          </div>
-          <div class="cap-body">
-            <h3>Mobile App and Email Alerts With Fault Detail</h3>
-            <p>When a fault is detected or a health score changes materially, alerts are sent via mobile app and email. Each alert includes the fault type, severity trend and recommended maintenance window, giving the recipient the information needed to make a maintenance planning decision.</p>
-          </div>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <div class="cap-body">
-            <h3>Monthly Automated Executive PDF Reports</h3>
-            <p>Every month, SignaTE delivers an automated PDF health report to operations leadership, covering fleet health trend, faults detected during the period, maintenance actions recommended and an ROI summary. Plant directors and maintenance heads get a regular, structured view without requiring them to log into the dashboard.</p>
-          </div>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6s1-2 7-2 7 2 7 2v12s-1-2-7-2-7 2-7 2V6zM15 6s1-2 7-2v14s-6 0-7 2V6z"/></svg>
-          </div>
-          <div class="cap-body">
-            <h3>Wireless Connectivity via Embedded 4G SIM</h3>
-            <p>The edge device connects to the SignaTE platform via an embedded 4G SIM, with no dependency on the site's IT network, no firewall configuration and no IT team involvement. Data begins streaming to the dashboard within hours of deployment, maintained independently of plant network availability.</p>
-          </div>
+          <div class="rounded-img tab-visual"><img src="/assets/SignaTE-Motor-Intelligence-Platform.webp" alt="Engineer checking a motor health score on a tablet, linked to a SignaTE sensor in the motor control panel" loading="lazy"></div>
         </div>
       </div>
     </div>
@@ -2561,231 +692,96 @@ p { line-height: 1.7; color: var(--text-secondary); }
     <div class="container">
       <div class="reveal">
         <span class="section-label">Industries</span>
-        <h2 class="section-heading">Industries Where Motor Health Is a Production-Critical Concern</h2>
+        <h2 class="section-heading">Built for Production-Critical Industries</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">Electric motors are central to continuous and batch production across heavy industry. In every sector below, unplanned motor failure carries direct production, safety and cost consequences.</p>
+        <p class="section-lede">Choose your industry to see its critical motors, failure modes and its own ROI calculator.</p>
       </div>
-      <div class="industries-image-row reveal">
-        <img src="assets/industry-steel-plant.webp" alt="Steel plant rolling mill with hot billet and heavy driven motor equipment" loading="lazy">
-        <img src="assets/industry-submersible-pump.webp" alt="Submersible pump motor installation at water treatment facility" loading="lazy">
+      <div class="res-grid reveal-stagger">
+        <a class="res-card" href="/industries/steel-metals/">
+          <div class="res-card-img"><img src="/assets/industry-steel-plant.webp" alt="Steel plant rolling mill with a hot billet and heavy motor-driven equipment" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>Steel &amp; Metals</h3>
+            <p>Blast Furnace Blower Motors, Hot Strip Mill Drives, Caster Withdrawal Motors.</p>
+            <div class="res-meta"><span>Industry page + ROI calculator</span><span class="link-arrow">Explore</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/industries/oil-gas/">
+          <div class="res-card-img"><img src="/assets/Hero-image.webp" alt="Electric motor monitored by a SignaTE sensor in a process plant with overhead pipework" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>Oil &amp; Gas</h3>
+            <p>Pipeline Pump Motors, Gas Compressor Drives, LNG Train Compressor Motors.</p>
+            <div class="res-meta"><span>Industry page + ROI calculator</span><span class="link-arrow">Explore</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/industries/chemicals/">
+          <div class="res-card-img"><img src="/assets/fault-detection-esa.webp" alt="Industrial motor with rotor, bearing and winding fault signatures and a falling health score trend" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>Chemicals &amp; Petrochemicals</h3>
+            <p>Reactor Agitators, Process Pump Motors, Compressor Motors.</p>
+            <div class="res-meta"><span>Industry page + ROI calculator</span><span class="link-arrow">Explore</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/industries/power-energy/">
+          <div class="res-card-img"><img src="/assets/ct-clamp-installation.webp" alt="Field engineer fitting a SignaTE CT clamp in a motor control panel, with steps from installation to day-7 health report" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>Power &amp; Energy</h3>
+            <p>Boiler Feed Pumps, Forced Draft Fans, Induced Draft Fans.</p>
+            <div class="res-meta"><span>Industry page + ROI calculator</span><span class="link-arrow">Explore</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/industries/cement-mining/">
+          <div class="res-card-img"><img src="/assets/health-check-report.webp" alt="Engineer holding a motor health report beside an industrial motor control panel" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>Cement &amp; Mining</h3>
+            <p>Ball Mill Drives, Kiln Drives, Conveyor Motors.</p>
+            <div class="res-meta"><span>Industry page + ROI calculator</span><span class="link-arrow">Explore</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/industries/water-wastewater/">
+          <div class="res-card-img"><img src="/assets/industry-submersible-pump.webp" alt="Vertical pump motors at a water treatment plant beside the aeration basins" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>Water &amp; Wastewater</h3>
+            <p>Submersible Pumps, Aerator Drives, Sludge Pumps.</p>
+            <div class="res-meta"><span>Industry page + ROI calculator</span><span class="link-arrow">Explore</span></div>
+          </div>
+        </a>
       </div>
-      <div class="industries-grid reveal-stagger">
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 2v4M12 18v4M4 12H2M22 12h-2"/></svg></div>
-          <h3>Steel and Metals</h3>
-          <p>Blast furnace blowers, rolling mill drives, cooling fans and pump motors operate under continuous heavy load. A failure in a critical drive motor can halt production across the entire line.</p>
-        </div>
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-          <h3>Oil and Gas</h3>
-          <p>Pump motors, compressor drives and injection motors running in classified hazardous areas where manual vibration inspection is restricted. ESA-based monitoring from the panel provides coverage where sensor-on-motor approaches cannot safely operate.</p>
-        </div>
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
-          <h3>Chemicals and Petrochemicals</h3>
-          <p>Continuous process plants cannot absorb unplanned motor failures without significant production loss and potential safety risk. Reactor feed pumps, agitators and compressors must be monitored with enough advance notice to plan shutdowns.</p>
-        </div>
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
-          <h3>Power and Energy</h3>
-          <p>Boiler feed pumps, cooling water pumps and induced draft fans are critical to maintaining generation output. Degradation in any of these assets directly affects plant availability. Early fault detection supports both reliability and regulatory compliance.</p>
-        </div>
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-          <h3>Cement and Mining</h3>
-          <p>Kiln drives, ball mill motors and crusher drives operate in dusty, high-temperature environments that make manual inspection difficult and vibration sensor reliability inconsistent. Panel-based monitoring provides continuous coverage regardless of ambient conditions.</p>
-        </div>
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
-          <h3>Water and Wastewater</h3>
-          <p>Submersible pump motors and remote pumping station motors are among the most difficult assets to monitor conventionally. ESA monitoring from the control panel covers these assets with no access to the motor body required.</p>
-        </div>
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
-          <h3>Manufacturing</h3>
-          <p>Production line motors, conveyor drives, HVAC plant and compressor motors contribute to overall equipment effectiveness. Unplanned failure in any of these assets disrupts schedules, delays orders and creates expediting costs. Predictive monitoring shifts maintenance from reactive to planned.</p>
-        </div>
-        <div class="industry-card">
-          <div class="ind-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
-          <h3>Pharma and Food</h3>
-          <p>GMP environments and food-safe production areas have strict controls over maintenance activity. Planned maintenance windows are essential and emergency intervention during production is costly and potentially compliance-critical. Early fault detection gives maintenance teams advance notice to schedule work outside production runs.</p>
-        </div>
-      </div>
+      <p class="note section-more">SignaTE also serves manufacturing, pharmaceutical and food plants.</p>
     </div>
   </section>
 
-  <!-- ═══════════════════ ROI & SAVINGS ═══════════════════ -->
+  <!-- ═══════════════════ IMPACT / ROI ═══════════════════ -->
   <section id="roi-savings" class="section-pad">
     <div class="container">
       <div class="reveal">
-        <span class="section-label">ROI &amp; Savings</span>
-        <h2 class="section-heading">What Avoided Failures and Better Maintenance Are Worth to Your Plant</h2>
+        <span class="section-label">Impact</span>
+        <h2 class="section-heading">What Avoided Failures Are Worth to Your Plant</h2>
         <div class="section-divider"></div>
       </div>
-      <div class="roi-layout">
-        <div class="roi-categories reveal-stagger">
-          <div class="roi-cat">
-            <div class="roi-cat-num">1</div>
-            <div>
-              <h3>Avoided Unplanned Downtime</h3>
-              <p>When a motor fails unexpectedly, the cost is not just the repair: it is the production that stops, the batches that are lost, the orders that are delayed and the emergency logistics that follow. The magnitude of this cost per hour varies significantly by industry, plant size and the criticality of the specific motor in the process.</p>
-            </div>
-          </div>
-          <div class="roi-cat">
-            <div class="roi-cat-num">2</div>
-            <div>
-              <h3>Avoided Repair and Replacement Costs</h3>
-              <p>A motor caught at an early fault stage can often be repaired or rewound during a planned stop. The same motor, run to failure, may require emergency replacement with the associated procurement time, expediting costs and potential damage to connected equipment.</p>
-            </div>
-          </div>
-          <div class="roi-cat">
-            <div class="roi-cat-num">3</div>
-            <div>
-              <h3>Energy Efficiency Gains</h3>
-              <p>A motor operating with developing winding or rotor faults draws more current to produce the same mechanical output. Early detection and planned correction of these faults can recover energy consumption that the fault was wasting.</p>
-            </div>
-          </div>
-        </div>
-        <div class="roi-cta-panel reveal">
-          <h3>Calculate What It's Worth for Your Plant</h3>
-          <p>Use the SignaTE ROI and Savings Calculator to enter your own operational numbers and see what these three categories of value are worth for your specific plant and motor fleet.</p>
-          <a href="#contact" class="btn btn-primary btn-lg">Calculate Your Savings</a>
-        </div>
+      <div class="card-grid card-grid--3 reveal-stagger">
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Avoided unplanned downtime</h3><p>Lost production, spoiled batches and emergency logistics are avoided.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><h3>Lower repair costs</h3><p>An early-stage fault can be repaired in a planned stop, not replaced in an emergency.</p></div>
+        <div class="icard"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><h3>Energy recovered</h3><p>A motor with a developing fault draws extra current. Fixing the fault early recovers that energy.</p></div>
+      </div>
+      <div class="section-cta-row reveal">
+        <a href="/roi-calculator/" class="btn btn-primary btn-lg">Calculate Your ROI</a>
+        <a href="/platform/#pilot-programme" class="btn btn-secondary btn-lg">Validate With a 90-Day Pilot</a>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ FREE HEALTH CHECK ═══════════════════ -->
-  <section id="free-health-check" class="section-pad">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Free Health Check</span>
-        <h2 class="section-heading">Free 72-Hour Motor Health Check: See What Your Critical Motors Are Telling You</h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="offer-layout">
-        <div class="offer-body reveal">
-          <p>The SignaTE Free 72-Hour Motor Health Check is a no-cost, no-disruption way to find out the actual health status of up to 5 of your most critical motors. There is no obligation and no plant shutdown involved at any point.</p>
-          <p>A SignaTE field engineer visits your site and installs the CT clamp hardware at the motor control panel for up to 5 motors. Installation across all 5 motors takes under 2 hours on a live plant, with no shutdown, no hot work permit and no IT team involvement. The motors continue running throughout.</p>
-          <p>Over 72 hours, the edge device collects continuous ESA data from all connected motors. Within 7 days of deployment, you receive a full motor health report covering the health score for each motor, any faults detected, the degradation trajectory for each fault and the recommended maintenance window.</p>
-          <div class="offer-highlights">
-            <div class="offer-highlight">
-              <div class="offer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-              <p>Up to 5 critical motors monitored</p>
-            </div>
-            <div class="offer-highlight">
-              <div class="offer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-              <p>Under 2 hours installation on live plant</p>
-            </div>
-            <div class="offer-highlight">
-              <div class="offer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-              <p>No shutdown, no hot work permit, no IT team</p>
-            </div>
-            <div class="offer-highlight">
-              <div class="offer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-              <p>Full health report delivered within 7 days</p>
-            </div>
-            <div class="offer-highlight">
-              <div class="offer-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
-              <p>No cost. No commitment to full deployment</p>
-            </div>
-          </div>
-          <div class="offer-badge-row">
-            <span class="offer-badge">72 Hours ESA Data Collection</span>
-            <span class="offer-badge">Report Within 7 Days</span>
-            <span class="offer-badge">Zero Disruption</span>
-          </div>
-          <div style="margin-top: 2rem;">
-            <a href="#contact" class="btn btn-primary btn-lg">Book a Free 72-Hour Motor Health Check</a>
-          </div>
-        </div>
-        <div class="offer-image reveal">
-          <img src="assets/Free-72-Hour-Motor-Health-Check.webp" alt="SignaTE fleet dashboard showing health scores for each motor in a hot strip mill" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ PILOT PROGRAMME ═══════════════════ -->
-  <section id="pilot-programme" class="section-pad">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">90-Day Pilot</span>
-        <h2 class="section-heading">90-Day Pilot Programme: Validate at Scale Before Full Deployment</h2>
-        <div class="section-divider"></div>
-      </div>
-      <div class="pilot-inner">
-        <div class="pilot-body reveal">
-          <p>For organisations that want to assess SignaTE's performance across a larger set of motors and over a longer period before committing to a full deployment, the 90-Day Pilot Programme provides a structured evaluation path.</p>
-          <p>You select the motors you consider most critical to your operation. SignaTE connects to that set, collects continuous ESA data for 90 days and delivers regular health reports throughout the period. At the end of 90 days, the results show what faults were detected, at what stage they were caught and what the maintenance outcome would have been without early warning.</p>
-          <p>The pilot is designed to give reliability engineers and maintenance heads the technical evidence they need and to give plant directors and operations leaders the business case they need. Both audiences see the same 90 days of data, presented in the terms most relevant to their decisions.</p>
-          <div style="margin-top: 2rem;">
-            <a href="#contact" class="btn btn-secondary">Request a 90-Day Pilot</a>
-          </div>
-        </div>
-        <div class="pilot-timeline reveal-stagger">
-          <div class="pilot-milestone">
-            <div class="pilot-m-track">
-              <div class="pilot-m-dot"></div>
-              <div class="pilot-m-line"></div>
-            </div>
-            <div class="pilot-m-body">
-              <div class="m-label">Day 1</div>
-              <h4>Installation and Go-Live</h4>
-              <p>CT clamp installed at the motor control panel across your selected critical motors. Edge device connects via 4G. Motors appear on the dashboard within hours.</p>
-            </div>
-          </div>
-          <div class="pilot-milestone">
-            <div class="pilot-m-track">
-              <div class="pilot-m-dot"></div>
-              <div class="pilot-m-line"></div>
-            </div>
-            <div class="pilot-m-body">
-              <div class="m-label">Day 7</div>
-              <h4>First Health Report</h4>
-              <p>AI baselines complete. First full motor health report delivered, covering health scores, any faults detected and degradation trajectories to date.</p>
-            </div>
-          </div>
-          <div class="pilot-milestone">
-            <div class="pilot-m-track">
-              <div class="pilot-m-dot"></div>
-              <div class="pilot-m-line"></div>
-            </div>
-            <div class="pilot-m-body">
-              <div class="m-label">Days 7 to 90</div>
-              <h4>Continuous Monitoring and Regular Reports</h4>
-              <p>Continuous ESA data collection. Regular health updates and alerts throughout the pilot period. Live access to the fleet dashboard for all monitored motors.</p>
-            </div>
-          </div>
-          <div class="pilot-milestone">
-            <div class="pilot-m-track">
-              <div class="pilot-m-dot"></div>
-            </div>
-            <div class="pilot-m-body">
-              <div class="m-label">Day 90</div>
-              <h4>Pilot Results Review</h4>
-              <p>Full pilot results reviewed with both engineering and business stakeholders. Faults detected, timing of detection, recommended maintenance outcomes and business case summary.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ TATA ELXSI HERITAGE ═══════════════════ -->
+  <!-- ═══════════════════ HARDWARE / TATA ELXSI ═══════════════════ -->
   <section id="tata-elxsi-heritage" class="section-pad">
     <div class="container">
       <div class="reveal">
-        <span class="section-label">Our Heritage</span>
+        <span class="section-label">Hardware</span>
         <h2 class="section-heading" style="color: #fff;">Built by Tata Elxsi</h2>
         <div class="section-divider"></div>
       </div>
       <div class="heritage-layout">
         <div class="heritage-body reveal">
-          <p>SignaTE is a product of Tata Elxsi, an engineering and technology services company with deep capability across industrial product development, embedded systems and AI-driven platforms.</p>
-          <p>The SignaTE hardware, firmware and AI platform reflect the product engineering discipline that Tata Elxsi brings to complex industrial environments. The hardware is rated IP66, operates across a temperature range of minus 10 to plus 60 degrees Celsius, is EMI-hardened and IEC 61000-4 certified. An ATEX Zone 2 certified option is available for motors operating in hazardous-area classifications.</p>
-          <p>The platform is designed to meet the reliability, security and integration demands of large industrial operations, not laboratory or light-commercial conditions. The combination of Tata Elxsi's engineering background and the specific requirements of heavy industrial motor monitoring shaped every element of SignaTE's design, from the CT clamp hardware to the fleet-scale dashboard and the AI baseline engine.</p>
-          <div class="heritage-specs" style="margin-top: 2rem;">
+          <p>Industrial-grade hardware, firmware and AI from Tata Elxsi's product engineering teams, designed for motor control centres and switchrooms rather than laboratory conditions.</p>
+          <div class="heritage-specs">
             <div class="heritage-spec">
               <div class="spec-val">IP66</div>
               <div class="spec-label">Ingress Protection Rating</div>
@@ -2805,41 +801,97 @@ p { line-height: 1.7; color: var(--text-secondary); }
           </div>
         </div>
         <div class="heritage-image reveal">
-          <img src="assets/Built-by-Tata-Elxsi.webp" alt="Tata Elxsi engineers reviewing a motor design next to the SignaTE sensor, with IP66, -10 to +60°C, IEC 61000-4 and ATEX Zone 2 ratings" loading="lazy">
+          <img src="/assets/Built-by-Tata-Elxsi.webp" alt="Tata Elxsi engineers reviewing a motor design next to the SignaTE sensor, with IP66, -10 to +60°C, IEC 61000-4 and ATEX Zone 2 ratings" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ WHO IT'S FOR ═══════════════════ -->
-  <section id="who-its-for" class="section-pad">
+  <!-- ═══════════════════ FREE HEALTH CHECK ═══════════════════ -->
+  <section id="free-health-check" class="section-pad">
     <div class="container">
       <div class="reveal">
-        <span class="section-label">Who It's For</span>
-        <h2 class="section-heading">Built for the People Responsible for Industrial Motor Reliability</h2>
+        <span class="section-label">Free Health Check</span>
+        <h2 class="section-heading">Free 72-Hour Motor Health Check</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">SignaTE addresses three distinct audiences, each with different priorities and different questions about motor health monitoring. The platform is designed to serve all three.</p>
       </div>
-      <div class="personas-image-top reveal">
-        <img src="assets/personas-industrial-team.webp" alt="Plant director, maintenance head and reliability engineer reviewing motor data in industrial control room" loading="lazy">
-      </div>
-      <div class="personas-grid reveal-stagger">
-        <div class="persona-card">
-          <div class="persona-role-badge">Plant Directors &amp; Owners</div>
-          <h3>Operational Continuity and Financial Exposure</h3>
-          <p>Your concern is operational continuity and the financial exposure that comes with unplanned downtime. Every critical motor that fails without warning is a production stoppage, an emergency response and an unbudgeted cost. SignaTE gives you a continuous view of the health of every critical motor on your plant, with fault alerts that arrive in advance of failure. The monthly executive PDF report gives you a structured summary of fleet health, detected faults and recommended maintenance actions without requiring you to manage the platform day to day.</p>
+      <div class="offer-layout">
+        <div class="offer-body reveal">
+          <p>See what your most critical motors are telling you, at no cost and with no disruption.</p>
+          <ul class="check-list">
+            <li>Up to 5 critical motors monitored</li>
+            <li>Under 2 hours to install, with no shutdown, hot work permit or IT team</li>
+            <li>Full health report within 7 days</li>
+            <li>No cost and no commitment to full deployment</li>
+          </ul>
+          <div class="offer-cta">
+            <a href="/?msg=I%27d%20like%20to%20book%20a%20Free%2072-Hour%20Motor%20Health%20Check.#contact" class="btn btn-primary btn-lg">Book a Free 72-Hour Motor Health Check</a>
+          </div>
         </div>
-        <div class="persona-card">
-          <div class="persona-role-badge">Maintenance Heads</div>
-          <h3>Planned Maintenance Within a Tight Schedule</h3>
-          <p>Your challenge is planning maintenance work around a production schedule that leaves limited windows and a maintenance budget that has to be justified. Calendar-based servicing consumes resources on healthy motors while leaving degrading ones undetected. SignaTE tells you which motors need attention now, which are healthy and which are degrading at a rate that allows you to schedule intervention at the next planned stop. Work order integration with SAP PM and Maximo means fault alerts move directly into your existing maintenance planning workflow.</p>
-        </div>
-        <div class="persona-card">
-          <div class="persona-role-badge">Reliability Engineers</div>
-          <h3>Accurate Detection, Full Coverage, Clean Integration</h3>
-          <p>Your requirement is technical: accurate fault detection, low noise, coverage of motors that existing monitoring cannot reach and integration with the systems you already use. SignaTE uses ESA to detect rotor faults, bearing degradation and winding failures at the electrical signature stage, before any mechanical symptom develops. The per-motor AI baseline accounts for load profile, VFD harmonics and operating states, so the health score reflects genuine fault progression. Integration via OPC-UA, Modbus TCP and REST/Webhooks means SignaTE data flows into your DCS, SCADA, PI System or asset management platform. And because ESA is additive rather than a replacement for vibration monitoring, SignaTE extends your coverage without requiring you to dismantle an existing programme.</p>
+        <div class="offer-image reveal">
+          <img src="/assets/Free-72-Hour-Motor-Health-Check.webp" alt="SignaTE fleet dashboard showing health scores for each motor in a hot strip mill" loading="lazy">
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FAQ ═══════════════════ -->
+  <section id="faq" class="section-pad bg-panel">
+    <div class="container">
+      <div class="reveal section-head-center">
+        <span class="section-label">FAQs</span>
+        <h2 class="section-heading">Questions Plant Teams Ask First</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>What does SignaTE monitor?</summary><div class="faq-a"><p>SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score.</p></div></details>
+        <details class="faq-item"><summary>Do we need to shut down the plant to install it?</summary><div class="faq-a"><p>No. CT clamps fit at the motor control panel, outside the switchgear, on live equipment. Up to 5 motors are connected in under 2 hours, with no shutdown, no hot work permit and no IT team.</p></div></details>
+        <details class="faq-item"><summary>How is it different from vibration monitoring?</summary><div class="faq-a"><p>Vibration reads the mechanical symptom once it has developed. Electrical Signature Analysis reads the electrical signature of the fault, and covers submersible, hazardous-area and remote motors from the panel. Most plants use both.</p></div></details>
+        <details class="faq-item"><summary>Does it work on VFD-driven motors?</summary><div class="faq-a"><p>Yes. Each motor gets its own AI baseline over 7 days of real production, which accounts for load profile, VFD harmonics and operating states.</p></div></details>
+        <details class="faq-item"><summary>Does it need our IT network?</summary><div class="faq-a"><p>No. The edge device connects through its own embedded 4G SIM, so there is no site network integration, firewall change or IT ticket.</p></div></details>
+        <details class="faq-item"><summary>What do we get from the free health check?</summary><div class="faq-a"><p>A full health report for up to 5 critical motors within 7 days. It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FEATURED RESOURCES ═══════════════════ -->
+  <section id="featured-resources" class="section-pad bg-canvas">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Resources</span>
+        <h2 class="section-heading">Insights on Motor Reliability</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="res-grid reveal-stagger">
+        <a class="res-card" href="/resources/blogs/motor-failure-warning-signs/" data-type="blog" data-industries="steel-metals oil-gas chemicals power-energy cement-mining water-wastewater">
+          <div class="res-card-img"><img src="/assets/fault-detection-esa.webp" alt="Motor rotor, bearing and winding fault signatures with a declining health score" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag">Blog</span>
+            <h3>Why Motor Failures Are Rarely Sudden: 5 Warning Signs Maintenance Teams Miss</h3>
+            <p>Most motor failures develop over weeks. These five early signals are easy to miss without continuous monitoring.</p>
+            <div class="res-meta"><span>6 min read</span><span class="link-arrow">Read More</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/resources/blogs/esa-vs-vibration-monitoring/" data-type="blog" data-industries="steel-metals oil-gas chemicals power-energy cement-mining water-wastewater">
+          <div class="res-card-img"><img src="/assets/ct-clamp-installation.webp" alt="Engineer installing a CT clamp on motor supply cables inside a control panel" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag">Blog</span>
+            <h3>Electrical Signature Analysis vs. Vibration Monitoring</h3>
+            <p>How ESA and vibration monitoring differ, what each detects best, and why most plants use them together.</p>
+            <div class="res-meta"><span>7 min read</span><span class="link-arrow">Read More</span></div>
+          </div>
+        </a>
+        <a class="res-card" href="/resources/white-papers/business-case-motor-intelligence/" data-type="white-paper" data-industries="steel-metals oil-gas chemicals power-energy cement-mining water-wastewater">
+          <div class="res-card-img"><img src="/assets/personas-industrial-team.webp" alt="Plant leadership and engineers reviewing motor data together" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag tag-navy">White Paper</span>
+            <h3>The Business Case for Industrial Motor Intelligence</h3>
+            <p>How to build a credible, plant-specific business case for continuous motor monitoring.</p>
+            <div class="res-meta"><span>White paper</span><span class="link-arrow">Request Download</span></div>
+          </div>
+        </a>
+      </div>
+      <p class="section-more"><a class="link-arrow" href="/resources/">Browse all resources</a></p>
     </div>
   </section>
 
@@ -2851,30 +903,12 @@ p { line-height: 1.7; color: var(--text-secondary); }
       <div class="reveal">
         <span class="section-label" style="color: rgba(221,88,2,1);">Get Started</span>
         <h2 class="cta-heading">Start With Your Most Critical Motors</h2>
-        <p class="cta-subhead">Every path starts with the motors that matter most to your plant. Choose the level of engagement that fits your current situation and your team's decision-making process.</p>
-      </div>
-      <div class="cta-cards reveal-stagger">
-        <div class="cta-card">
-          <h3>Free 72-Hour Motor Health Check</h3>
-          <p>A SignaTE field engineer installs on up to 5 critical motors, collects 72 hours of continuous ESA data with no plant shutdown and delivers a full motor health report within 7 days. No cost. No commitment.</p>
-        </div>
-        <div class="cta-card">
-          <h3>Book a Demo</h3>
-          <p>See the SignaTE dashboard, health score system and fault detection capabilities in a live walkthrough. Covers both the technical depth needed by reliability teams and the fleet-level view needed by operations leadership.</p>
-        </div>
-        <div class="cta-card">
-          <h3>Request a 90-Day Pilot</h3>
-          <p>Validate SignaTE's performance across your most critical motor population over 90 days. At the end of the pilot, the results show exactly what was detected, when it was caught and what it would have meant for your maintenance plan.</p>
-        </div>
-        <div class="cta-card">
-          <h3>Book a Platform Walkthrough</h3>
-          <p>A focused walkthrough of the SignaTE platform for engineering and operations teams who want to assess integration, dashboard capabilities and reporting outputs before proceeding to a health check or pilot.</p>
-        </div>
+        <p class="cta-subhead">Choose the level of engagement that fits your plant: a free health check, a live demo or a 90-day pilot.</p>
       </div>
       <div class="cta-primary-row reveal">
-        <a href="#contact" class="btn btn-primary btn-lg">Book a Free 72-Hour Motor Health Check</a>
-        <a href="#contact" class="btn btn-outline-white">Book a Demo</a>
-        <a href="#contact" class="btn btn-outline-white">Request a 90-Day Pilot</a>
+        <a href="/?msg=I%27d%20like%20to%20book%20a%20Free%2072-Hour%20Motor%20Health%20Check.#contact" class="btn btn-primary btn-lg">Book a Free 72-Hour Motor Health Check</a>
+        <a href="/?msg=I%27d%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="btn btn-outline-white">Book a Demo</a>
+        <a href="/?msg=I%27d%20like%20to%20discuss%20a%2090-Day%20Pilot.#contact" class="btn btn-outline-white">Request a 90-Day Pilot</a>
       </div>
     </div>
   </section>
@@ -2903,7 +937,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
           </div>
         </div>
         <div class="contact-form-panel reveal">
-          <form id="contact-form-home" novalidate>
+          <form id="contact-form-home" data-lead novalidate>
             <div class="form-row">
               <div class="form-group">
                 <label for="cf-name">Name</label>
@@ -2938,81 +972,9 @@ p { line-height: 1.7; color: var(--text-secondary); }
 
 </main>
 
-<script>
-/* ═══════════════════════════════════════════════════
-   SCROLL REVEAL (IntersectionObserver)
-═══════════════════════════════════════════════════ */
-(function () {
-  try {
-    var revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-    if (!revealEls.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } catch (e) {}
-})();
-</script>
-
-<script>
-/* ═══════════════════════════════════════════════════
-   CONTACT FORM — HOME PAGE
-   Isolated script per OPERATING MODE spec.
-═══════════════════════════════════════════════════ */
-(function () {
-  const PROJECT_ID = "signate";
-
-  try {
-    const form = document.getElementById('contact-form-home');
-    const status = document.getElementById('cf-status-home');
-    if (!form || !status) return;
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const btn = form.querySelector('[type="submit"]');
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
-      status.className = 'form-status';
-      status.style.display = 'none';
-
-      const name = (document.getElementById('cf-name') || {}).value || '';
-      const email = (document.getElementById('cf-email') || {}).value || '';
-      const phone = (document.getElementById('cf-phone') || {}).value || '';
-      const company = (document.getElementById('cf-company') || {}).value || '';
-      const message = (document.getElementById('cf-message') || {}).value || '';
-
-      try {
-        const res = await fetch('https://studio.b2botix.ai/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
-        });
-        const data = await res.json().catch(function () { return {}; });
-        if (res.ok) {
-          status.textContent = "Thank you, your enquiry has been sent. The SignaTE team will be in touch shortly.";
-          status.className = 'form-status success';
-          status.style.display = 'block';
-          form.reset();
-        } else {
-          status.textContent = (data && data.error) ? data.error : 'Something went wrong. Please email us directly at products@tataelxsi.co.in.';
-          status.className = 'form-status error';
-          status.style.display = 'block';
-        }
-      } catch (err) {
-        status.textContent = 'Could not send your message. Please email us directly at products@tataelxsi.co.in.';
-        status.className = 'form-status error';
-        status.style.display = 'block';
-      }
-
-      if (btn) { btn.disabled = false; btn.textContent = 'Send Enquiry'; }
-    });
-  } catch (e) {}
-})();
-</script><!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/chatbot.js" defer></script>
+<!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
   <style>
     #footer {
@@ -3020,7 +982,7 @@ p { line-height: 1.7; color: var(--text-secondary); }
       background: #ffffff;
       color: var(--text-secondary, #4a5568);
       font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
-      padding: 4.5rem 2rem 2rem;
+      padding: clamp(3.5rem, 2.5rem + 3vw, 4.5rem) var(--gutter, 2rem) var(--space-4, 2rem);
       border-top: 1px solid rgba(1,31,66,0.08);
     }
     /* brand accent line across the top of the footer */
@@ -3034,12 +996,12 @@ p { line-height: 1.7; color: var(--text-secondary); }
       background: linear-gradient(90deg, var(--brand-accent, #dd5802) 0%, var(--brand-accent, #dd5802) 30%, var(--brand-accent-2, #011f42) 100%);
     }
     #footer .footer-inner {
-      max-width: 1400px;
+      max-width: var(--container-max, 1240px);
       margin: 0 auto;
     }
     #footer .footer-top {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
       gap: 3rem;
       padding-bottom: 3rem;
       border-bottom: 1px solid rgba(1,31,66,0.1);
@@ -3152,9 +1114,17 @@ p { line-height: 1.7; color: var(--text-secondary); }
       color: var(--brand-accent-2, #011f42);
     }
 
+    @media (max-width: 1100px) and (min-width: 901px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
     @media (max-width: 900px) {
       #footer .footer-top {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 2.5rem 2rem;
       }
       #footer .footer-brand {
@@ -3162,9 +1132,6 @@ p { line-height: 1.7; color: var(--text-secondary); }
       }
     }
     @media (max-width: 540px) {
-      #footer {
-        padding: 3.5rem 1.5rem 2rem;
-      }
       #footer .footer-top {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -3192,32 +1159,48 @@ p { line-height: 1.7; color: var(--text-secondary); }
       <div class="footer-col">
         <h4>Platform</h4>
         <ul>
-          <li><a href="#platform-overview">Overview</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#fault-detection">Fault Detection</a></li>
-          <li><a href="#platform-capabilities">Capabilities</a></li>
-          <li><a href="#why-signate">Why SignaTE</a></li>
+          <li><a href="/platform/">Overview</a></li>
+          <li><a href="/platform/#how-it-works">How It Works</a></li>
+          <li><a href="/platform/#fault-detection">Fault Detection</a></li>
+          <li><a href="/platform/#platform-capabilities">Capabilities</a></li>
+          <li><a href="/platform/#why-signate">Why SignaTE</a></li>
+          <li><a href="/platform/#problem">The Problem</a></li>
+          <li><a href="/platform/#who-its-for">Who It's For</a></li>
+          <li><a href="/#tata-elxsi-heritage">Our Heritage</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Solutions</h4>
+        <h4>Industries</h4>
         <ul>
-          <li><a href="#industries">Industries</a></li>
-          <li><a href="#who-its-for">Who It's For</a></li>
-          <li><a href="#roi-savings">ROI &amp; Savings</a></li>
-          <li><a href="#tata-elxsi-heritage">Our Heritage</a></li>
-          <li><a href="#problem">The Problem</a></li>
+          <li><a href="/industries/steel-metals/">Steel &amp; Metals</a></li>
+          <li><a href="/industries/oil-gas/">Oil &amp; Gas</a></li>
+          <li><a href="/industries/chemicals/">Chemicals</a></li>
+          <li><a href="/industries/power-energy/">Power &amp; Energy</a></li>
+          <li><a href="/industries/cement-mining/">Cement &amp; Mining</a></li>
+          <li><a href="/industries/water-wastewater/">Water &amp; Wastewater</a></li>
+          <li><a href="/industries/">All Industries</a></li>
+          <li><a href="/roi-calculator/">ROI &amp; Savings</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/resources/">All Resources</a></li>
+          <li><a href="/resources/blogs/">Blogs</a></li>
+          <li><a href="/resources/white-papers/">White Papers</a></li>
+          <li><a href="/resources/benchmark-reports/">Benchmark Reports</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Get Started</h4>
         <ul>
-          <li><a href="#free-health-check">Free Health Check</a></li>
-          <li><a href="#pilot-programme">90-Day Pilot</a></li>
-          <li><a href="#conversion-cta">Request a Demo</a></li>
-          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="/#free-health-check">Free Health Check</a></li>
+          <li><a href="/platform/#pilot-programme">90-Day Pilot</a></li>
+          <li><a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact">Request a Demo</a></li>
+          <li><a href="/#contact">Contact Us</a></li>
         </ul>
       </div>
 

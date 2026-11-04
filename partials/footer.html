@@ -5,7 +5,7 @@
       background: #ffffff;
       color: var(--text-secondary, #4a5568);
       font-family: var(--font-body, 'Open Sans', system-ui, sans-serif);
-      padding: 4.5rem 2rem 2rem;
+      padding: clamp(3.5rem, 2.5rem + 3vw, 4.5rem) var(--gutter, 2rem) var(--space-4, 2rem);
       border-top: 1px solid rgba(1,31,66,0.08);
     }
     /* brand accent line across the top of the footer */
@@ -19,12 +19,12 @@
       background: linear-gradient(90deg, var(--brand-accent, #dd5802) 0%, var(--brand-accent, #dd5802) 30%, var(--brand-accent-2, #011f42) 100%);
     }
     #footer .footer-inner {
-      max-width: 1400px;
+      max-width: var(--container-max, 1240px);
       margin: 0 auto;
     }
     #footer .footer-top {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
       gap: 3rem;
       padding-bottom: 3rem;
       border-bottom: 1px solid rgba(1,31,66,0.1);
@@ -137,9 +137,17 @@
       color: var(--brand-accent-2, #011f42);
     }
 
+    @media (max-width: 1100px) and (min-width: 901px) {
+      #footer .footer-top {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
     @media (max-width: 900px) {
       #footer .footer-top {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 2.5rem 2rem;
       }
       #footer .footer-brand {
@@ -147,9 +155,6 @@
       }
     }
     @media (max-width: 540px) {
-      #footer {
-        padding: 3.5rem 1.5rem 2rem;
-      }
       #footer .footer-top {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -177,32 +182,48 @@
       <div class="footer-col">
         <h4>Platform</h4>
         <ul>
-          <li><a href="#platform-overview">Overview</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#fault-detection">Fault Detection</a></li>
-          <li><a href="#platform-capabilities">Capabilities</a></li>
-          <li><a href="#why-signate">Why SignaTE</a></li>
+          <li><a href="/platform/">Overview</a></li>
+          <li><a href="/platform/#how-it-works">How It Works</a></li>
+          <li><a href="/platform/#fault-detection">Fault Detection</a></li>
+          <li><a href="/platform/#platform-capabilities">Capabilities</a></li>
+          <li><a href="/platform/#why-signate">Why SignaTE</a></li>
+          <li><a href="/platform/#problem">The Problem</a></li>
+          <li><a href="/platform/#who-its-for">Who It's For</a></li>
+          <li><a href="/#tata-elxsi-heritage">Our Heritage</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Solutions</h4>
+        <h4>Industries</h4>
         <ul>
-          <li><a href="#industries">Industries</a></li>
-          <li><a href="#who-its-for">Who It's For</a></li>
-          <li><a href="#roi-savings">ROI &amp; Savings</a></li>
-          <li><a href="#tata-elxsi-heritage">Our Heritage</a></li>
-          <li><a href="#problem">The Problem</a></li>
+          <li><a href="/industries/steel-metals/">Steel &amp; Metals</a></li>
+          <li><a href="/industries/oil-gas/">Oil &amp; Gas</a></li>
+          <li><a href="/industries/chemicals/">Chemicals</a></li>
+          <li><a href="/industries/power-energy/">Power &amp; Energy</a></li>
+          <li><a href="/industries/cement-mining/">Cement &amp; Mining</a></li>
+          <li><a href="/industries/water-wastewater/">Water &amp; Wastewater</a></li>
+          <li><a href="/industries/">All Industries</a></li>
+          <li><a href="/roi-calculator/">ROI &amp; Savings</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/resources/">All Resources</a></li>
+          <li><a href="/resources/blogs/">Blogs</a></li>
+          <li><a href="/resources/white-papers/">White Papers</a></li>
+          <li><a href="/resources/benchmark-reports/">Benchmark Reports</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Get Started</h4>
         <ul>
-          <li><a href="#free-health-check">Free Health Check</a></li>
-          <li><a href="#pilot-programme">90-Day Pilot</a></li>
-          <li><a href="#conversion-cta">Request a Demo</a></li>
-          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="/#free-health-check">Free Health Check</a></li>
+          <li><a href="/platform/#pilot-programme">90-Day Pilot</a></li>
+          <li><a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact">Request a Demo</a></li>
+          <li><a href="/#contact">Contact Us</a></li>
         </ul>
       </div>
 

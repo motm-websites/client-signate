@@ -1,0 +1,514 @@
+#!/usr/bin/env node
+/* Builds the industry, ROI calculator and resources pages from tools/content/*.js,
+   then stamps partials/header.html and partials/footer.html into every page (same format as the deploy step).
+   Usage, from the repo root:  node tools/build-pages.js
+   Generated pages are committed, so the site still needs no build step to deploy. */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const industries = require('./content/industries');
+const resources = require('./content/resources');
+
+const esc = (s) => String(s).replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const enc = encodeURIComponent;
+const contactLink = (msg) => '/?msg=' + enc(msg) + '#contact';
+
+const TYPES = {
+  'blog': { label: 'Blog', plural: 'Blogs', dir: 'blogs', cta: 'Read More' },
+  'white-paper': { label: 'White Paper', plural: 'White Papers', dir: 'white-papers', cta: 'Request Download' },
+  'benchmark': { label: 'Benchmark Report', plural: 'Benchmark Reports', dir: 'benchmark-reports', cta: 'Register Interest' }
+};
+const resUrl = (r) => `/resources/${TYPES[r.type].dir}/${r.slug}/`;
+const bySlug = Object.fromEntries(resources.map((r) => [r.slug, r]));
+
+const ICONS = {
+  motor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 12h5M6 7V5h7v2M6 17v2h7v-2"/></svg>',
+  fault: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
+};
+
+/* ───────── layout ───────── */
+function layout({ title, description, body, scripts = [], jsonld = null, ogType = 'website' }) {
+  const ld = jsonld ? `\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : '';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="${ogType}">
+<meta name="theme-color" content="#dd5802">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23dd5802'/><rect x='8' y='10' width='16' height='3' rx='1.5' fill='white'/><rect x='8' y='15' width='11' height='3' rx='1.5' fill='white'/><rect x='8' y='20' width='14' height='3' rx='1.5' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">${ld}
+</head>
+<body>
+<!-- lpb-header:start -->
+<!-- lpb-header:end -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<main id="main" tabindex="-1">
+${body}
+</main>
+
+<script src="/assets/js/site.js" defer></script>
+${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+<script src="/assets/js/chatbot.js" defer></script>
+<!-- lpb-footer:start -->
+<!-- lpb-footer:end -->
+</body>
+</html>
+`;
+}
+
+/* ───────── shared blocks ───────── */
+function heroSub({ crumbs, kicker, h1, lede, image, actions }) {
+  return `  <section class="page-hero page-hero--sub" aria-label="${esc(kicker)}">
+    <div class="page-hero-bg" role="presentation" aria-hidden="true" style="background-image:url('/assets/${image}')"></div>
+    <div class="page-hero-scrim" aria-hidden="true"></div>
+    <div class="page-hero-content">
+      <div class="container">
+        <div class="page-hero-inner">
+${breadcrumb(crumbs)}
+          <span class="page-hero-kicker">${esc(kicker)}</span>
+          <h1>${esc(h1)}</h1>
+          <p class="hero-lede">${esc(lede)}</p>
+          <div class="page-hero-actions">
+${actions}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function heroPlain({ crumbs, kicker, h1, lede, extra = '' }) {
+  return `  <section class="page-hero page-hero--plain" aria-label="${esc(kicker)}">
+    <div class="page-hero-content">
+      <div class="container">
+        <div class="page-hero-inner">
+${breadcrumb(crumbs)}
+          <span class="page-hero-kicker">${esc(kicker)}</span>
+          <h1>${esc(h1)}</h1>
+          <p class="hero-lede">${esc(lede)}</p>${extra}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function breadcrumb(crumbs) {
+  const parts = [['/', 'Home']].concat(crumbs);
+  return `          <nav class="breadcrumb" aria-label="Breadcrumb">${parts.map(([u, t], i) =>
+    i === parts.length - 1 ? `<span aria-current="page">${esc(t)}</span>` : `<a href="${u}">${esc(t)}</a><span aria-hidden="true">/</span>`).join('')}</nav>`;
+}
+
+function sectionHead(label, h2, lede, center = false) {
+  return `      <div class="reveal${center ? ' section-head-center' : ''}">
+        <span class="section-label">${esc(label)}</span>
+        <h2 class="section-heading">${esc(h2)}</h2>
+        <div class="section-divider"></div>${lede ? `\n        <p class="section-lede">${esc(lede)}</p>` : ''}
+      </div>`;
+}
+
+function resCard(r) {
+  const t = TYPES[r.type];
+  const meta = r.type === 'blog' ? `${r.minutes} min read` : r.type === 'benchmark' ? 'In preparation' : esc(r.pages);
+  return `        <a class="res-card" href="${resUrl(r)}" data-type="${r.type}" data-industries="${r.industries.join(' ')}">
+          <div class="res-card-img"><img src="/assets/${r.image}" alt="${esc(r.imageAlt)}" loading="lazy"></div>
+          <div class="res-card-body">
+            <span class="tag${r.type === 'blog' ? '' : ' tag-navy'}">${t.label}</span>
+            <h3>${esc(r.title)}</h3>
+            <p>${esc(r.description)}</p>
+            <div class="res-meta"><span>${meta}</span><span class="link-arrow">${t.cta}</span></div>
+          </div>
+        </a>`;
+}
+
+function healthCard(motor) {
+  return `<div class="health-card" data-health>
+          <div class="health-card-top">
+            <div class="hring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle class="val" cx="50" cy="50" r="46"/></svg>
+              <div class="hring-num"><b>0</b><span>Health</span></div></div>
+            <div><h4>${esc(motor)}: <span data-health-label>Healthy</span></h4>
+              <p data-health-desc>No developing fault detected. Monitoring continues.</p></div>
+          </div>
+          <div class="health-controls" role="group" aria-label="Show an example health state">
+            <button type="button" data-score="92" data-label="Healthy" data-desc="No developing fault detected. Monitoring continues." aria-pressed="true">Healthy</button>
+            <button type="button" data-score="64" data-label="Watch" data-desc="Bearing-related signature developing. Plan intervention at the next suitable stop." aria-pressed="false">Watch</button>
+            <button type="button" data-score="31" data-label="Act now" data-desc="Fault progressing quickly. Recommended window: schedule maintenance urgently." aria-pressed="false">Act now</button>
+          </div>
+          <div class="health-rows">
+            <div class="health-row"><span>Dashboard refresh</span><b>Every 10 s</b></div>
+            <div class="health-row"><span>AI baseline</span><b>7 days, per motor</b></div>
+            <div class="health-row"><span>Alerts</span><b>Mobile app + email</b></div>
+          </div>
+          <p class="note health-note">Example states for illustration.</p>
+        </div>`;
+}
+
+const HELPS = [
+  'Continuously monitors each motor\'s electrical signature from the control panel',
+  'Detects developing rotor, bearing and winding faults at the electrical source',
+  'Tracks a 0 to 100 health score for every motor',
+  'Shows the degradation trend and how fast a fault is progressing',
+  'Gives maintenance teams a recommended window to plan intervention',
+  'Reduces the risk of unexpected downtime on critical assets'
+];
+
+function installSteps() {
+  return `      <div class="steps3 reveal-stagger">
+        <div class="step3"><h3>Clamp &amp; Connect</h3><p>CT clamps fit at the motor control panel, outside the switchgear. Up to 5 motors are connected in under 2 hours, with no shutdown and no hot work permit. The edge device connects over 4G.</p><span class="tag">Zero production shutdown</span></div>
+        <div class="step3"><h3>Baseline &amp; Score</h3><p>An AI baseline is built for each motor over 7 days of real production, accounting for load, VFD harmonics and operating states. Every motor gets a 0 to 100 health score.</p><span class="tag">7-day baseline</span></div>
+        <div class="step3"><h3>Alert &amp; Maintain</h3><p>Alerts arrive by mobile app and email with the fault type, severity trend and recommended window. They can raise work orders in SAP PM or Maximo.</p><span class="tag">Report within 7 days</span></div>
+      </div>`;
+}
+
+function finalCta(heading, sub, primary, secondary) {
+  return `  <section class="final-cta" id="get-started">
+    <div class="container reveal">
+      <h2>${esc(heading)}</h2>
+      <p>${esc(sub)}</p>
+      <div class="section-cta-row">
+        ${primary}
+        ${secondary || ''}
+      </div>
+    </div>
+  </section>`;
+}
+
+function faqLd(faqs) {
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+}
+
+/* ───────── industry pages ───────── */
+function industryPage(ind) {
+  const hc = contactLink(`I'd like to book a Free 72-Hour Motor Health Check for our ${ind.name} plant.`);
+  const related = ind.related.map((s) => bySlug[s]).filter(Boolean);
+  const body = `${heroSub({
+    crumbs: [['/industries/', 'Industries'], ['', ind.name]],
+    kicker: ind.name, h1: ind.h1, lede: ind.lede, image: ind.image,
+    actions: `            <a href="#roi-calculator" class="btn btn-primary btn-lg">Calculate Your ROI</a>
+            <a href="${hc}" class="btn btn-outline-white btn-lg">Book a Free Motor Health Check</a>`
+  })}
+
+  <section id="critical-assets" class="section-pad bg-panel">
+    <div class="container">
+${sectionHead('Critical Motor Assets', `The Motors That Matter Most in ${ind.name}`, ind.assetsLede)}
+      <div class="card-grid reveal-stagger">
+${ind.assets.map(([n, d]) => `        <div class="icard"><div class="icon">${ICONS.motor}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <section id="failure-modes" class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('Failure Modes', 'Common Ways These Motors Fail', 'Most of these faults develop gradually, which gives your team a window to act if someone is watching.')}
+      <div class="card-grid reveal-stagger">
+${ind.faults.map(([n, d]) => `        <div class="icard"><div class="icon">${ICONS.fault}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <section id="how-signate-helps" class="section-pad bg-panel">
+    <div class="container">
+      <div class="split2">
+        <div class="reveal">
+          <span class="section-label">How SignaTE Helps</span>
+          <h2 class="section-heading">From Electrical Signature to Planned Maintenance</h2>
+          <div class="section-divider"></div>
+          <p class="section-lede">${esc(ind.helpLede)}</p>
+          <ul class="check-list">
+${HELPS.map((h) => `            <li>${esc(h)}</li>`).join('\n')}
+          </ul>
+          <a class="link-arrow" href="/platform/">Explore the platform</a>
+        </div>
+        <div class="reveal">
+        ${healthCard(ind.assets[0][0])}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installation" class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('Installation', 'Live in 3 Steps, With No Shutdown', 'Non-intrusive installation at the panel. Your motors keep running throughout.')}
+${installSteps()}
+    </div>
+  </section>
+
+  <section id="roi-calculator" class="section-pad bg-panel">
+    <div class="container">
+${sectionHead('ROI Calculator', `${ind.name} ROI Calculator`, 'Estimate what avoidable motor failures cost your plant each year. Enter your own figures; the formulas are shown below the inputs.')}
+      <div data-roi="${ind.slug}"><noscript><p class="note">The calculator needs JavaScript. <a href="${contactLink(`I'd like an ROI assessment for ${ind.name}.`)}">Request an ROI assessment</a> instead.</p></noscript></div>
+    </div>
+  </section>
+
+  <section id="scenario" class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('Scenario', 'How Early Detection Changes the Outcome', null)}
+      <div class="scenario reveal">
+        <span class="tag tag-navy">Illustrative scenario</span>
+        <h3>${esc(ind.scenario.title)}</h3>
+        <div class="timeline">
+${ind.scenario.steps.map(([b, p]) => `          <div class="tl-step"><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('\n')}
+        </div>
+        <p class="note">This is a hypothetical example to show how monitoring works. It is not a customer case study, and the scores and timings are illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" class="section-pad bg-panel">
+    <div class="container">
+${sectionHead('Related Resources', `Learn More About ${ind.name} Motor Reliability`, null)}
+      <div class="res-grid reveal-stagger">
+${related.map(resCard).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('FAQs', `${ind.name}: Frequently Asked Questions`, null, true)}
+      <div class="faq-list">
+${ind.faqs.map(([q, a]) => `        <details class="faq-item"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join('\n')}
+      </div>
+    </div>
+  </section>
+
+${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Start with up to 5 critical motors. Installation takes under 2 hours with no shutdown, and you get a full report within 7 days. No cost, no commitment.',
+    `<a href="${hc}" class="btn btn-primary btn-lg">Book Your Free Motor Health Check</a>`,
+    '<a href="/industries/" class="btn btn-outline-white btn-lg">Explore Other Industries</a>')}`;
+  return layout({ title: ind.title, description: ind.description, body, scripts: ['/assets/js/roi.js'], jsonld: faqLd(ind.faqs) });
+}
+
+function industriesHub() {
+  const body = `${heroPlain({ crumbs: [['', 'Industries']], kicker: 'Industries', h1: 'Motor Intelligence for Production-Critical Industries', lede: 'Each industry runs different critical motors and loses them in different ways. Choose yours to see the assets, failure modes and an industry ROI calculator.' })}
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+      <div class="res-grid reveal-stagger">
+${industries.map((i) => `        <a class="res-card" href="/industries/${i.slug}/">
+          <div class="res-card-img"><img src="/assets/${i.image}" alt="${esc(i.imageAlt)}" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>${esc(i.name)}</h3>
+            <p>${esc(i.assets.map((a) => a[0]).slice(0, 3).join(', '))} and more.</p>
+            <div class="res-meta"><span>Includes ROI calculator</span><span class="link-arrow">Explore</span></div>
+          </div>
+        </a>`).join('\n')}
+      </div>
+      <p class="note section-more">SignaTE also serves manufacturing, pharmaceutical and food plants. <a class="link-arrow" href="/#contact">Talk to the team</a></p>
+    </div>
+  </section>
+
+${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a Free 72-Hour Motor Health Check on up to 5 critical motors.',
+    `<a href="${contactLink("I'd like to book a Free 72-Hour Motor Health Check.")}" class="btn btn-primary btn-lg">Book Your Free Motor Health Check</a>`)}`;
+  return layout({ title: 'Industries | SignaTE Motor Intelligence', description: 'SignaTE motor monitoring for steel, oil and gas, chemicals, power, cement and mining, and water and wastewater, with industry-specific ROI calculators.', body });
+}
+
+function roiHub() {
+  const body = `${heroPlain({ crumbs: [['', 'ROI Calculator']], kicker: 'ROI Calculator', h1: 'What Is Unplanned Motor Downtime Costing You?', lede: 'Choose your industry, enter your own production and failure figures, and see estimated savings, payback and ROI in real time.' })}
+
+  <section class="section-pad bg-panel" data-roi-hub>
+    <div class="container">
+      <div class="roi-picker" role="group" aria-label="Choose your industry">
+${industries.map((i) => `        <button type="button" class="tab-btn" data-pick="${i.slug}" aria-pressed="false">${esc(i.name)}</button>`).join('\n')}
+      </div>
+      <div data-roi-target><noscript><p class="note">The calculator needs JavaScript. <a href="${contactLink("I'd like an ROI assessment.")}">Request an ROI assessment</a> instead.</p></noscript></div>
+      <p class="section-more"><a class="link-arrow" data-pick-link href="/industries/">Explore industries</a></p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('How It Works', 'Transparent Formulas, Your Own Numbers', null)}
+      <div class="card-grid card-grid--3 reveal-stagger">
+        <div class="icard"><h3>1. Potential annual losses</h3><p>Built from your failure frequency, downtime duration and the cost of each hour or event in your industry.</p></div>
+        <div class="icard"><h3>2. Estimated savings</h3><p>Losses multiplied by the share you believe early warning could avoid. We don't assume a figure for you.</p></div>
+        <div class="icard"><h3>3. Payback and ROI</h3><p>Compared with the annual investment you enter. The defaults are placeholders, not SignaTE pricing.</p></div>
+      </div>
+    </div>
+  </section>
+
+${finalCta('Get a Detailed ROI Assessment', 'The SignaTE team can build an assessment from your actual motor fleet and failure history.',
+    `<a href="${contactLink("I'd like a detailed ROI assessment.")}" class="btn btn-primary btn-lg">Get a Detailed ROI Assessment</a>`)}`;
+  return layout({ title: 'Motor Downtime ROI Calculator by Industry | SignaTE', description: 'Estimate the annual cost of unplanned motor failures and the payback of continuous motor monitoring, with calculators for six industries and transparent formulas.', body, scripts: ['/assets/js/roi.js'] });
+}
+
+/* ───────── resources ───────── */
+function filters(gridId, withTypes) {
+  const types = withTypes ? `        <button type="button" class="tab-btn" data-type="all" aria-pressed="true">All Resources</button>
+${Object.entries(TYPES).map(([k, t]) => `        <button type="button" class="tab-btn" data-type="${k}" aria-pressed="false">${t.plural}</button>`).join('\n')}
+` : '';
+  return `      <div class="res-filters" data-res-filter="${gridId}">
+${types}        <label class="visually-hidden" for="${gridId}-ind">Filter by industry</label>
+        <select id="${gridId}-ind">
+          <option value="all">All industries</option>
+${industries.map((i) => `          <option value="${i.slug}">${esc(i.name)}</option>`).join('\n')}
+        </select>
+      </div>`;
+}
+
+function resourcesHub() {
+  const body = `${heroPlain({ crumbs: [['', 'Resources']], kicker: 'Resources', h1: 'Insights on Motor Reliability and Predictive Maintenance', lede: 'Blogs, white papers and benchmark reports for plant directors, maintenance heads and reliability engineers.' })}
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+${filters('res-all', true)}
+      <div class="res-grid" id="res-all">
+${resources.map(resCard).join('\n')}
+      </div>
+      <p class="res-empty" hidden>No resources match this filter yet.</p>
+    </div>
+  </section>`;
+  return layout({ title: 'Resources: Blogs, White Papers & Benchmarks | SignaTE', description: 'Articles, technical white papers and benchmark reports on industrial motor reliability, Electrical Signature Analysis and predictive maintenance.', body });
+}
+
+function resourceCategory(type) {
+  const t = TYPES[type];
+  const list = resources.filter((r) => r.type === type);
+  const ledes = {
+    'blog': 'Practical articles on motor faults, maintenance strategy and reliability decisions.',
+    'white-paper': 'In-depth guides on ESA, implementation and the business case for motor intelligence.',
+    'benchmark': 'Planned benchmark reports built from verified, anonymised data. Register interest to receive them when they are published.'
+  };
+  const body = `${heroPlain({ crumbs: [['/resources/', 'Resources'], ['', t.plural]], kicker: t.plural, h1: t.plural, lede: ledes[type] })}
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+${filters('res-' + type, false)}
+      <div class="res-grid" id="res-${type}">
+${list.map(resCard).join('\n')}
+      </div>
+      <p class="res-empty" hidden>No ${t.plural.toLowerCase()} for this industry yet. <a class="link-arrow" href="/resources/">See all resources</a></p>
+    </div>
+  </section>`;
+  return layout({ title: `${t.plural} | SignaTE Resources`, description: `${t.plural} from SignaTE: ${ledes[type]}`, body });
+}
+
+function leadForm(r, heading, text, button, topic, success) {
+  const id = 'lf-' + r.slug;
+  return `<div class="aside-card">
+            <h3>${esc(heading)}</h3>
+            <p>${esc(text)}</p>
+            <form data-lead data-topic="${esc(topic)}" data-success="${esc(success)}">
+              <div class="form-group"><label for="${id}-name">Name</label><input type="text" id="${id}-name" name="name" autocomplete="name" required></div>
+              <div class="form-group"><label for="${id}-email">Work email</label><input type="email" id="${id}-email" name="email" autocomplete="email" required></div>
+              <div class="form-group"><label for="${id}-company">Company</label><input type="text" id="${id}-company" name="company" autocomplete="organization" required></div>
+              <div class="form-group"><label for="${id}-role">Role</label><input type="text" id="${id}-role" name="role" autocomplete="organization-title"></div>
+              <div class="form-group"><label for="${id}-industry">Industry</label><select id="${id}-industry" name="industry"><option value="">Select</option>${industries.map((i) => `<option>${esc(i.name)}</option>`).join('')}<option>Other</option></select></div>
+              <button type="submit" class="btn btn-primary">${esc(button)}</button>
+              <div class="form-status" role="alert" aria-live="polite"></div>
+            </form>
+          </div>`;
+}
+
+function resourceDetail(r) {
+  const t = TYPES[r.type];
+  const related = resources.filter((x) => x !== r && (x.type === r.type || x.industries.some((i) => r.industries.includes(i)))).slice(0, 3);
+  const meta = r.type === 'blog' ? `${r.minutes} min read` : r.type === 'benchmark' ? 'In preparation' : r.pages;
+  let main, aside;
+  if (r.type === 'blog') {
+    main = `${r.body}
+          <div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
+    aside = `<div class="aside-card">
+            <h3>See it on your own motors</h3>
+            <p>Find out what your most critical motors are telling you, with no shutdown and no cost.</p>
+            <a href="${contactLink("I'd like to book a Free 72-Hour Motor Health Check.")}" class="btn btn-primary">Book a Free Motor Health Check</a>
+            <a href="${contactLink("I'd like to book a SignaTE demo.")}" class="btn btn-secondary">Book a Demo</a>
+            <p class="aside-more"><a class="link-arrow" href="/roi-calculator/">Estimate your downtime cost</a></p>
+          </div>`;
+  } else if (r.type === 'white-paper') {
+    main = `<div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>
+${r.body}`;
+    aside = leadForm(r, 'Request this white paper', 'Fill in your details and the SignaTE team will email you a copy.', 'Request the White Paper',
+      `White paper request: ${r.title}`, 'Thank you. The SignaTE team will email you the white paper shortly.');
+  } else {
+    main = `<div class="status-banner"><b>In preparation.</b> This report is being compiled. No figures are published until the data has been verified. Register your interest to receive it when it's released.</div>
+          <h2>What the report will cover</h2>
+          <ul>${r.scope.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+          <h2>Methodology</h2>
+          <p>${esc(r.method)}</p>`;
+    aside = leadForm(r, 'Register your interest', 'Be first to receive this report when it is published.', 'Register Interest',
+      `Benchmark report interest: ${r.title}`, 'Thank you. We will send you the report when it is published.');
+  }
+  const body = `${heroPlain({
+    crumbs: [['/resources/', 'Resources'], [`/resources/${t.dir}/`, t.plural], ['', r.title]],
+    kicker: t.label, h1: r.title, lede: r.description,
+    extra: `\n          <div class="article-meta"><span class="tag">${t.label}</span><span>${esc(meta)}</span></div>`
+  })}
+
+  <section class="section-pad bg-panel">
+    <div class="container">
+      <div class="article-layout">
+        <article class="prose">
+          <div class="rounded-img"><img src="/assets/${r.image}" alt="${esc(r.imageAlt)}"></div>
+          ${main}
+        </article>
+        <aside>
+          ${aside}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('Related Resources', 'Keep Reading', null)}
+      <div class="res-grid reveal-stagger">
+${related.map(resCard).join('\n')}
+      </div>
+    </div>
+  </section>
+
+${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a Free 72-Hour Motor Health Check or see the platform in a live demo.',
+    `<a href="${contactLink("I'd like to book a Free 72-Hour Motor Health Check.")}" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>`,
+    `<a href="${contactLink("I'd like to book a SignaTE demo.")}" class="btn btn-outline-white btn-lg">Book a Demo</a>`)}`;
+  const jsonld = r.type === 'blog'
+    ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: r.title, description: r.description, author: { '@type': 'Organization', name: 'Tata Elxsi' }, publisher: { '@type': 'Organization', name: 'Tata Elxsi' } }
+    : null;
+  return layout({ title: `${r.title} | SignaTE`, description: r.description, body, jsonld, ogType: r.type === 'blog' ? 'article' : 'website' });
+}
+
+/* ───────── stamping (same output as the deploy step's wrapBlock) ───────── */
+function stamp(html) {
+  for (const t of ['header', 'footer']) {
+    const part = fs.readFileSync(path.join(ROOT, 'partials', t + '.html'), 'utf8').trim();
+    const re = new RegExp(`<!--\\s*lpb-${t}:start\\b[^>]*-->[\\s\\S]*?<!--\\s*lpb-${t}:end\\b[^>]*-->`, 'gi');
+    const n = (html.match(re) || []).length;
+    if (n !== 1) throw new Error(`expected 1 ${t} block, found ${n}`);
+    html = html.replace(re, () => `<!-- lpb-${t}:start — edit partials/${t}.html, not this block -->\n${part}\n<!-- lpb-${t}:end -->`);
+  }
+  return html;
+}
+
+function write(rel, html) {
+  const file = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, stamp(html));
+  return rel;
+}
+
+if (require.main === module) {
+  const out = [];
+  industries.forEach((i) => out.push(write(`industries/${i.slug}/index.html`, industryPage(i))));
+  out.push(write('industries/index.html', industriesHub()));
+  out.push(write('roi-calculator/index.html', roiHub()));
+  out.push(write('resources/index.html', resourcesHub()));
+  Object.keys(TYPES).forEach((t) => out.push(write(`resources/${TYPES[t].dir}/index.html`, resourceCategory(t))));
+  resources.forEach((r) => out.push(write(resUrl(r).slice(1) + 'index.html', resourceDetail(r))));
+  // hand-written pages: only refresh their header and footer
+  ['index.html', 'platform/index.html'].forEach((rel) => {
+    const file = path.join(ROOT, rel);
+    if (fs.existsSync(file)) out.push(write(rel, fs.readFileSync(file, 'utf8')));
+  });
+  console.log(`built ${out.length} pages`);
+}
+
+module.exports = { layout, heroPlain, sectionHead, healthCard, installSteps, finalCta, resCard, faqLd, contactLink, resources, industries };

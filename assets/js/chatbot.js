@@ -1,0 +1,242 @@
+/* SignaTE Motor Intelligence Assistant.
+   Without a backend it answers from the approved website content below (keyword matching, not AI) and says so.
+   To connect a real AI backend, define before this script loads:
+     window.SIGNATE_CHAT_ENDPOINT = 'https://your-server/api/chat';
+   The page POSTs JSON { message, history: [{role, text}], page } and expects JSON { reply: "plain text", links?: [{label, href}] }.
+   The server must hold the model API key and ground answers in the same approved content. Never put an API key in this file. */
+(function () {
+  'use strict';
+  if (window.__signateChat) return;
+  window.__signateChat = true;
+
+  var NAME = 'SignaTE Motor Intelligence Assistant';
+  var WELCOME = "Hi! I'm the SignaTE Motor Intelligence Assistant. I can help you understand motor health monitoring, explore industry solutions, and estimate the impact of unplanned downtime.";
+  var HEALTH_CHECK = { label: 'Book a Free Motor Health Check', href: '/?msg=' + encodeURIComponent("I'd like to book a Free 72-Hour Motor Health Check.") + '#contact' };
+  var DEMO = { label: 'Book a Demo', href: '/?msg=' + encodeURIComponent("I'd like to book a SignaTE demo.") + '#contact' };
+
+  var INDUSTRIES = [
+    ['Steel & Metals', 'steel-metals', ['steel', 'metal', 'rolling mill', 'blast furnace', 'caster', 'eaf', 'smelter', 'aluminium', 'aluminum']],
+    ['Oil & Gas', 'oil-gas', ['oil', 'gas', 'pipeline', 'compressor', 'lng', 'refinery', 'upstream', 'wellhead', 'offshore']],
+    ['Chemicals & Petrochemicals', 'chemicals', ['chemical', 'petrochemical', 'reactor', 'agitator', 'batch', 'pharma']],
+    ['Power & Energy', 'power-energy', ['power', 'energy', 'boiler', 'generation', 'utility', 'feed pump', 'draft fan', 'thermal']],
+    ['Cement & Mining', 'cement-mining', ['cement', 'mining', 'mine', 'kiln', 'ball mill', 'crusher', 'conveyor', 'quarry']],
+    ['Water & Wastewater', 'water-wastewater', ['water', 'wastewater', 'sewage', 'submersible', 'aerator', 'sludge', 'pumping station', 'municipal']]
+  ];
+
+  /* Approved knowledge base: every answer is drawn from the SignaTE website content. */
+  var KB = [
+    { k: ['what is signate', 'how does signate work', 'how it works', 'how does it work', 'explain signate', 'what does signate do', 'overview', 'platform', 'motor monitoring'],
+      a: '<p>SignaTE is a continuous motor monitoring platform from Tata Elxsi. A CT clamp at the motor control panel reads the motor\'s current. Edge computing and AI then turn that Electrical Signature Analysis (ESA) data into a 0 to 100 health score, fault alerts and degradation trends for each motor.</p><p>There are three steps: <strong>Clamp &amp; Connect</strong>, <strong>Baseline &amp; Score</strong>, then <strong>Alert &amp; Maintain</strong>.</p>',
+      l: [{ label: 'Explore the platform', href: '/platform/' }, { label: 'How it works', href: '/platform/#how-it-works' }] },
+    { k: ['esa', 'mcsa', 'electrical signature', 'current signature', 'signature analysis', 'current waveform'],
+      a: '<p>Electrical Signature Analysis (ESA), also called Motor Current Signature Analysis (MCSA), reads fault signatures carried in the motor\'s supply current. Because it reads the electrical <em>cause</em> of a developing fault rather than the mechanical symptom, it can flag problems early. It also works from the panel, so nothing is mounted on the motor.</p>',
+      l: [{ label: 'Blog: ESA vs. vibration monitoring', href: '/resources/blogs/esa-vs-vibration-monitoring/' }, { label: 'White paper: ESA technical guide', href: '/resources/white-papers/electrical-signature-analysis-technical-guide/' }] },
+    { k: ['vibration', 'accelerometer', 'replace vibration', 'versus vibration', 'vs vibration'],
+      a: '<p>ESA and vibration monitoring detect different things at different points in the fault timeline. Vibration reads the physical symptom once it has developed. ESA reads the electrical signature, and it can cover motors that vibration sensors can\'t reach, such as submersible pumps, ATEX hazardous-area motors and remote assets.</p><p>Most plants keep their vibration programme and use SignaTE to fill the coverage and timing gaps.</p>',
+      l: [{ label: 'Read: ESA vs. vibration monitoring', href: '/resources/blogs/esa-vs-vibration-monitoring/' }] },
+    { k: ['fault', 'detect', 'rotor', 'bearing', 'winding', 'insulation', 'broken bar', 'imbalance', 'misalignment', 'failure mode'],
+      a: '<p>SignaTE detects developing motor faults from their electrical signature, including:</p><p>• <strong>Rotor faults</strong>, such as rotor bar degradation<br>• <strong>Bearing degradation</strong><br>• <strong>Winding failures</strong>, such as insulation breakdown and turn-to-turn faults</p><p>Each fault is tracked on the motor\'s health score curve, so you can see how fast it is progressing.</p>',
+      l: [{ label: 'Fault detection', href: '/platform/#fault-detection' }] },
+    { k: ['install', 'installation', 'shutdown', 'downtime to install', 'how long', 'setup', 'set up', 'deploy', 'hot work', 'disassembly'],
+      a: '<p>Installation is non-intrusive. A CT clamp is fitted at the motor control panel, outside the switchgear, with no motor disassembly. Up to 5 motors are connected in under 2 hours on a live plant, with no shutdown, no hot work permit and no IT involvement.</p><p>Motors appear on the dashboard within hours, the AI baseline is built over 7 days, and the first full health report arrives within 7 days.</p>',
+      l: [{ label: 'How it works', href: '/platform/#how-it-works' }] },
+    { k: ['baseline', '7 days', 'seven days', 'vfd', 'variable frequency', 'false alarm', 'false alert', 'load'],
+      a: '<p>Each motor gets its own AI baseline, built over 7 days of real production. The baseline accounts for load profile, VFD harmonics and ambient conditions. Operating states are separated, so a healthy motor running under transient load doesn\'t trigger a steady-state alert. The baseline re-anchors automatically after confirmed maintenance.</p>',
+      l: [{ label: 'Platform details', href: '/platform/' }] },
+    { k: ['health score', 'score', 'degradation', 'trend', 'dashboard'],
+      a: '<p>Every motor gets a 0 to 100 health score instead of a simple on/off alarm. The score reflects fault severity, rate of decline and criticality. The fleet dashboard refreshes every 10 seconds, and you can filter it by health score, fault type, location and asset criticality.</p>',
+      l: [{ label: 'Blog: How health scores improve maintenance decisions', href: '/resources/blogs/motor-health-scores-maintenance-decisions/' }] },
+    { k: ['integration', 'integrate', 'scada', 'dcs', 'pi system', 'sap', 'maximo', 'opc', 'modbus', 'rest', 'webhook', 'api', 'work order', 'cmms'],
+      a: '<p>SignaTE integrates with DCS, SCADA, PI System, SAP PM and Maximo through OPC-UA, Modbus TCP and REST/Webhooks. Fault alerts can create work orders in SAP PM or Maximo without manual data transfer.</p>',
+      l: [{ label: 'Capabilities and integrations', href: '/platform/#platform-capabilities' }] },
+    { k: ['4g', 'network', 'wifi', 'it team', 'firewall', 'connectivity', 'internet', 'sim'],
+      a: '<p>The edge device connects through its own embedded 4G SIM. That means no dependency on your site network, no firewall changes and no IT ticket.</p><p>For questions about data handling for your site, the SignaTE team can take you through the details.</p>',
+      l: [DEMO] },
+    { k: ['hardware', 'ip66', 'temperature', 'atex', 'hazardous', 'iec', 'emi', 'certified', 'certification', 'zone 2', 'spec'],
+      a: '<p>The SignaTE hardware is rated IP66 and operates from −10 to +60 °C. It is EMI-hardened and IEC 61000-4 certified, and an ATEX Zone 2 certified option is available for hazardous areas.</p>',
+      l: [{ label: 'Hardware overview', href: '/#tata-elxsi-heritage' }] },
+    { k: ['alert', 'notification', 'email', 'mobile', 'app', 'report', 'pdf', 'monthly'],
+      a: '<p>Alerts go out by mobile app and email. Each one includes the fault type, severity trend and recommended maintenance window. Leadership also receives an automated monthly PDF report covering fleet health, faults detected, recommended actions and an ROI summary.</p>',
+      l: [{ label: 'Capabilities', href: '/platform/#platform-capabilities' }] },
+    { k: ['free', 'health check', '72', 'trial', 'try', 'test it'],
+      a: '<p>The <strong>Free 72-Hour Motor Health Check</strong> covers up to 5 of your most critical motors. Installation takes under 2 hours with no shutdown, data is collected for 72 hours, and you receive a full health report within 7 days. There is no cost and no commitment.</p>',
+      l: [HEALTH_CHECK, { label: 'About the health check', href: '/#free-health-check' }] },
+    { k: ['pilot', '90 day', '90-day', 'evaluate', 'proof of concept', 'poc'],
+      a: '<p>The <strong>90-Day Pilot Programme</strong> runs SignaTE on the critical motors you choose for 90 days, with regular reports. It ends with a review of what was detected, when it was caught and what that would have meant for your maintenance plan.</p>',
+      l: [{ label: '90-Day Pilot details', href: '/platform/#pilot-programme' }, { label: 'Request a pilot', href: '/?msg=' + encodeURIComponent("I'd like to discuss a 90-Day Pilot.") + '#contact' }] },
+    { k: ['price', 'pricing', 'cost', 'cost of signate', 'how much', 'quote', 'license', 'subscription'],
+      a: '<p>Pricing depends on the number of motors and the scope of the deployment, so the SignaTE team prepares quotes directly. A good starting point is the free health check or a demo.</p>',
+      l: [DEMO, HEALTH_CHECK] },
+    { k: ['roi', 'return', 'savings', 'save', 'cost of downtime', 'downtime cost', 'calculate', 'calculator', 'payback', 'business case'],
+      a: '<p>Each industry has its own ROI calculator. Enter your production loss, failure frequency and downtime, and it estimates potential losses, savings, payback and ROI, with every formula shown. Which industry are you in?</p>',
+      l: [{ label: 'Open the ROI calculators', href: '/roi-calculator/' }], chips: 'roi' },
+    { k: ['resource', 'blog', 'white paper', 'whitepaper', 'benchmark', 'article', 'guide', 'read', 'learn'],
+      a: '<p>The Resources section has blogs, white papers and benchmark reports on motor reliability, ESA and predictive maintenance.</p>',
+      l: [{ label: 'All resources', href: '/resources/' }, { label: 'Blogs', href: '/resources/blogs/' }, { label: 'White papers', href: '/resources/white-papers/' }, { label: 'Benchmark reports', href: '/resources/benchmark-reports/' }] },
+    { k: ['predictive', 'preventive', 'reactive', 'maintenance strategy', 'calendar'],
+      a: '<p>Calendar-based preventive maintenance services healthy motors unnecessarily and misses motors that start degrading between service dates. Predictive monitoring tracks each motor\'s actual condition, so you can plan work when it is needed.</p>',
+      l: [{ label: 'Blog: Predictive vs. preventive maintenance', href: '/resources/blogs/predictive-vs-preventive-maintenance/' }] },
+    { k: ['prioritise', 'prioritize', 'critical motor', 'which motors', 'criticality'],
+      a: '<p>Start with the motors whose failure stops production, creates a safety risk or has a long repair lead time. The free health check covers up to 5 of these.</p>',
+      l: [{ label: 'Blog: How to prioritise critical motors', href: '/resources/blogs/prioritize-critical-motors/' }, HEALTH_CHECK] },
+    { k: ['tata', 'elxsi', 'who makes', 'company', 'about'],
+      a: '<p>SignaTE is a product of Tata Elxsi, an engineering and technology services company with deep capability in industrial product development, embedded systems and AI-driven platforms.</p>',
+      l: [{ label: 'Built by Tata Elxsi', href: '/#tata-elxsi-heritage' }] },
+    { k: ['demo', 'contact', 'talk', 'sales', 'call', 'meeting', 'speak', 'human', 'person'],
+      a: '<p>The SignaTE team can walk you through the dashboard, the health score system and fault detection in a live demo. You can also email <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>.</p>',
+      l: [DEMO, HEALTH_CHECK] }
+  ];
+
+  var QUICK = [
+    { t: 'Explore Motor Monitoring', q: 'how does signate work' },
+    { t: 'Calculate Downtime Risk', q: 'roi calculator' },
+    { t: 'Find My Industry Solution', chips: 'industries' },
+    { t: 'Explore Resources', q: 'resources' },
+    { t: 'Book a Free Motor Health Check', q: 'free health check' }
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function match(text) {
+    // match at word starts so 'boiler' does not hit 'oil'
+    var t = ' ' + text.toLowerCase().replace(/[^a-z0-9&\- ]/g, ' ') + ' ';
+    for (var i = 0; i < INDUSTRIES.length; i++) {
+      var ind = INDUSTRIES[i];
+      if (ind[2].some(function (w) { return t.indexOf(' ' + w) !== -1; }) && !/roi|calculat|saving|cost/.test(t)) {
+        return { a: '<p>SignaTE has a dedicated page for <strong>' + esc(ind[0]) + '</strong>, covering the critical motors, common failure modes, an illustrative scenario and an industry ROI calculator.</p>',
+          l: [{ label: ind[0] + ' solutions', href: '/industries/' + ind[1] + '/' }, { label: ind[0] + ' ROI calculator', href: '/industries/' + ind[1] + '/#roi-calculator' }] };
+      }
+    }
+    var best = null, bestScore = 0;
+    KB.forEach(function (e) {
+      var s = 0;
+      e.k.forEach(function (w) { if (t.indexOf(' ' + w) !== -1) s += w.length > 4 ? 2 : 1; });
+      if (s > bestScore) { best = e; bestScore = s; }
+    });
+    return best || {
+      a: "<p>I don't have an approved answer for that yet. I can help with how SignaTE works, fault detection, installation, integrations, industry solutions, ROI and resources. For anything else, the SignaTE team can help directly.</p>",
+      l: [DEMO, { label: 'Email products@tataelxsi.co.in', href: 'mailto:products@tataelxsi.co.in' }]
+    };
+  }
+
+  var endpoint = window.SIGNATE_CHAT_ENDPOINT || '';
+  var history = [];
+
+  var launcher = document.createElement('button');
+  launcher.className = 'sc-launcher';
+  launcher.type = 'button';
+  launcher.setAttribute('aria-expanded', 'false');
+  launcher.setAttribute('aria-controls', 'sc-panel');
+  launcher.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Ask SignaTE</span>';
+  launcher.setAttribute('aria-label', 'Open the ' + NAME);
+
+  var panel = document.createElement('div');
+  panel.className = 'sc-panel';
+  panel.id = 'sc-panel';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', NAME);
+  panel.innerHTML =
+    '<div class="sc-head"><div class="sc-head-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>' +
+    '<div><b>' + NAME + '</b><small>' + (endpoint ? 'AI assistant' : 'Guided answers from SignaTE product information') + '</small></div>' +
+    '<button type="button" class="sc-close" aria-label="Close assistant">&times;</button></div>' +
+    '<div class="sc-log" role="log" aria-live="polite"></div>' +
+    '<form class="sc-form"><input type="text" name="q" placeholder="Ask about motors, faults, ROI..." aria-label="Your question" maxlength="500" autocomplete="off"><button type="submit">Send</button></form>' +
+    '<p class="sc-foot">' + (endpoint ? 'AI answers can be wrong. Please confirm important details with the SignaTE team.' : 'Answers come from SignaTE website content, not a live AI model.') + '</p>';
+
+  document.body.appendChild(launcher);
+  document.body.appendChild(panel);
+  var log = panel.querySelector('.sc-log');
+  var form = panel.querySelector('.sc-form');
+  var input = form.querySelector('input');
+  var started = false;
+
+  function open(state) {
+    panel.hidden = !state;
+    launcher.setAttribute('aria-expanded', state ? 'true' : 'false');
+    if (state) {
+      if (!started) { started = true; bot('<p>' + esc(WELCOME) + '</p>', null, 'quick'); }
+      input.focus();
+    } else {
+      launcher.focus();
+    }
+  }
+  launcher.addEventListener('click', function () { open(panel.hidden); });
+  panel.querySelector('.sc-close').addEventListener('click', function () { open(false); });
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+
+  function add(cls, html) {
+    var d = document.createElement('div');
+    d.className = 'sc-msg ' + cls;
+    d.innerHTML = html;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function bot(html, links, chips) {
+    var extra = '';
+    if (links && links.length) {
+      extra += '<div class="sc-links">' + links.map(function (l) { return '<a href="' + esc(l.href) + '">' + esc(l.label) + ' &rarr;</a>'; }).join('') + '</div>';
+    }
+    add('sc-bot', html + extra);
+    if (chips) chipRow(chips);
+  }
+
+  function chipRow(kind) {
+    var row = document.createElement('div');
+    row.className = 'sc-chips';
+    var items = kind === 'quick' ? QUICK
+      : INDUSTRIES.map(function (i) { return kind === 'roi' ? { t: i[0], href: '/industries/' + i[1] + '/#roi-calculator' } : { t: i[0], href: '/industries/' + i[1] + '/' }; });
+    items.forEach(function (it) {
+      var el;
+      if (it.href) {
+        el = document.createElement('a');
+        el.href = it.href;
+      } else {
+        el = document.createElement('button');
+        el.type = 'button';
+        el.addEventListener('click', function () {
+          if (it.chips) { add('sc-user', esc(it.t)); bot('<p>Which industry are you in?</p>', null, it.chips); }
+          else ask(it.t, it.q);
+        });
+      }
+      el.className = 'sc-chip';
+      el.textContent = it.t;
+      row.appendChild(el);
+    });
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function ask(shown, query) {
+    add('sc-user', esc(shown));
+    history.push({ role: 'user', text: shown });
+    if (endpoint) {
+      var typing = add('sc-bot', '<p>...</p>');
+      try {
+        var res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: shown, history: history.slice(-10), page: location.pathname }) });
+        var data = await res.json();
+        typing.remove();
+        if (!res.ok || !data || typeof data.reply !== 'string') throw new Error('bad reply');
+        history.push({ role: 'assistant', text: data.reply });
+        bot('<p>' + esc(data.reply).replace(/\n+/g, '</p><p>') + '</p>', Array.isArray(data.links) ? data.links.filter(function (l) { return /^(\/|https:\/\/|mailto:)/.test(String(l.href)); }) : null);
+        return;
+      } catch (e) {
+        typing.remove(); // fall through to the guided answer
+      }
+    }
+    var m = match(query || shown);
+    history.push({ role: 'assistant', text: m.a.replace(/<[^>]+>/g, '') });
+    bot(m.a, m.l, m.chips);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    ask(q);
+  });
+})();
