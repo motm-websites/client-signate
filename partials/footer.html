@@ -131,6 +131,22 @@
       align-items: center;
       gap: 1.5rem;
     }
+    #footer .footer-bottom .footer-legal a,
+    #footer .footer-bottom .footer-legal button {
+      font: inherit;
+      font-size: 0.8rem;
+      color: var(--text-secondary, #4a5568);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    #footer .footer-bottom .footer-legal a:hover,
+    #footer .footer-bottom .footer-legal button:hover {
+      color: var(--brand-accent, #dd5802);
+    }
     #footer .footer-bottom .footer-legal span {
       font-size: 0.8rem;
       font-weight: 600;
@@ -155,6 +171,10 @@
       }
     }
     @media (max-width: 540px) {
+      #footer .footer-bottom .footer-legal {
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+      }
       #footer .footer-top {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -189,21 +209,21 @@
           <li><a href="/platform/#why-signate">Why SignaTE</a></li>
           <li><a href="/platform/#problem">The Problem</a></li>
           <li><a href="/platform/#who-its-for">Who It's For</a></li>
-          <li><a href="/#tata-elxsi-heritage">Our Heritage</a></li>
+          <li><a href="/platform/#standards">Standards &amp; References</a></li>
+          <li><a href="/#hardware">Hardware</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Industries</h4>
         <ul>
-          <li><a href="/industries/steel-metals/">Steel &amp; Metals</a></li>
           <li><a href="/industries/oil-gas/">Oil &amp; Gas</a></li>
-          <li><a href="/industries/chemicals/">Chemicals</a></li>
+          <li><a href="/industries/steel-metals/">Steel &amp; Metals</a></li>
           <li><a href="/industries/power-energy/">Power &amp; Energy</a></li>
+          <li><a href="/industries/chemicals/">Chemicals &amp; Petrochemicals</a></li>
           <li><a href="/industries/cement-mining/">Cement &amp; Mining</a></li>
           <li><a href="/industries/water-wastewater/">Water &amp; Wastewater</a></li>
           <li><a href="/industries/">All Industries</a></li>
-          <li><a href="/roi-calculator/">ROI &amp; Savings</a></li>
         </ul>
       </div>
 
@@ -220,7 +240,7 @@
       <div class="footer-col">
         <h4>Get Started</h4>
         <ul>
-          <li><a href="/#free-health-check">Free Health Check</a></li>
+          <li><a href="/#free-health-check">Book a Free Motor Health Check</a></li>
           <li><a href="/platform/#pilot-programme">90-Day Pilot</a></li>
           <li><a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact">Request a Demo</a></li>
           <li><a href="/#contact">Contact Us</a></li>
@@ -230,8 +250,10 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2025 SignaTE by Tata Elxsi. All rights reserved. A product of Tata Elxsi Limited.</p>
+      <p>&copy; 2026 SignaTE. All rights reserved. A product of Tata Elxsi Limited.</p>
       <div class="footer-legal">
+        <a href="/privacy/">Privacy Policy</a>
+        <button type="button" data-cookie-settings>Cookie Settings</button>
         <span>Products &amp; Engineering, Tata Elxsi</span>
       </div>
     </div>

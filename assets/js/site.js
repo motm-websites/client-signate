@@ -149,6 +149,56 @@
     }
   });
 
+  /* Cookie consent. The site sets no non-essential cookies today; this records the visitor's choice and
+     activates non-essential scripts only after Accept. Add any such script (analytics, pixels) as
+     <script type="text/plain" data-consent="analytics" src="..."></script> so it stays inert until consent.
+     Bump CONSENT_VERSION whenever the privacy policy changes, so visitors are asked again. */
+  var CONSENT_KEY = 'signate-consent', CONSENT_VERSION = 1, CONSENT_DAYS = 365;
+  function readConsent() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+      if (c && c.v === CONSENT_VERSION && Date.now() - c.t < CONSENT_DAYS * 864e5) return c.choice;
+    } catch (e) {}
+    return null;
+  }
+  function activateConsentScripts() {
+    document.querySelectorAll('script[type="text/plain"][data-consent]').forEach(function (old) {
+      var s = document.createElement('script');
+      Array.prototype.forEach.call(old.attributes, function (a) { if (a.name !== 'type') s.setAttribute(a.name, a.value); });
+      s.text = old.text;
+      old.parentNode.replaceChild(s, old);
+    });
+  }
+  var cookieBanner = null;
+  function showCookieBanner() {
+    if (!cookieBanner) {
+      cookieBanner = document.createElement('div');
+      cookieBanner.className = 'cookie-banner';
+      cookieBanner.setAttribute('role', 'region');
+      cookieBanner.setAttribute('aria-label', 'Cookie choices');
+      cookieBanner.innerHTML = '<p>This website does not currently use analytics or advertising cookies. It only stores the choice you make here. If non-essential cookies, such as analytics, are added, they will run only if you accept. See our <a href="/privacy/">Privacy Policy</a>.</p>' +
+        '<div class="cookie-actions"><button type="button" class="btn btn-primary" data-choice="rejected">Reject non-essential</button><button type="button" class="btn btn-primary" data-choice="accepted">Accept</button></div>';
+      cookieBanner.addEventListener('click', function (e) {
+        var choice = e.target.getAttribute && e.target.getAttribute('data-choice');
+        if (!choice) return;
+        var before = readConsent();
+        try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: CONSENT_VERSION, choice: choice, t: Date.now() })); } catch (err) {}
+        cookieBanner.hidden = true;
+        if (choice === 'accepted') activateConsentScripts();
+        else if (before === 'accepted') location.reload(); // stop scripts that already ran
+      });
+      document.body.appendChild(cookieBanner);
+    }
+    cookieBanner.hidden = false;
+  }
+  try {
+    if (readConsent() === 'accepted') activateConsentScripts();
+    else if (!readConsent()) showCookieBanner();
+    document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+      b.addEventListener('click', function () { showCookieBanner(); cookieBanner.querySelector('button').focus(); });
+    });
+  } catch (e) {}
+
   /* Resource filters: [data-res-filter] with type buttons and an industry select, filtering .res-card */
   document.querySelectorAll('[data-res-filter]').forEach(function (bar) {
     var grid = document.getElementById(bar.getAttribute('data-res-filter'));

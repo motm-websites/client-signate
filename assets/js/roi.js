@@ -1,5 +1,5 @@
 /* SignaTE industry ROI calculators.
-   Mount with <div data-roi="steel-metals"></div>, or <div data-roi-hub></div> for the industry picker.
+   Mount with <div data-roi="steel-metals"></div>.
    All default values are illustrative examples, not benchmarks or SignaTE pricing. */
 (function (root) {
   'use strict';
@@ -229,25 +229,9 @@
     render();
   }
 
-  function mountHub(hub) {
-    var target = hub.querySelector('[data-roi-target]');
-    var btns = hub.querySelectorAll('[data-pick]');
-    var links = hub.querySelectorAll('[data-pick-link]');
-    function pick(key, push) {
-      if (!INDUSTRIES[key]) key = 'steel-metals';
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick') === key ? 'true' : 'false'); });
-      links.forEach(function (a) { a.href = '/industries/' + key + '/'; a.textContent = 'Read about motor monitoring in ' + INDUSTRIES[key].name; });
-      mount(target, key);
-      if (push) history.replaceState(null, '', '?industry=' + key);
-    }
-    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-pick'), true); }); });
-    pick(new URLSearchParams(location.search).get('industry'), false);
-  }
-
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { INDUSTRIES: INDUSTRIES, results: results };
     return;
   }
   document.querySelectorAll('[data-roi]').forEach(function (el) { mount(el, el.getAttribute('data-roi')); });
-  document.querySelectorAll('[data-roi-hub]').forEach(mountHub);
 })(this);

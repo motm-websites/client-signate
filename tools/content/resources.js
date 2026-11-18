@@ -12,7 +12,7 @@ module.exports = [
     image: 'fault-detection-esa.webp', imageAlt: 'Motor rotor, bearing and winding fault signatures with a declining health score',
     takeaways: [
       'Most motor faults develop over weeks, giving a window to act if someone is watching.',
-      'Early signals show up in the electrical signature before heat, noise or vibration become obvious.',
+      'Some early signals show up in the motor\'s electrical signature, including on motors where heat, noise or vibration are hard to observe.',
       'Continuous monitoring catches gradual change that periodic checks miss.'
     ],
     body: `
@@ -20,16 +20,16 @@ module.exports = [
 <h2>1. A slow change in current draw</h2>
 <p>A motor with a developing rotor or winding fault often needs more current to do the same work. The change is small at first and easy to dismiss as a load variation. Tracked against the motor's own normal behaviour, it becomes a clear trend.</p>
 <h2>2. Rotor bar signatures in the current spectrum</h2>
-<p>Cracked or weakened rotor bars change the motor's current waveform in characteristic ways long before any vibration or noise appears. Electrical Signature Analysis (ESA) reads this signature directly from the supply cables.</p>
+<p>Cracked or weakened rotor bars change the motor's current waveform in characteristic ways. Electrical Signature Analysis (ESA) reads this signature directly from the supply cables, so it can be tracked without access to the motor.</p>
 <h2>3. Early bearing degradation</h2>
-<p>Bearing wear usually becomes obvious only when vibration or temperature rises. By then it has often progressed a long way. Bearing-related patterns can also show up in the current spectrum, which gives an independent early view without touching the motor.</p>
+<p>Bearing wear usually becomes obvious only when vibration or temperature rises. By then it has often progressed a long way. Bearing-related patterns can also show up in the current spectrum, which gives an independent, complementary view without touching the motor.</p>
 <h2>4. Insulation stress that shows in electrical behaviour</h2>
 <p>Winding insulation degrades with heat, moisture and voltage stress. Turn-to-turn faults change how the motor behaves electrically, and catching them early is what makes a planned rewind possible instead of an in-service breakdown.</p>
 <h2>5. Motors that nobody can reach</h2>
 <p>The most commonly missed warning sign is the one never measured. Submersible pumps, motors in hazardous areas and remote assets are often left out of route-based inspection and vibration programmes. They fail without warning because nothing was collecting one.</p>
 <h2>Turning warning signs into a maintenance window</h2>
 <p>Any one of these signals can be explained away on its own. Tracked continuously against each motor's baseline, they become a health score and a degradation trend that show how fast a fault is progressing and when to act. That is the difference between a planned repair and an emergency.</p>
-<p>See how this works in practice on the <a href="/platform/#fault-detection">fault detection</a> page, or check your own critical motors with a <a href="/#free-health-check">Free 72-Hour Motor Health Check</a>.</p>`
+<p>See how this works in practice on the <a href="/platform/#fault-detection">fault detection</a> page, or check your own critical motors with a <a href="/#free-health-check">Free Motor Health Check</a>.</p>`
   },
   {
     type: 'blog', slug: 'esa-vs-vibration-monitoring', industries: ALL, minutes: 7,
@@ -50,18 +50,19 @@ module.exports = [
 <tr><td><strong>Sensor location</strong></td><td>Mounted on the motor or driven equipment</td><td>CT clamp at the motor control panel</td></tr>
 <tr><td><strong>What it reads</strong></td><td>Mechanical motion and its frequencies</td><td>Current waveform and its fault signatures</td></tr>
 <tr><td><strong>Access needed</strong></td><td>Physical access to the machine</td><td>Access to the panel only</td></tr>
-<tr><td><strong>Hard-to-reach motors</strong></td><td>Often impractical</td><td>Covered from the panel</td></tr>
+<tr><td><strong>Hard-to-reach motors</strong></td><td>Often difficult to cover</td><td>Covered from the panel</td></tr>
 </tbody></table></div>
 <h2>Where vibration monitoring is strong</h2>
 <p>Vibration analysis is well established for mechanical issues in the driven train, such as imbalance, misalignment and bearing defects once they produce measurable motion. It has a large base of trained analysts and is valuable on accessible, high-speed machinery.</p>
 <h2>Where ESA adds value</h2>
 <ul>
-<li><strong>Earlier view of electrical causes.</strong> Rotor bar and winding problems appear in the current signature before they cause mechanical symptoms.</li>
+<li><strong>A view of electrical faults.</strong> Rotor bar and winding problems produce signatures in the supply current, covering faults and operating conditions that vibration monitoring may not adequately capture.</li>
 <li><strong>Coverage without access.</strong> Submersible pumps, motors in ATEX hazardous areas and remote assets can be monitored from the panel.</li>
 <li><strong>No sensors on the motor.</strong> Nothing to mount, cable or replace on a hot, dusty or wet machine.</li>
 </ul>
 <h2>Why plants use both</h2>
-<p>ESA and vibration monitoring detect different things at different points in the fault timeline. Most plants that add SignaTE keep their vibration programme. SignaTE fills the coverage gaps and the timing gap, while vibration continues to serve the machines it covers well.</p>
+<p>ESA and vibration monitoring detect different things at different points in the fault timeline. Most plants that add SignaTE keep their vibration programme. SignaTE fills the coverage gaps and adds an electrical view of motor health, while vibration continues to serve the machines it covers well.</p>
+<p>Electrical signature analysis of three-phase induction motors also has its own international guidance, ISO 20958:2013. See <a href="/platform/#standards">standards and references</a>.</p>
 <p>For a deeper technical view, read the white paper <a href="/resources/white-papers/electrical-signature-analysis-technical-guide/">Electrical Signature Analysis: A Technical Guide</a>.</p>`
   },
   {
@@ -93,13 +94,13 @@ module.exports = [
 <li>Healthy motors are left to run, which frees time for the ones that aren't.</li>
 </ul>
 <h2>Where to start</h2>
-<p>You don't need to convert the whole plant at once. Start with the motors whose failure stops production or creates a safety risk. Read <a href="/resources/blogs/prioritize-critical-motors/">how to prioritise critical motors</a>, or try condition monitoring on up to 5 of them with a <a href="/#free-health-check">Free 72-Hour Motor Health Check</a>.</p>`
+<p>You don't need to convert the whole plant at once. Start with the motors whose failure stops production or creates a safety risk. Read <a href="/resources/blogs/prioritize-critical-motors/">how to prioritise critical motors</a>, or try condition monitoring on up to 5 of them with a <a href="/#free-health-check">Free Motor Health Check</a>.</p>`
   },
   {
     type: 'blog', slug: 'motor-health-scores-maintenance-decisions', industries: ALL, minutes: 5,
     title: 'How Motor Health Scores Improve Maintenance Decisions',
     description: 'A 0 to 100 health score with a trend tells you more than an alarm. Here is how teams use it to plan work.',
-    image: 'Free-72-Hour-Motor-Health-Check.webp', imageAlt: 'SignaTE fleet dashboard showing health scores for each motor in a hot strip mill',
+    image: 'motor-health-check-dashboard.webp', imageAlt: 'SignaTE fleet dashboard showing health scores for each motor in a hot strip mill',
     takeaways: [
       'An alarm says a threshold was crossed. A health score with a trend says how fast a fault is progressing.',
       'Scores make a whole fleet comparable, so teams can rank which motors need attention first.',
@@ -159,7 +160,7 @@ module.exports = [
 <tr><td>Repair lead time</td><td>Spare on the shelf</td><td>Long rewind or replacement</td></tr>
 <tr><td>Accessibility</td><td>Easy to inspect</td><td>Submersible, hazardous or remote</td></tr>
 </tbody></table></div>
-<p>Your top 5 are a natural fit for the <a href="/#free-health-check">Free 72-Hour Motor Health Check</a>. To estimate what those failures cost, use the <a href="/roi-calculator/">ROI calculator</a> for your industry.</p>`
+<p>Your top 5 are a natural fit for the <a href="/#free-health-check">Free Motor Health Check</a>. To estimate what those failures cost, use the ROI calculator on your <a href="/industries/">industry page</a>.</p>`
   },
   {
     type: 'blog', slug: 'hidden-cost-unplanned-downtime-steel', industries: ['steel-metals'], minutes: 6,
@@ -241,11 +242,11 @@ module.exports = [
   {
     type: 'white-paper', slug: 'predictive-maintenance-without-shutdown', industries: ALL, pages: 'White paper',
     title: 'Predictive Maintenance Without Plant Shutdown',
-    description: 'How to deploy continuous motor monitoring on a live plant, with no production stop, no hot work and no IT project.',
+    description: 'How connecting at the motor control panel lets you deploy continuous motor monitoring on a live plant, with no motor shutdown and no hot work on the motor.',
     image: 'From-Installation-to-First-Health-Report-in-7-Days.webp', imageAlt: 'Engineer fitting a CT clamp, with steps from day 0 installation to day 7 health report',
     takeaways: [
       'Why installation, not technology, is often the barrier to predictive maintenance.',
-      'How panel-based measurement avoids shutdowns and on-motor work.',
+      'How connecting at the motor control panel avoids motor shutdowns and on-motor work.',
       'A realistic timeline from installation to a first health report.'
     ],
     body: `
@@ -312,7 +313,7 @@ module.exports = [
     type: 'benchmark', slug: 'industrial-motor-reliability-benchmark', industries: ALL, pages: 'Benchmark report',
     title: 'Industrial Motor Reliability Benchmark',
     description: 'A planned benchmark of motor health and fault patterns across monitored industrial fleets.',
-    image: 'Free-72-Hour-Motor-Health-Check.webp', imageAlt: 'Fleet dashboard showing motor health scores',
+    image: 'motor-health-check-dashboard.webp', imageAlt: 'Fleet dashboard showing motor health scores',
     scope: ['Distribution of motor health scores across monitored fleets', 'Most frequently detected fault types by asset class', 'Typical time between first detection and recommended intervention'],
     method: 'The report will use anonymised, aggregated data from monitored motors, with customer consent. Figures will be published only after verification, along with the sample size and time period.'
   },

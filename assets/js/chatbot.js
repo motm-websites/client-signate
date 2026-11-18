@@ -1,5 +1,5 @@
 /* SignaTE Motor Intelligence Assistant.
-   Without a backend it answers from the approved website content below (keyword matching, not AI) and says so.
+   Without a backend it answers from the approved website content below (keyword matching).
    To connect a real AI backend, define before this script loads:
      window.SIGNATE_CHAT_ENDPOINT = 'https://your-server/api/chat';
    The page POSTs JSON { message, history: [{role, text}], page } and expects JSON { reply: "plain text", links?: [{label, href}] }.
@@ -11,14 +11,14 @@
 
   var NAME = 'SignaTE Motor Intelligence Assistant';
   var WELCOME = "Hi! I'm the SignaTE Motor Intelligence Assistant. I can help you understand motor health monitoring, explore industry solutions, and estimate the impact of unplanned downtime.";
-  var HEALTH_CHECK = { label: 'Book a Free Motor Health Check', href: '/?msg=' + encodeURIComponent("I'd like to book a Free 72-Hour Motor Health Check.") + '#contact' };
+  var HEALTH_CHECK = { label: 'Book a Free Motor Health Check', href: '/?msg=' + encodeURIComponent("I'd like to book a Free Motor Health Check.") + '#contact' };
   var DEMO = { label: 'Book a Demo', href: '/?msg=' + encodeURIComponent("I'd like to book a SignaTE demo.") + '#contact' };
 
   var INDUSTRIES = [
-    ['Steel & Metals', 'steel-metals', ['steel', 'metal', 'rolling mill', 'blast furnace', 'caster', 'eaf', 'smelter', 'aluminium', 'aluminum']],
     ['Oil & Gas', 'oil-gas', ['oil', 'gas', 'pipeline', 'compressor', 'lng', 'refinery', 'upstream', 'wellhead', 'offshore']],
+    ['Steel & Metals', 'steel-metals', ['steel', 'metal', 'rolling mill', 'rod mill', 'blast furnace', 'caster', 'eaf', 'smelter', 'aluminium', 'aluminum']],
+    ['Power & Energy', 'power-energy', ['power', 'energy', 'boiler', 'generation', 'utility', 'feed pump', 'draft fan', 'thermal', 'wind', 'turbine', 'excitation']],
     ['Chemicals & Petrochemicals', 'chemicals', ['chemical', 'petrochemical', 'reactor', 'agitator', 'batch', 'pharma']],
-    ['Power & Energy', 'power-energy', ['power', 'energy', 'boiler', 'generation', 'utility', 'feed pump', 'draft fan', 'thermal']],
     ['Cement & Mining', 'cement-mining', ['cement', 'mining', 'mine', 'kiln', 'ball mill', 'crusher', 'conveyor', 'quarry']],
     ['Water & Wastewater', 'water-wastewater', ['water', 'wastewater', 'sewage', 'submersible', 'aerator', 'sludge', 'pumping station', 'municipal']]
   ];
@@ -29,16 +29,16 @@
       a: '<p>SignaTE is a continuous motor monitoring platform from Tata Elxsi. A CT clamp at the motor control panel reads the motor\'s current. Edge computing and AI then turn that Electrical Signature Analysis (ESA) data into a 0 to 100 health score, fault alerts and degradation trends for each motor.</p><p>There are three steps: <strong>Clamp &amp; Connect</strong>, <strong>Baseline &amp; Score</strong>, then <strong>Alert &amp; Maintain</strong>.</p>',
       l: [{ label: 'Explore the platform', href: '/platform/' }, { label: 'How it works', href: '/platform/#how-it-works' }] },
     { k: ['esa', 'mcsa', 'electrical signature', 'current signature', 'signature analysis', 'current waveform'],
-      a: '<p>Electrical Signature Analysis (ESA), also called Motor Current Signature Analysis (MCSA), reads fault signatures carried in the motor\'s supply current. Because it reads the electrical <em>cause</em> of a developing fault rather than the mechanical symptom, it can flag problems early. It also works from the panel, so nothing is mounted on the motor.</p>',
+      a: '<p>Electrical Signature Analysis (ESA), also called Motor Current Signature Analysis (MCSA), reads fault signatures carried in the motor\'s supply current. It complements vibration monitoring and works from the panel, so nothing is mounted on the motor. Electrical signature analysis of three-phase induction motors is described in the international standard ISO 20958:2013.</p>',
       l: [{ label: 'Blog: ESA vs. vibration monitoring', href: '/resources/blogs/esa-vs-vibration-monitoring/' }, { label: 'White paper: ESA technical guide', href: '/resources/white-papers/electrical-signature-analysis-technical-guide/' }] },
     { k: ['vibration', 'accelerometer', 'replace vibration', 'versus vibration', 'vs vibration'],
-      a: '<p>ESA and vibration monitoring detect different things at different points in the fault timeline. Vibration reads the physical symptom once it has developed. ESA reads the electrical signature, and it can cover motors that vibration sensors can\'t reach, such as submersible pumps, ATEX hazardous-area motors and remote assets.</p><p>Most plants keep their vibration programme and use SignaTE to fill the coverage and timing gaps.</p>',
+      a: '<p>SignaTE complements vibration monitoring rather than replacing it. Vibration monitoring reads mechanical motion at the machine. ESA reads the motor\'s electrical signature from the panel, which covers faults and operating conditions vibration monitoring may not capture, and motors where vibration sensors have limited access, such as submersible pumps, ATEX hazardous-area motors and remote assets.</p><p>Most plants keep their vibration programme and use SignaTE to extend coverage.</p>',
       l: [{ label: 'Read: ESA vs. vibration monitoring', href: '/resources/blogs/esa-vs-vibration-monitoring/' }] },
     { k: ['fault', 'detect', 'rotor', 'bearing', 'winding', 'insulation', 'broken bar', 'imbalance', 'misalignment', 'failure mode'],
       a: '<p>SignaTE detects developing motor faults from their electrical signature, including:</p><p>• <strong>Rotor faults</strong>, such as rotor bar degradation<br>• <strong>Bearing degradation</strong><br>• <strong>Winding failures</strong>, such as insulation breakdown and turn-to-turn faults</p><p>Each fault is tracked on the motor\'s health score curve, so you can see how fast it is progressing.</p>',
       l: [{ label: 'Fault detection', href: '/platform/#fault-detection' }] },
     { k: ['install', 'installation', 'shutdown', 'downtime to install', 'how long', 'setup', 'set up', 'deploy', 'hot work', 'disassembly'],
-      a: '<p>Installation is non-intrusive. A CT clamp is fitted at the motor control panel, outside the switchgear, with no motor disassembly. Up to 5 motors are connected in under 2 hours on a live plant, with no shutdown, no hot work permit and no IT involvement.</p><p>Motors appear on the dashboard within hours, the AI baseline is built over 7 days, and the first full health report arrives within 7 days.</p>',
+      a: '<p>Installation is non-intrusive. SignaTE connects at the motor control panel, outside the switchgear, rather than fitting sensors to individual motors. That means no motor shutdown and no hot work on the motor. Up to 5 motors are connected in under 2 hours on a live plant.</p><p>Motors appear on the dashboard within hours, the AI baseline is built over 7 days, and the first full health report arrives within 7 days.</p>',
       l: [{ label: 'How it works', href: '/platform/#how-it-works' }] },
     { k: ['baseline', '7 days', 'seven days', 'vfd', 'variable frequency', 'false alarm', 'false alert', 'load'],
       a: '<p>Each motor gets its own AI baseline, built over 7 days of real production. The baseline accounts for load profile, VFD harmonics and ambient conditions. Operating states are separated, so a healthy motor running under transient load doesn\'t trigger a steady-state alert. The baseline re-anchors automatically after confirmed maintenance.</p>',
@@ -50,16 +50,19 @@
       a: '<p>SignaTE integrates with DCS, SCADA, PI System, SAP PM and Maximo through OPC-UA, Modbus TCP and REST/Webhooks. Fault alerts can create work orders in SAP PM or Maximo without manual data transfer.</p>',
       l: [{ label: 'Capabilities and integrations', href: '/platform/#platform-capabilities' }] },
     { k: ['4g', 'network', 'wifi', 'it team', 'firewall', 'connectivity', 'internet', 'sim'],
-      a: '<p>The edge device connects through its own embedded 4G SIM. That means no dependency on your site network, no firewall changes and no IT ticket.</p><p>For questions about data handling for your site, the SignaTE team can take you through the details.</p>',
+      a: '<p>The edge device connects through its own embedded 4G SIM. That means no dependency on your site network.</p><p>For questions about data handling for your site, the SignaTE team can take you through the details.</p>',
       l: [DEMO] },
     { k: ['hardware', 'ip66', 'temperature', 'atex', 'hazardous', 'iec', 'emi', 'certified', 'certification', 'zone 2', 'spec'],
-      a: '<p>The SignaTE hardware is rated IP66 and operates from −10 to +60 °C. It is EMI-hardened and IEC 61000-4 certified, and an ATEX Zone 2 certified option is available for hazardous areas.</p>',
-      l: [{ label: 'Hardware overview', href: '/#tata-elxsi-heritage' }] },
+      a: '<p>The SignaTE hardware and firmware are industrial-grade, designed for motor control centres and switch rooms, not laboratory conditions. The hardware is rated IP66, operates from −10 to +60 °C, is EMI-hardened and tested to the IEC 61000-4 series of EMC immunity standards. An ATEX Zone 2* configuration is available as an option for hazardous areas.</p><p>*ATEX Zone 2 certification applies only to the optional hazardous-area hardware configuration, not to every SignaTE hardware configuration.</p>',
+      l: [{ label: 'Hardware overview', href: '/#hardware' }, { label: 'Standards and references', href: '/platform/#standards' }] },
+    { k: ['iso', 'standard', 'standards', '20958', '17359', '13379', '13381'],
+      a: '<p>Electrical signature analysis has its own international guidance. <strong>ISO 20958:2013</strong> covers electrical signature analysis of three-phase induction motors. ISO 17359, ISO 13379-1 and ISO 13381-1 give general guidance on condition monitoring, diagnostics and prognostics.</p><p>These are reference standards for the method. They do not certify SignaTE.</p>',
+      l: [{ label: 'Standards and references', href: '/platform/#standards' }] },
     { k: ['alert', 'notification', 'email', 'mobile', 'app', 'report', 'pdf', 'monthly'],
       a: '<p>Alerts go out by mobile app and email. Each one includes the fault type, severity trend and recommended maintenance window. Leadership also receives an automated monthly PDF report covering fleet health, faults detected, recommended actions and an ROI summary.</p>',
       l: [{ label: 'Capabilities', href: '/platform/#platform-capabilities' }] },
     { k: ['free', 'health check', '72', 'trial', 'try', 'test it'],
-      a: '<p>The <strong>Free 72-Hour Motor Health Check</strong> covers up to 5 of your most critical motors. Installation takes under 2 hours with no shutdown, data is collected for 72 hours, and you receive a full health report within 7 days. There is no cost and no commitment.</p>',
+      a: '<p>The <strong>Free Motor Health Check</strong> covers up to 5 of your most critical motors. SignaTE connects at the motor control panel in under 2 hours, with no motor shutdown, and you receive your first full motor health report within 7 days. There is no cost and no commitment.</p>',
       l: [HEALTH_CHECK, { label: 'About the health check', href: '/#free-health-check' }] },
     { k: ['pilot', '90 day', '90-day', 'evaluate', 'proof of concept', 'poc'],
       a: '<p>The <strong>90-Day Pilot Programme</strong> runs SignaTE on the critical motors you choose for 90 days, with regular reports. It ends with a review of what was detected, when it was caught and what that would have meant for your maintenance plan.</p>',
@@ -69,7 +72,7 @@
       l: [DEMO, HEALTH_CHECK] },
     { k: ['roi', 'return', 'savings', 'save', 'cost of downtime', 'downtime cost', 'calculate', 'calculator', 'payback', 'business case'],
       a: '<p>Each industry has its own ROI calculator. Enter your production loss, failure frequency and downtime, and it estimates potential losses, savings, payback and ROI, with every formula shown. Which industry are you in?</p>',
-      l: [{ label: 'Open the ROI calculators', href: '/roi-calculator/' }], chips: 'roi' },
+      l: [{ label: 'All industries', href: '/industries/' }], chips: 'roi' },
     { k: ['resource', 'blog', 'white paper', 'whitepaper', 'benchmark', 'article', 'guide', 'read', 'learn'],
       a: '<p>The Resources section has blogs, white papers and benchmark reports on motor reliability, ESA and predictive maintenance.</p>',
       l: [{ label: 'All resources', href: '/resources/' }, { label: 'Blogs', href: '/resources/blogs/' }, { label: 'White papers', href: '/resources/white-papers/' }, { label: 'Benchmark reports', href: '/resources/benchmark-reports/' }] },
@@ -81,7 +84,7 @@
       l: [{ label: 'Blog: How to prioritise critical motors', href: '/resources/blogs/prioritize-critical-motors/' }, HEALTH_CHECK] },
     { k: ['tata', 'elxsi', 'who makes', 'company', 'about'],
       a: '<p>SignaTE is a product of Tata Elxsi, an engineering and technology services company with deep capability in industrial product development, embedded systems and AI-driven platforms.</p>',
-      l: [{ label: 'Built by Tata Elxsi', href: '/#tata-elxsi-heritage' }] },
+      l: [{ label: 'Explore the platform', href: '/platform/' }] },
     { k: ['demo', 'contact', 'talk', 'sales', 'call', 'meeting', 'speak', 'human', 'person'],
       a: '<p>The SignaTE team can walk you through the dashboard, the health score system and fault detection in a live demo. You can also email <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>.</p>',
       l: [DEMO, HEALTH_CHECK] }
@@ -142,7 +145,7 @@
     '<button type="button" class="sc-close" aria-label="Close assistant">&times;</button></div>' +
     '<div class="sc-log" role="log" aria-live="polite"></div>' +
     '<form class="sc-form"><input type="text" name="q" placeholder="Ask about motors, faults, ROI..." aria-label="Your question" maxlength="500" autocomplete="off"><button type="submit">Send</button></form>' +
-    '<p class="sc-foot">' + (endpoint ? 'AI answers can be wrong. Please confirm important details with the SignaTE team.' : 'Answers come from SignaTE website content, not a live AI model.') + '</p>';
+    (endpoint ? '<p class="sc-foot">AI answers can be wrong. Please confirm important details with the SignaTE team.</p>' : '');
 
   document.body.appendChild(launcher);
   document.body.appendChild(panel);

@@ -2,48 +2,6 @@
 // Keep claims within what the SignaTE website states. Scenarios are illustrative and labelled as such.
 module.exports = [
   {
-    slug: 'steel-metals',
-    name: 'Steel & Metals',
-    title: 'Motor Monitoring for Steel & Metals Plants | SignaTE',
-    description: 'Detect rotor, bearing and winding faults in blast furnace blowers, mill drives and caster motors before they stop production. Non-intrusive ESA monitoring with a steel-specific ROI calculator.',
-    image: 'industry-steel-plant.webp',
-    imageAlt: 'Steel plant rolling mill with a hot billet and heavy motor-driven equipment',
-    h1: 'Keep Every Critical Drive in Your Steel Plant Running',
-    lede: 'A failed mill drive or blower motor can halt an entire line. SignaTE reads the electrical signature of each critical motor from the panel and flags developing faults weeks before they stop production.',
-    assetsLede: 'Continuous heavy load, heat and scale make these motors the most consequential to lose.',
-    assets: [
-      ['Blast Furnace Blower Motors', 'Large, continuous-duty motors where an unplanned stop affects hot metal production.'],
-      ['Hot Strip Mill Drives', 'High-power, frequently reversing drives under heavy shock load.'],
-      ['Caster Withdrawal Motors', 'An unplanned stop mid-cast risks a breakout and a long recovery.'],
-      ['EAF Auxiliary Motors', 'Cooling-water pumps and fume-extraction fans that the furnace cannot run without.'],
-      ['Cooling Water Pumps', 'Process cooling across furnaces, casters and mills, often running 24/7.']
-    ],
-    faults: [
-      ['Rotor bar degradation', 'Frequent starts and shock loads on mill drives stress rotor bars until they crack.'],
-      ['Bearing wear', 'Heat, scale and water ingress shorten bearing life on mill-side equipment.'],
-      ['Winding insulation breakdown', 'High ambient temperature and drive switching age insulation faster.'],
-      ['Mechanical faults', 'Misalignment and looseness in roll and gearbox drivetrains under impact load.'],
-      ['Phase imbalance', 'Supply disturbances from arc furnaces and large drives on the same network.']
-    ],
-    helpLede: 'SignaTE monitors from the motor control panel, away from the heat and dust of the mill floor.',
-    scenario: {
-      title: 'A mill drive caught between roll changes',
-      steps: [
-        ['Week 1', 'A hot strip mill drive motor shows an emerging rotor-bar signature. Its health score moves from 91 to 84.'],
-        ['Weeks 2 to 4', 'The trend continues steadily. The reliability engineer reviews the degradation curve and the recommended window.'],
-        ['Planned stop', 'Rotor inspection and repair are scheduled into the next planned roll change, with parts staged in advance.'],
-        ['Outcome', 'The repair happens in planned downtime instead of an in-campaign failure that would stop the line.']
-      ]
-    },
-    faqs: [
-      ['Can SignaTE monitor VFD-driven mill drives?', 'Yes. Each motor gets its own AI baseline over 7 days of real production, which accounts for load profile and VFD harmonics. That way normal drive behaviour isn\'t flagged as a fault.'],
-      ['Does the hardware have to survive the mill environment?', 'No. The CT clamp is installed at the motor control panel, outside the switchgear, not on the motor. The hardware is also rated IP66 and works from −10 to +60 °C.'],
-      ['Will installation interrupt production?', 'No. Up to 5 motors are connected in under 2 hours on a live plant, with no shutdown, no hot work permit and no IT involvement.'],
-      ['Does it replace our vibration programme?', 'It complements it. ESA reads the electrical signature of a developing fault and covers motors vibration sensors can\'t reach. Most plants keep their vibration programme alongside SignaTE.']
-    ],
-    related: ['hidden-cost-unplanned-downtime-steel', 'hidden-cost-motor-downtime-steel', 'motor-failure-warning-signs']
-  },
-  {
     slug: 'oil-gas',
     name: 'Oil & Gas',
     title: 'Pump & Compressor Motor Monitoring for Oil & Gas | SignaTE',
@@ -70,19 +28,110 @@ module.exports = [
     scenario: {
       title: 'A booster pump motor flagged ahead of a planned outage',
       steps: [
-        ['Day 1', 'A pipeline booster pump motor shows a bearing-related signature. Its health score drops into the Watch band.'],
+        ['Detection', 'A pipeline booster pump motor shows a bearing-related signature. Its health score drops into the Watch band.'],
         ['Weeks 1 to 3', 'The degradation curve steepens. An alert reaches the maintenance planner with the fault type and recommended window.'],
         ['Planned work', 'The bearing replacement is scheduled for the next planned pigging outage, with the standby pump covering.'],
         ['Outcome', 'The pump is repaired in a planned window instead of tripping during peak throughput.']
       ]
     },
     faqs: [
-      ['Is SignaTE suitable for hazardous areas?', 'Yes. The CT clamp is fitted at the motor control panel, so nothing is installed on the motor in the classified area. An ATEX Zone 2 certified hardware option is also available.'],
-      ['Do remote sites need network access?', 'No. The edge device connects through its own embedded 4G SIM, with no site network integration, firewall changes or IT ticket.'],
+      ['Is SignaTE suitable for hazardous areas?', 'Yes. The CT clamp is fitted at the motor control panel, so nothing is installed on the motor in the classified area. An ATEX Zone 2* hardware configuration is also available as an option. *ATEX Zone 2 certification applies only to the optional hazardous-area hardware configuration, not to every SignaTE hardware configuration.'],
+      ['Do remote sites need network access?', 'No. The edge device connects through its own embedded 4G SIM, so it does not depend on a site network connection.'],
       ['Can alerts flow into our maintenance system?', 'Yes. SignaTE integrates with DCS, SCADA, PI System, SAP PM and Maximo via OPC-UA, Modbus TCP and REST/Webhooks, so alerts can create work orders.'],
       ['How quickly do we see results?', 'Motors appear on the dashboard within hours. The first full health report follows within 7 days, once each motor\'s baseline is built.']
     ],
     related: ['esa-vs-vibration-monitoring', 'predictive-maintenance-without-shutdown', 'critical-motor-failure-risk']
+  },
+  {
+    slug: 'steel-metals',
+    name: 'Steel & Metals',
+    title: 'Motor Monitoring for Steel & Metals Plants | SignaTE',
+    description: 'Detect rotor, bearing and winding faults in blast furnace blowers, rolling mill drives and caster motors before they stop production. Non-intrusive ESA monitoring with a steel-specific ROI calculator.',
+    image: 'industry-steel-plant.webp',
+    imageAlt: 'Steel plant rolling mill with a hot billet and heavy motor-driven equipment',
+    h1: 'Keep Every Critical Drive in Your Steel Plant Running',
+    lede: 'A failed mill drive or blower motor can halt an entire line. SignaTE reads the electrical signature of each critical motor from the panel and flags developing faults weeks before they stop production.',
+    assetsLede: 'Continuous heavy load, heat and scale make these motors the most consequential to lose.',
+    assets: [
+      ['Blast Furnace Blower Motors', 'Large, continuous-duty motors where an unplanned stop affects hot metal production.'],
+      ['Hot Strip Mill Drives', 'High-power, frequently reversing drives under heavy shock load.'],
+      ['Caster Withdrawal Motors', 'An unplanned stop mid-cast risks a breakout and a long recovery.'],
+      ['Rod & Rolling Mill Motors', 'Stand and auxiliary drives on rod and rolling mills, running under heavy, varying load.'],
+      ['EAF Auxiliary Motors', 'Cooling-water pumps and fume-extraction fans that the furnace cannot run without.'],
+      ['Cooling Water Pumps', 'Process cooling across furnaces, casters and mills, often running 24/7.']
+    ],
+    faults: [
+      ['Rotor bar degradation', 'Frequent starts and shock loads on mill drives stress rotor bars until they crack.'],
+      ['Bearing wear', 'Heat, scale and water ingress shorten bearing life on mill-side equipment.'],
+      ['Winding insulation breakdown', 'High ambient temperature and drive switching age insulation faster.'],
+      ['Mechanical faults', 'Misalignment and looseness in roll and gearbox drivetrains under impact load.'],
+      ['Phase imbalance', 'Supply disturbances from arc furnaces and large drives on the same network.']
+    ],
+    helpLede: 'SignaTE monitors from the motor control panel, away from the heat and dust of the mill floor.',
+    scenario: {
+      title: 'A mill drive caught between roll changes',
+      steps: [
+        ['Week 1', 'A hot strip mill drive motor shows an emerging rotor-bar signature. Its health score moves from 91 to 84.'],
+        ['Weeks 2 to 4', 'The trend continues steadily. The reliability engineer reviews the degradation curve and the recommended window.'],
+        ['Planned stop', 'Rotor inspection and repair are scheduled into the next planned roll change, with parts staged in advance.'],
+        ['Outcome', 'The repair happens in planned downtime instead of an in-campaign failure that would stop the line.']
+      ]
+    },
+    faqs: [
+      ['Can SignaTE monitor VFD-driven mill drives?', 'Yes. Each motor gets its own AI baseline over 7 days of real production, which accounts for load profile and VFD harmonics. That way normal drive behaviour isn\'t flagged as a fault.'],
+      ['Does the hardware have to survive the mill environment?', 'No. The CT clamp is installed at the motor control panel, outside the switchgear, not on the motor. The hardware is also rated IP66 and works from −10 to +60 °C.'],
+      ['Will installation interrupt production?', 'No. SignaTE connects at the motor control panel rather than on individual motors, so there is no motor shutdown and no hot work on the motor. Up to 5 motors are connected in under 2 hours on a live plant.'],
+      ['Does it replace our vibration programme?', 'No, it complements it. ESA reads the electrical signature of a developing fault and extends coverage to motors where vibration sensors have limited access. Most plants keep their vibration programme alongside SignaTE.']
+    ],
+    related: ['hidden-cost-unplanned-downtime-steel', 'hidden-cost-motor-downtime-steel', 'motor-failure-warning-signs']
+  },
+  {
+    slug: 'power-energy',
+    name: 'Power & Energy',
+    title: 'Thermal Power & Wind Energy Motor Monitoring | SignaTE',
+    description: 'Protect generation availability by monitoring boiler feed pumps, draft fans and cooling water pumps in thermal plants, and wind turbine generators. Electrical signature fault detection with a power and energy ROI calculator.',
+    image: 'ct-clamp-installation.webp',
+    imageAlt: 'Field engineer fitting a SignaTE CT clamp in a motor control panel, with steps from installation to day-7 health report',
+    h1: 'Protect Generation Availability From Auxiliary Motor Failures',
+    lede: 'When a boiler feed pump or draft fan motor fails, output drops with it. SignaTE tracks the health of critical assets in thermal plants and wind turbine generators continuously, so problems are fixed before they force a derate.',
+    assetsLede: 'The assets that directly limit how much a unit or wind turbine can generate.',
+    assetGroups: [
+      ['Thermal Power', [
+        ['Boiler Feed Pumps', 'Among the largest auxiliary drives. Losing one can force a derate.'],
+        ['Forced Draft Fans', 'Combustion air supply, sized to the unit\'s full load.'],
+        ['Induced Draft Fans', 'Flue gas extraction under heavy, dusty duty.'],
+        ['Cooling Water Pumps', 'Condenser cooling that sets vacuum and efficiency.'],
+        ['Coal Mill Drives', 'Fuel preparation motors under abrasive load.'],
+        ['Generator Excitation', 'The excitation system that keeps the generator on line and in voltage control.']
+      ]],
+      ['Wind Energy', [
+        ['Wind Turbine Generators', 'Generators in the nacelle, where access is limited and downtime means lost generation.']
+      ]]
+    ],
+    faults: [
+      ['Bearing degradation', 'High-speed, continuous-duty fans and pumps wear bearings steadily.'],
+      ['Rotor faults', 'Large-inertia fan starts stress rotor bars.'],
+      ['Winding insulation failure', 'Thermal cycling with load-following operation ages insulation.'],
+      ['Mechanical faults', 'Fan imbalance from ash build-up, plus coupling misalignment.'],
+      ['Phase imbalance', 'Auxiliary supply issues that overheat motors.']
+    ],
+    helpLede: 'Health trends tell your team which auxiliaries can run to the next outage and which need attention sooner.',
+    scenario: {
+      title: 'An ID fan motor repaired in a planned outage',
+      steps: [
+        ['Detection', 'An induced draft fan motor shows a bearing-related signature. Its health score drifts from 88 toward the Watch band.'],
+        ['Tracking', 'The degradation rate shows the motor can safely reach the planned outage two months away, under watch.'],
+        ['Planning', 'The bearing replacement is added to the outage scope and parts are ordered early.'],
+        ['Outcome', 'The unit avoids a forced derate, and the outage scope is set by data instead of assumptions.']
+      ]
+    },
+    faqs: [
+      ['Which generator applications does SignaTE cover?', 'In power and energy, the confirmed generator applications are generator excitation in thermal plants and wind turbine generators, alongside the motor-driven auxiliaries: pumps, fans and mills. Ask the team about any specific asset.'],
+      ['Can it help plan outage scope?', 'Yes. Health scores, degradation curves and recommended maintenance windows show which motors to include in an outage and which can safely run on.'],
+      ['Will data reach our plant historian?', 'Yes. SignaTE integrates with PI System, DCS and SCADA via OPC-UA, Modbus TCP and REST/Webhooks.'],
+      ['Does it need a unit outage to install?', 'No. SignaTE connects at the motor control panel rather than on the equipment itself, so no unit outage or motor shutdown is required.']
+    ],
+    related: ['motor-health-scores-maintenance-decisions', 'business-case-motor-intelligence', 'industrial-motor-reliability-benchmark']
   },
   {
     slug: 'chemicals',
@@ -121,51 +170,9 @@ module.exports = [
       ['Does SignaTE work on batch processes with changing load?', 'Yes. The per-motor baseline separates operating states, so normal load changes during a batch don\'t trigger steady-state alerts.'],
       ['Do we need access to the motor?', 'No. Measurement is taken at the motor control panel. That suits enclosed, corrosive or hard-to-reach equipment.'],
       ['Can it support our planned shutdown schedule?', 'Yes. Health scores and degradation trends show which motors need attention at the next planned stop and which can safely run on.'],
-      ['How do we start?', 'The Free 72-Hour Motor Health Check covers up to 5 critical motors, with no shutdown and no cost.']
+      ['How do we start?', 'Book a Free Motor Health Check. It covers up to 5 critical motors, with no motor shutdown and no cost, and you receive your first full motor health report within 7 days.']
     ],
     related: ['predictive-vs-preventive-maintenance', 'predictive-maintenance-without-shutdown', 'motor-health-scores-maintenance-decisions']
-  },
-  {
-    slug: 'power-energy',
-    name: 'Power & Energy',
-    title: 'Boiler Feed Pump & Fan Motor Monitoring for Power Plants | SignaTE',
-    description: 'Protect plant availability by monitoring boiler feed pumps, FD and ID fans and cooling water pumps. Electrical signature fault detection with a power and energy ROI calculator.',
-    image: 'ct-clamp-installation.webp',
-    imageAlt: 'Field engineer fitting a SignaTE CT clamp in a motor control panel, with steps from installation to day-7 health report',
-    h1: 'Protect Generation Availability From Auxiliary Motor Failures',
-    lede: 'When a boiler feed pump or draft fan motor fails, output drops with it. SignaTE tracks the health of these auxiliaries continuously, so problems are fixed before they force a derate.',
-    assetsLede: 'Auxiliary motors that directly limit how much the unit can generate.',
-    assets: [
-      ['Boiler Feed Pumps', 'Among the largest auxiliary drives. Losing one can force a derate.'],
-      ['Forced Draft Fans', 'Combustion air supply, sized to the unit\'s full load.'],
-      ['Induced Draft Fans', 'Flue gas extraction under heavy, dusty duty.'],
-      ['Cooling Water Pumps', 'Condenser cooling that sets vacuum and efficiency.'],
-      ['Coal Mill Drives', 'Fuel preparation motors under abrasive load.']
-    ],
-    faults: [
-      ['Bearing degradation', 'High-speed, continuous-duty fans and pumps wear bearings steadily.'],
-      ['Rotor faults', 'Large-inertia fan starts stress rotor bars.'],
-      ['Winding insulation failure', 'Thermal cycling with load-following operation ages insulation.'],
-      ['Mechanical faults', 'Fan imbalance from ash build-up, plus coupling misalignment.'],
-      ['Phase imbalance', 'Auxiliary supply issues that overheat motors.']
-    ],
-    helpLede: 'Health trends tell your team which auxiliaries can run to the next outage and which need attention sooner.',
-    scenario: {
-      title: 'An ID fan motor repaired in a planned outage',
-      steps: [
-        ['Detection', 'An induced draft fan motor shows a bearing-related signature. Its health score drifts from 88 toward the Watch band.'],
-        ['Tracking', 'The degradation rate shows the motor can safely reach the planned outage two months away, under watch.'],
-        ['Planning', 'The bearing replacement is added to the outage scope and parts are ordered early.'],
-        ['Outcome', 'The unit avoids a forced derate, and the outage scope is set by data instead of assumptions.']
-      ]
-    },
-    faqs: [
-      ['Does SignaTE monitor generators or excitation systems?', 'SignaTE is built for electric motors, so the focus here is the auxiliary drives: pumps, fans and mills. Ask the team about any specific asset.'],
-      ['Can it help plan outage scope?', 'Yes. Health scores, degradation curves and recommended maintenance windows show which motors to include in an outage and which can safely run on.'],
-      ['Will data reach our plant historian?', 'Yes. SignaTE integrates with PI System, DCS and SCADA via OPC-UA, Modbus TCP and REST/Webhooks.'],
-      ['Does it need a unit outage to install?', 'No. Installation is at the motor control panel on live equipment, with no shutdown required.']
-    ],
-    related: ['motor-health-scores-maintenance-decisions', 'business-case-motor-intelligence', 'industrial-motor-reliability-benchmark']
   },
   {
     slug: 'cement-mining',
@@ -203,7 +210,7 @@ module.exports = [
     faqs: [
       ['Does dust affect the measurement?', 'No. The CT clamp sits at the motor control panel, usually in an electrical room, so dust on the motor doesn\'t affect it.'],
       ['Can it cover remote conveyors and crushers?', 'Yes. The edge device connects through its embedded 4G SIM and needs no site network, which suits remote or spread-out equipment.'],
-      ['How many motors can we start with?', 'The Free 72-Hour Motor Health Check covers up to 5 critical motors. The 90-Day Pilot can cover a larger set.'],
+      ['How many motors can we start with?', 'The Free Motor Health Check covers up to 5 critical motors. The 90-Day Pilot can cover a larger set.'],
       ['What does the maintenance team receive?', 'Mobile and email alerts with the fault type, severity trend and recommended maintenance window, plus a monthly executive PDF report.']
     ],
     related: ['prioritize-critical-motors', 'motor-monitoring-implementation-guide', 'downtime-cost-benchmark']

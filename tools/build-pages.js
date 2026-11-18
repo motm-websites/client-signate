@@ -28,6 +28,18 @@ const ICONS = {
   bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
 };
 
+// true when a .webp in assets/ is taller than it is wide (reads the VP8/VP8L/VP8X header)
+function isPortrait(file) {
+  const b = fs.readFileSync(path.join(ROOT, 'assets', file));
+  const t = b.toString('ascii', 12, 16);
+  let w, h;
+  if (t === 'VP8X') { w = 1 + b.readUIntLE(24, 3); h = 1 + b.readUIntLE(27, 3); }
+  else if (t === 'VP8 ') { w = b.readUInt16LE(26) & 0x3fff; h = b.readUInt16LE(28) & 0x3fff; }
+  else if (t === 'VP8L') { const v = b.readUInt32LE(21); w = (v & 0x3fff) + 1; h = ((v >> 14) & 0x3fff) + 1; }
+  else throw new Error(`${file}: not a webp`);
+  return h > w;
+}
+
 /* ───────── layout ───────── */
 function layout({ title, description, body, scripts = [], jsonld = null, ogType = 'website' }) {
   const ld = jsonld ? `\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : '';
@@ -164,7 +176,7 @@ const HELPS = [
 
 function installSteps() {
   return `      <div class="steps3 reveal-stagger">
-        <div class="step3"><h3>Clamp &amp; Connect</h3><p>CT clamps fit at the motor control panel, outside the switchgear. Up to 5 motors are connected in under 2 hours, with no shutdown and no hot work permit. The edge device connects over 4G.</p><span class="tag">Zero production shutdown</span></div>
+        <div class="step3"><h3>Clamp &amp; Connect</h3><p>CT clamps fit at the motor control panel, outside the switchgear, not on the motors. Up to 5 motors are connected in under 2 hours, with no motor shutdown and no hot work on the motor. The edge device connects over 4G.</p><span class="tag">No motor shutdown</span></div>
         <div class="step3"><h3>Baseline &amp; Score</h3><p>An AI baseline is built for each motor over 7 days of real production, accounting for load, VFD harmonics and operating states. Every motor gets a 0 to 100 health score.</p><span class="tag">7-day baseline</span></div>
         <div class="step3"><h3>Alert &amp; Maintain</h3><p>Alerts arrive by mobile app and email with the fault type, severity trend and recommended window. They can raise work orders in SAP PM or Maximo.</p><span class="tag">Report within 7 days</span></div>
       </div>`;
@@ -188,8 +200,17 @@ function faqLd(faqs) {
 }
 
 /* ───────── industry pages ───────── */
+const HC_MSG = "I'd like to book a Free Motor Health Check.";
+const PRIVACY_NOTE = '<p class="form-privacy">Your details are sent to the SignaTE team so they can respond to your request. See our <a href="/privacy/">Privacy Policy</a>.</p>';
+// industries may list assets flat, or in titled groups (e.g. Thermal Power / Wind Energy)
+industries.forEach((i) => { if (!i.assets) i.assets = i.assetGroups.flatMap((g) => g[1]); });
+// three columns for grouped cards and multiples of 3, so rows don't end with a lone, stretched card
+const assetCards = (list, grouped) => `      <div class="card-grid${grouped || list.length % 3 === 0 ? ' card-grid--3' : ''} reveal-stagger">
+${list.map(([n, d]) => `        <div class="icard"><div class="icon">${ICONS.motor}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+      </div>`;
+
 function industryPage(ind) {
-  const hc = contactLink(`I'd like to book a Free 72-Hour Motor Health Check for our ${ind.name} plant.`);
+  const hc = contactLink(`I'd like to book a Free Motor Health Check for our ${ind.name} plant.`);
   const related = ind.related.map((s) => bySlug[s]).filter(Boolean);
   const body = `${heroSub({
     crumbs: [['/industries/', 'Industries'], ['', ind.name]],
@@ -200,10 +221,8 @@ function industryPage(ind) {
 
   <section id="critical-assets" class="section-pad bg-panel">
     <div class="container">
-${sectionHead('Critical Motor Assets', `The Motors That Matter Most in ${ind.name}`, ind.assetsLede)}
-      <div class="card-grid reveal-stagger">
-${ind.assets.map(([n, d]) => `        <div class="icard"><div class="icon">${ICONS.motor}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('\n')}
-      </div>
+${sectionHead('Critical Assets', ind.assetGroups ? `The Assets That Matter Most in ${ind.name}` : `The Motors That Matter Most in ${ind.name}`, ind.assetsLede)}
+${ind.assetGroups ? ind.assetGroups.map(([title, list]) => `      <h3 class="asset-group-title">${esc(title)}</h3>\n${assetCards(list, true)}`).join('\n') : assetCards(ind.assets)}
     </div>
   </section>
 
@@ -238,7 +257,7 @@ ${HELPS.map((h) => `            <li>${esc(h)}</li>`).join('\n')}
 
   <section id="installation" class="section-pad bg-canvas">
     <div class="container">
-${sectionHead('Installation', 'Live in 3 Steps, With No Shutdown', 'Non-intrusive installation at the panel. Your motors keep running throughout.')}
+${sectionHead('Installation', 'Live in 7 Days, With No Motor Shutdown', 'SignaTE connects at the motor control panel, so no sensors are installed on individual motors. That means no motor shutdown and no hot work on the motor, and your motors keep running throughout.')}
 ${installSteps()}
     </div>
   </section>
@@ -282,8 +301,8 @@ ${ind.faqs.map(([q, a]) => `        <details class="faq-item"><summary>${esc(q)}
     </div>
   </section>
 
-${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Start with up to 5 critical motors. Installation takes under 2 hours with no shutdown, and you get a full report within 7 days. No cost, no commitment.',
-    `<a href="${hc}" class="btn btn-primary btn-lg">Book Your Free Motor Health Check</a>`,
+${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Start with up to 5 critical motors. Installation at the panel takes under 2 hours with no motor shutdown, and you receive your first full motor health report within 7 days. No cost, no commitment.',
+    `<a href="${hc}" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>`,
     '<a href="/industries/" class="btn btn-outline-white btn-lg">Explore Other Industries</a>')}`;
   return layout({ title: ind.title, description: ind.description, body, scripts: ['/assets/js/roi.js'], jsonld: faqLd(ind.faqs) });
 }
@@ -307,38 +326,9 @@ ${industries.map((i) => `        <a class="res-card" href="/industries/${i.slug}
     </div>
   </section>
 
-${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a Free 72-Hour Motor Health Check on up to 5 critical motors.',
-    `<a href="${contactLink("I'd like to book a Free 72-Hour Motor Health Check.")}" class="btn btn-primary btn-lg">Book Your Free Motor Health Check</a>`)}`;
-  return layout({ title: 'Industries | SignaTE Motor Intelligence', description: 'SignaTE motor monitoring for steel, oil and gas, chemicals, power, cement and mining, and water and wastewater, with industry-specific ROI calculators.', body });
-}
-
-function roiHub() {
-  const body = `${heroPlain({ crumbs: [['', 'ROI Calculator']], kicker: 'ROI Calculator', h1: 'What Is Unplanned Motor Downtime Costing You?', lede: 'Choose your industry, enter your own production and failure figures, and see estimated savings, payback and ROI in real time.' })}
-
-  <section class="section-pad bg-panel" data-roi-hub>
-    <div class="container">
-      <div class="roi-picker" role="group" aria-label="Choose your industry">
-${industries.map((i) => `        <button type="button" class="tab-btn" data-pick="${i.slug}" aria-pressed="false">${esc(i.name)}</button>`).join('\n')}
-      </div>
-      <div data-roi-target><noscript><p class="note">The calculator needs JavaScript. <a href="${contactLink("I'd like an ROI assessment.")}">Request an ROI assessment</a> instead.</p></noscript></div>
-      <p class="section-more"><a class="link-arrow" data-pick-link href="/industries/">Explore industries</a></p>
-    </div>
-  </section>
-
-  <section class="section-pad bg-canvas">
-    <div class="container">
-${sectionHead('How It Works', 'Transparent Formulas, Your Own Numbers', null)}
-      <div class="card-grid card-grid--3 reveal-stagger">
-        <div class="icard"><h3>1. Potential annual losses</h3><p>Built from your failure frequency, downtime duration and the cost of each hour or event in your industry.</p></div>
-        <div class="icard"><h3>2. Estimated savings</h3><p>Losses multiplied by the share you believe early warning could avoid. We don't assume a figure for you.</p></div>
-        <div class="icard"><h3>3. Payback and ROI</h3><p>Compared with the annual investment you enter. The defaults are placeholders, not SignaTE pricing.</p></div>
-      </div>
-    </div>
-  </section>
-
-${finalCta('Get a Detailed ROI Assessment', 'The SignaTE team can build an assessment from your actual motor fleet and failure history.',
-    `<a href="${contactLink("I'd like a detailed ROI assessment.")}" class="btn btn-primary btn-lg">Get a Detailed ROI Assessment</a>`)}`;
-  return layout({ title: 'Motor Downtime ROI Calculator by Industry | SignaTE', description: 'Estimate the annual cost of unplanned motor failures and the payback of continuous motor monitoring, with calculators for six industries and transparent formulas.', body, scripts: ['/assets/js/roi.js'] });
+${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a Free Motor Health Check on up to 5 critical motors, and receive your first full motor health report within 7 days.',
+    `<a href="${contactLink(HC_MSG)}" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>`)}`;
+  return layout({ title: 'Industries | SignaTE Motor Intelligence', description: 'SignaTE motor monitoring for oil and gas, steel and metals, power and energy, chemicals, cement and mining, and water and wastewater, with industry-specific ROI calculators.', body });
 }
 
 /* ───────── resources ───────── */
@@ -404,6 +394,7 @@ function leadForm(r, heading, text, button, topic, success) {
               <div class="form-group"><label for="${id}-role">Role</label><input type="text" id="${id}-role" name="role" autocomplete="organization-title"></div>
               <div class="form-group"><label for="${id}-industry">Industry</label><select id="${id}-industry" name="industry"><option value="">Select</option>${industries.map((i) => `<option>${esc(i.name)}</option>`).join('')}<option>Other</option></select></div>
               <button type="submit" class="btn btn-primary">${esc(button)}</button>
+              ${PRIVACY_NOTE}
               <div class="form-status" role="alert" aria-live="polite"></div>
             </form>
           </div>`;
@@ -419,10 +410,10 @@ function resourceDetail(r) {
           <div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
     aside = `<div class="aside-card">
             <h3>See it on your own motors</h3>
-            <p>Find out what your most critical motors are telling you, with no shutdown and no cost.</p>
-            <a href="${contactLink("I'd like to book a Free 72-Hour Motor Health Check.")}" class="btn btn-primary">Book a Free Motor Health Check</a>
+            <p>Find out what your most critical motors are telling you, with no motor shutdown and no cost.</p>
+            <a href="${contactLink(HC_MSG)}" class="btn btn-primary">Book a Free Motor Health Check</a>
             <a href="${contactLink("I'd like to book a SignaTE demo.")}" class="btn btn-secondary">Book a Demo</a>
-            <p class="aside-more"><a class="link-arrow" href="/roi-calculator/">Estimate your downtime cost</a></p>
+            <p class="aside-more"><a class="link-arrow" href="/industries/">Estimate your downtime cost by industry</a></p>
           </div>`;
   } else if (r.type === 'white-paper') {
     main = `<div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>
@@ -448,7 +439,7 @@ ${r.body}`;
     <div class="container">
       <div class="article-layout">
         <article class="prose">
-          <div class="rounded-img"><img src="/assets/${r.image}" alt="${esc(r.imageAlt)}"></div>
+          <div class="rounded-img${isPortrait(r.image) ? ' rounded-img--portrait' : ''}"><img src="/assets/${r.image}" alt="${esc(r.imageAlt)}"></div>
           ${main}
         </article>
         <aside>
@@ -467,13 +458,67 @@ ${related.map(resCard).join('\n')}
     </div>
   </section>
 
-${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a Free 72-Hour Motor Health Check or see the platform in a live demo.',
-    `<a href="${contactLink("I'd like to book a Free 72-Hour Motor Health Check.")}" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>`,
+${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a Free Motor Health Check or see the platform in a live demo.',
+    `<a href="${contactLink(HC_MSG)}" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>`,
     `<a href="${contactLink("I'd like to book a SignaTE demo.")}" class="btn btn-outline-white btn-lg">Book a Demo</a>`)}`;
   const jsonld = r.type === 'blog'
     ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: r.title, description: r.description, author: { '@type': 'Organization', name: 'Tata Elxsi' }, publisher: { '@type': 'Organization', name: 'Tata Elxsi' } }
     : null;
   return layout({ title: `${r.title} | SignaTE`, description: r.description, body, jsonld, ogType: r.type === 'blog' ? 'article' : 'website' });
+}
+
+/* ───────── privacy policy ─────────
+   Describes only what the site actually does (see assets/js/site.js and chatbot.js). Update it whenever forms,
+   analytics or third-party services change, and bump CONSENT_VERSION in site.js so visitors are asked again. */
+function privacyPage() {
+  const body = `${heroPlain({ crumbs: [['', 'Privacy Policy']], kicker: 'Privacy Policy', h1: 'Privacy Policy', lede: 'How this website collects and uses information, and the choices you have.' })}
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+      <article class="prose">
+        <p class="note">Last updated: 18 November 2026</p>
+        <h2>Who we are</h2>
+        <p>This website presents SignaTE, a product of Tata Elxsi Limited. Questions about this policy or your information can be sent to <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>.</p>
+
+        <h2>Information you give us</h2>
+        <p>Forms on this website collect the details you choose to enter. Depending on the form, these are:</p>
+        <ul>
+          <li><strong>Contact, demo, pilot and Free Motor Health Check requests:</strong> your name, email address, phone number, company and message.</li>
+          <li><strong>White paper and benchmark report requests:</strong> your name, work email, company, role and industry, together with the title of the resource you asked for.</li>
+        </ul>
+        <p>When you submit a form, these details are sent over an encrypted connection to the lead-management service used by this website (studio.b2botix.ai) and passed to the SignaTE team.</p>
+
+        <h2>How we use it</h2>
+        <ul>
+          <li>To reply to your enquiry and arrange a demo, pilot or Free Motor Health Check you asked for.</li>
+          <li>To send you a white paper you requested, or a benchmark report you registered interest in once it is published.</li>
+        </ul>
+
+        <h2>The chat assistant</h2>
+        <p>The "Ask SignaTE" assistant answers from SignaTE website content inside your browser. Your questions are not sent to a server or stored by this website.</p>
+
+        <h2>Cookies and similar storage</h2>
+        <p>This website does not currently use analytics, advertising or other non-essential cookies, and it does not set any cookies of its own.</p>
+        <p>It stores one essential item in your browser's local storage: your cookie choice, so the cookie banner does not appear on every page. If non-essential cookies such as analytics are added in future, they will only be activated after you select <strong>Accept</strong>, and this policy will be updated first.</p>
+        <p>You can change your choice at any time with <button type="button" class="link-button" data-cookie-settings>Cookie Settings</button>, also linked at the bottom of every page.</p>
+
+        <h2>Third-party services</h2>
+        <p>When a page loads, your browser connects to these services, which receive standard technical information such as your IP address and browser type:</p>
+        <ul>
+          <li><strong>Google Fonts</strong> (fonts.googleapis.com and fonts.gstatic.com), which supplies the website's typeface.</li>
+          <li><strong>Supabase Storage</strong>, which hosts the SignaTE logo image.</li>
+        </ul>
+        <p>Links to other websites, such as email links, are governed by those services' own privacy policies.</p>
+
+        <h2>Your choices</h2>
+        <p>To ask what information we hold about you, or to have it corrected or deleted, email <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>We will update this page when the website's use of information changes. The date at the top shows the latest version.</p>
+      </article>
+    </div>
+  </section>`;
+  return layout({ title: 'Privacy Policy | SignaTE', description: 'How the SignaTE website collects and uses information submitted through its forms, and how it uses cookies and similar storage.', body });
 }
 
 /* ───────── stamping (same output as the deploy step's wrapBlock) ───────── */
@@ -499,7 +544,7 @@ if (require.main === module) {
   const out = [];
   industries.forEach((i) => out.push(write(`industries/${i.slug}/index.html`, industryPage(i))));
   out.push(write('industries/index.html', industriesHub()));
-  out.push(write('roi-calculator/index.html', roiHub()));
+  out.push(write('privacy/index.html', privacyPage()));
   out.push(write('resources/index.html', resourcesHub()));
   Object.keys(TYPES).forEach((t) => out.push(write(`resources/${TYPES[t].dir}/index.html`, resourceCategory(t))));
   resources.forEach((r) => out.push(write(resUrl(r).slice(1) + 'index.html', resourceDetail(r))));
