@@ -10,7 +10,8 @@ const http = require('http');
 const { reply, createClient } = require('./chat');
 
 const env = process.env;
-const PORT = Number(env.PORT || 8787);
+const PORT = Number(env.PORT || 8797);
+const HOST = env.HOST || '127.0.0.1';                               // only Caddy on the same machine can reach it
 const ALLOWED_ORIGINS = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
 const PER_IP_LIMIT = Number(env.RATE_LIMIT_PER_IP || 20);           // requests per IP per window
 const PER_IP_WINDOW_MS = Number(env.RATE_LIMIT_WINDOW_MIN || 10) * 60000;
@@ -108,4 +109,4 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.requestTimeout = 60000;
-server.listen(PORT, () => console.log(`SignaTE chat API on port ${PORT} (model ${env.OPENAI_MODEL || 'gpt-4.1-mini'}, fact check ${VERIFY ? env.OPENAI_VERIFY_MODEL || 'gpt-4.1' : 'off'})`));
+server.listen(PORT, HOST, () => console.log(`SignaTE chat API on ${HOST}:${PORT} (model ${env.OPENAI_MODEL || 'gpt-4.1-mini'}, fact check ${VERIFY ? env.OPENAI_VERIFY_MODEL || 'gpt-4.1' : 'off'})`));
