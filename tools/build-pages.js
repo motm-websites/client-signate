@@ -7,6 +7,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
+// Set to true when window.SIGNATE_CHAT_ENDPOINT is switched on (partials/head.html), then rebuild,
+// so the privacy policy says chat questions go to the AI service. Also bump CONSENT_VERSION in assets/js/site.js.
+const CHAT_AI_ENABLED = true;
 const industries = require('./content/industries');
 const resources = require('./content/resources');
 
@@ -495,7 +498,10 @@ function privacyPage() {
         </ul>
 
         <h2>The chat assistant</h2>
-        <p>The "Ask SignaTE" assistant answers from SignaTE website content inside your browser. Your questions are not sent to a server or stored by this website.</p>
+${CHAT_AI_ENABLED
+    ? `        <p>When you use the "Ask SignaTE" assistant, your question, your earlier messages in the same chat and the address of the page you are on are sent to the SignaTE chat service. It uses OpenAI to write an answer from SignaTE website content only. Do not enter personal or confidential information in the chat.</p>
+        <p>The chat service does not store your questions. OpenAI processes them to produce the answer and, under its API terms, may keep them for up to 30 days to detect abuse before deleting them; they are not used to train OpenAI's models. If the service is unavailable, the assistant answers from website content inside your browser instead.</p>`
+    : '        <p>The "Ask SignaTE" assistant answers from SignaTE website content inside your browser. Your questions are not sent to a server or stored by this website.</p>'}
 
         <h2>Cookies and similar storage</h2>
         <p>This website does not currently use analytics, advertising or other non-essential cookies, and it does not set any cookies of its own.</p>
@@ -554,6 +560,10 @@ if (require.main === module) {
     if (fs.existsSync(file)) out.push(write(rel, fs.readFileSync(file, 'utf8')));
   });
   console.log(`built ${out.length} pages`);
+  // the AI assistant may only answer from what the pages say, so refresh its knowledge from the new output
+  const knowledge = require('./build-chat-knowledge').build();
+  fs.writeFileSync(path.join(ROOT, 'chat-server', 'knowledge.json'), JSON.stringify(knowledge, null, 1) + '\n');
+  console.log(`chat knowledge: ${knowledge.urls.length} source URLs`);
 }
 
 module.exports = { layout, heroPlain, sectionHead, healthCard, installSteps, finalCta, resCard, faqLd, contactLink, resources, industries };

@@ -153,7 +153,7 @@
      activates non-essential scripts only after Accept. Add any such script (analytics, pixels) as
      <script type="text/plain" data-consent="analytics" src="..."></script> so it stays inert until consent.
      Bump CONSENT_VERSION whenever the privacy policy changes, so visitors are asked again. */
-  var CONSENT_KEY = 'signate-consent', CONSENT_VERSION = 1, CONSENT_DAYS = 365;
+  var CONSENT_KEY = 'signate-consent', CONSENT_VERSION = 2, CONSENT_DAYS = 365;
   function readConsent() {
     try {
       var c = JSON.parse(localStorage.getItem(CONSENT_KEY));

@@ -1,0 +1,4 @@
+.env
+chat-server/.env
+node_modules/
+chat-server/eval-results.json

@@ -212,22 +212,45 @@
     log.scrollTop = log.scrollHeight;
   }
 
+  // AI replies are plain text: escape everything, then turn "- " lines into a list.
+  function textToHtml(text) {
+    var html = '', list = false;
+    String(text).split(/\n+/).forEach(function (line) {
+      line = line.trim();
+      if (!line) return;
+      var item = /^[-•]\s+/.test(line);
+      if (item && !list) { html += '<ul>'; list = true; }
+      if (!item && list) { html += '</ul>'; list = false; }
+      html += item ? '<li>' + esc(line.replace(/^[-•]\s+/, '')) + '</li>' : '<p>' + esc(line) + '</p>';
+    });
+    return html + (list ? '</ul>' : '');
+  }
+
+  var busy = false;
   async function ask(shown, query) {
+    if (busy) return;
     add('sc-user', esc(shown));
+    var prior = history.slice(-6);
     history.push({ role: 'user', text: shown });
     if (endpoint) {
-      var typing = add('sc-bot', '<p>...</p>');
+      busy = true;
+      var typing = add('sc-bot sc-typing', '<p>Checking SignaTE information…</p>');
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
       try {
-        var res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: shown, history: history.slice(-10), page: location.pathname }) });
+        var res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
+          body: JSON.stringify({ message: shown, history: prior, page: location.pathname }) });
         var data = await res.json();
+        if (!res.ok || !data || typeof data.reply !== 'string' || !data.reply) throw new Error('bad reply');
         typing.remove();
-        if (!res.ok || !data || typeof data.reply !== 'string') throw new Error('bad reply');
         history.push({ role: 'assistant', text: data.reply });
-        bot('<p>' + esc(data.reply).replace(/\n+/g, '</p><p>') + '</p>', Array.isArray(data.links) ? data.links.filter(function (l) { return /^(\/|https:\/\/|mailto:)/.test(String(l.href)); }) : null);
+        bot(textToHtml(data.reply), Array.isArray(data.links) ? data.links.filter(function (l) { return l && typeof l.label === 'string' && /^(\/(?!\/)|mailto:)/.test(String(l.href)); }) : null);
         return;
       } catch (e) {
-        typing.remove(); // fall through to the guided answer
+        typing.remove(); // server unavailable or busy: fall through to the guided answer
+      } finally {
+        if (timer) clearTimeout(timer);
+        busy = false;
       }
     }
     var m = match(query || shown);

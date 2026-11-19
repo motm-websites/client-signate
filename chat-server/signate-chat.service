@@ -1,0 +1,19 @@
+[Unit]
+Description=SignaTE chat assistant API
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/signate-chat
+# read by systemd as root, so .env can stay chmod 600
+EnvironmentFile=/opt/signate-chat/.env
+ExecStart=/usr/bin/env node /opt/signate-chat/server.js
+Restart=always
+RestartSec=3
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
