@@ -353,6 +353,18 @@
         </div>
       </div>
       <div class="nav-group">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-roi">ROI Calculator <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="nav-dropdown" id="nav-dd-roi">
+          <a href="/roi-calculator/oil-gas/">Oil &amp; Gas ROI Calculator</a>
+          <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI Calculator</a>
+          <a href="/roi-calculator/power-energy/">Power &amp; Energy ROI Calculator</a>
+          <a href="/roi-calculator/chemicals/">Chemicals &amp; Petrochemicals ROI Calculator</a>
+          <a href="/roi-calculator/cement-mining/">Cement &amp; Mining ROI Calculator</a>
+          <a href="/roi-calculator/water-wastewater/">Water &amp; Wastewater ROI Calculator</a>
+          <a href="/roi-calculator/">All ROI Calculators</a>
+        </div>
+      </div>
+      <div class="nav-group">
         <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-dd-resources">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="nav-dropdown" id="nav-dd-resources">
           <a href="/resources/">All Resources</a>
@@ -397,6 +409,16 @@
       <a href="/industries/cement-mining/">Cement &amp; Mining</a>
       <a href="/industries/water-wastewater/">Water &amp; Wastewater</a>
       <a href="/industries/">All Industries</a>
+    </details>
+    <details class="nav-m-group">
+      <summary>ROI Calculator</summary>
+      <a href="/roi-calculator/oil-gas/">Oil &amp; Gas ROI Calculator</a>
+      <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI Calculator</a>
+      <a href="/roi-calculator/power-energy/">Power &amp; Energy ROI Calculator</a>
+      <a href="/roi-calculator/chemicals/">Chemicals &amp; Petrochemicals ROI Calculator</a>
+      <a href="/roi-calculator/cement-mining/">Cement &amp; Mining ROI Calculator</a>
+      <a href="/roi-calculator/water-wastewater/">Water &amp; Wastewater ROI Calculator</a>
+      <a href="/roi-calculator/">All ROI Calculators</a>
     </details>
     <details class="nav-m-group">
       <summary>Resources</summary>
@@ -505,7 +527,7 @@
           <h1>See Motor Faults Through the Dust and Heat</h1>
           <p class="hero-lede">Dust and heat make kilns, mills and crushers hard to inspect, and vibration sensors are hard to keep reliable there. SignaTE monitors these motors from the panel, whatever the conditions on the floor.</p>
           <div class="page-hero-actions">
-            <a href="#roi-calculator" class="btn btn-primary btn-lg">Calculate Your ROI</a>
+            <a href="/roi-calculator/cement-mining/" class="btn btn-primary btn-lg">Calculate Your ROI</a>
             <a href="/?msg=I'd%20like%20to%20book%20a%20Free%20Motor%20Health%20Check%20for%20our%20Cement%20%26%20Mining%20plant.#contact" class="btn btn-outline-white btn-lg">Book a Free Motor Health Check</a>
           </div>
         </div>
@@ -609,13 +631,18 @@
 
   <section id="roi-calculator" class="section-pad bg-panel">
     <div class="container">
-      <div class="reveal">
-        <span class="section-label">ROI Calculator</span>
-        <h2 class="section-heading">Cement &amp; Mining ROI Calculator</h2>
-        <div class="section-divider"></div>
-        <p class="section-lede">Estimate what avoidable motor failures cost your plant each year. Enter your own figures; the formulas are shown below the inputs.</p>
+      <div class="roi-cta reveal">
+        <div class="roi-cta-text">
+          <span class="section-label">ROI Calculator</span>
+          <h2 class="section-heading">What Are Motor Failures Costing Your Cement &amp; Mining Operation?</h2>
+          <div class="section-divider"></div>
+          <p class="section-lede">Estimate the yearly cost of kiln and mill stoppages from lost output plus restart fuel and repair costs.</p>
+        </div>
+        <div class="roi-cta-action">
+          <a href="/roi-calculator/cement-mining/" class="btn btn-primary btn-lg">Calculate Your ROI</a>
+          <p class="note">Opens the Cement &amp; Mining ROI Calculator. Enter your own figures; every formula is shown.</p>
+        </div>
       </div>
-      <div data-roi="cement-mining"><noscript><p class="note">The calculator needs JavaScript. <a href="/?msg=I'd%20like%20an%20ROI%20assessment%20for%20Cement%20%26%20Mining.#contact">Request an ROI assessment</a> instead.</p></noscript></div>
     </div>
   </section>
 
@@ -708,7 +735,7 @@
 </main>
 
 <script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/roi.js" defer></script>
+
 <script src="/assets/js/chatbot.js" defer></script>
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
@@ -937,6 +964,7 @@
           <li><a href="/industries/cement-mining/">Cement &amp; Mining</a></li>
           <li><a href="/industries/water-wastewater/">Water &amp; Wastewater</a></li>
           <li><a href="/industries/">All Industries</a></li>
+          <li><a href="/roi-calculator/">ROI Calculators</a></li>
         </ul>
       </div>
 

@@ -72,7 +72,7 @@
       l: [DEMO, HEALTH_CHECK] },
     { k: ['roi', 'return', 'savings', 'save', 'cost of downtime', 'downtime cost', 'calculate', 'calculator', 'payback', 'business case'],
       a: '<p>Each industry has its own ROI calculator. Enter your production loss, failure frequency and downtime, and it estimates potential losses, savings, payback and ROI, with every formula shown. Which industry are you in?</p>',
-      l: [{ label: 'All industries', href: '/industries/' }], chips: 'roi' },
+      l: [{ label: 'All ROI calculators', href: '/roi-calculator/' }], chips: 'roi' },
     { k: ['resource', 'blog', 'white paper', 'whitepaper', 'benchmark', 'article', 'guide', 'read', 'learn'],
       a: '<p>The Resources section has blogs, white papers and benchmark reports on motor reliability, ESA and predictive maintenance.</p>',
       l: [{ label: 'All resources', href: '/resources/' }, { label: 'Blogs', href: '/resources/blogs/' }, { label: 'White papers', href: '/resources/white-papers/' }, { label: 'Benchmark reports', href: '/resources/benchmark-reports/' }] },
@@ -107,7 +107,7 @@
       var ind = INDUSTRIES[i];
       if (ind[2].some(function (w) { return t.indexOf(' ' + w) !== -1; }) && !/roi|calculat|saving|cost/.test(t)) {
         return { a: '<p>SignaTE has a dedicated page for <strong>' + esc(ind[0]) + '</strong>, covering the critical motors, common failure modes, an illustrative scenario and an industry ROI calculator.</p>',
-          l: [{ label: ind[0] + ' solutions', href: '/industries/' + ind[1] + '/' }, { label: ind[0] + ' ROI calculator', href: '/industries/' + ind[1] + '/#roi-calculator' }] };
+          l: [{ label: ind[0] + ' solutions', href: '/industries/' + ind[1] + '/' }, { label: ind[0] + ' ROI calculator', href: '/roi-calculator/' + ind[1] + '/' }] };
       }
     }
     var best = null, bestScore = 0;
@@ -190,7 +190,7 @@
     var row = document.createElement('div');
     row.className = 'sc-chips';
     var items = kind === 'quick' ? QUICK
-      : INDUSTRIES.map(function (i) { return kind === 'roi' ? { t: i[0], href: '/industries/' + i[1] + '/#roi-calculator' } : { t: i[0], href: '/industries/' + i[1] + '/' }; });
+      : INDUSTRIES.map(function (i) { return kind === 'roi' ? { t: i[0], href: '/roi-calculator/' + i[1] + '/' } : { t: i[0], href: '/industries/' + i[1] + '/' }; });
     items.forEach(function (it) {
       var el;
       if (it.href) {

@@ -160,7 +160,7 @@ module.exports = [
 <tr><td>Repair lead time</td><td>Spare on the shelf</td><td>Long rewind or replacement</td></tr>
 <tr><td>Accessibility</td><td>Easy to inspect</td><td>Submersible, hazardous or remote</td></tr>
 </tbody></table></div>
-<p>Your top 5 are a natural fit for the <a href="/#free-health-check">Free Motor Health Check</a>. To estimate what those failures cost, use the ROI calculator on your <a href="/industries/">industry page</a>.</p>`
+<p>Your top 5 are a natural fit for the <a href="/#free-health-check">Free Motor Health Check</a>. To estimate what those failures cost, use the <a href="/roi-calculator/">ROI calculator for your industry</a>.</p>`
   },
   {
     type: 'blog', slug: 'hidden-cost-unplanned-downtime-steel', industries: ['steel-metals'], minutes: 6,
@@ -190,7 +190,7 @@ module.exports = [
 <h2>Why planned repairs cost less</h2>
 <p>The same repair costs far less when it is planned. Parts are staged, crews are scheduled and the work fits into a stop that was happening anyway, such as a roll change. Early fault detection is what turns one into the other.</p>
 <h2>Size your own exposure</h2>
-<p>Every plant's numbers are different, so we don't quote generic figures here. Use the <a href="/industries/steel-metals/#roi-calculator">Steel &amp; Metals ROI calculator</a> with your own production loss per hour and failure history. For a fuller treatment, request the white paper <a href="/resources/white-papers/hidden-cost-motor-downtime-steel/">The Hidden Cost of Unplanned Motor Downtime in Steel Manufacturing</a>.</p>`
+<p>Every plant's numbers are different, so we don't quote generic figures here. Use the <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI calculator</a> with your own production loss per hour and failure history. For a fuller treatment, request the white paper <a href="/resources/white-papers/hidden-cost-motor-downtime-steel/">The Hidden Cost of Unplanned Motor Downtime in Steel Manufacturing</a>.</p>`
   },
 
   /* ───────────── WHITE PAPERS ───────────── */

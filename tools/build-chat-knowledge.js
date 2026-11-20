@@ -85,15 +85,15 @@ function toText(html) {
 function roiSection() {
   const { INDUSTRIES } = require('../assets/js/roi.js');
   const lines = ['## Industry ROI calculators',
-    'Each industry page has an ROI calculator. Every value is entered by the visitor; example values are pre-filled for illustration only.',
+    'Each industry has its own ROI calculator page, listed at /roi-calculator/ and in the ROI Calculator menu. Each industry page has a "Calculate Your ROI" button that opens it. Every value is entered by the visitor; example values are pre-filled for illustration only.',
     'Shared results: Estimated annual savings = potential annual losses × the share the visitor estimates early warning could avoid. Net annual benefit = estimated annual savings − annual SignaTE investment. Payback period = annual SignaTE investment ÷ estimated annual savings × 12 months. ROI = net annual benefit ÷ annual SignaTE investment × 100.',
     'The "Annual SignaTE investment" field is an example placeholder only, not SignaTE pricing; visitors replace it with their quotation.',
     'The calculator does not use industry benchmarks, customer results or SignaTE pricing. It does not include energy savings, avoided secondary damage or reduced spares, so the result may be conservative.',
     'Currencies: USD, INR, EUR, GBP.'];
   for (const [slug, cfg] of Object.entries(INDUSTRIES)) {
-    lines.push(`- ${cfg.name} calculator (/industries/${slug}/#roi-calculator): potential annual losses = ${cfg.formula}.`);
+    lines.push(`- ${cfg.name} ROI Calculator (/roi-calculator/${slug}/): potential annual losses = ${cfg.formula}.`);
   }
-  return { url: '/industries/', title: 'ROI calculators', sections: [{ url: '/industries/', text: lines.join('\n') }] };
+  return { url: '/roi-calculator/', title: 'ROI calculators', sections: [{ url: '/roi-calculator/', text: lines.join('\n') }] };
 }
 
 /* The keyword assistant's approved answers (assets/js/chatbot.js) are also website content. */

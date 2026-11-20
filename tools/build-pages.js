@@ -218,7 +218,7 @@ function industryPage(ind) {
   const body = `${heroSub({
     crumbs: [['/industries/', 'Industries'], ['', ind.name]],
     kicker: ind.name, h1: ind.h1, lede: ind.lede, image: ind.image,
-    actions: `            <a href="#roi-calculator" class="btn btn-primary btn-lg">Calculate Your ROI</a>
+    actions: `            <a href="${roiUrl(ind)}" class="btn btn-primary btn-lg">Calculate Your ROI</a>
             <a href="${hc}" class="btn btn-outline-white btn-lg">Book a Free Motor Health Check</a>`
   })}
 
@@ -267,8 +267,18 @@ ${installSteps()}
 
   <section id="roi-calculator" class="section-pad bg-panel">
     <div class="container">
-${sectionHead('ROI Calculator', `${ind.name} ROI Calculator`, 'Estimate what avoidable motor failures cost your plant each year. Enter your own figures; the formulas are shown below the inputs.')}
-      <div data-roi="${ind.slug}"><noscript><p class="note">The calculator needs JavaScript. <a href="${contactLink(`I'd like an ROI assessment for ${ind.name}.`)}">Request an ROI assessment</a> instead.</p></noscript></div>
+      <div class="roi-cta reveal">
+        <div class="roi-cta-text">
+          <span class="section-label">ROI Calculator</span>
+          <h2 class="section-heading">What Are Motor Failures Costing Your ${esc(ind.name)} Operation?</h2>
+          <div class="section-divider"></div>
+          <p class="section-lede">${esc(ind.roiLede)}</p>
+        </div>
+        <div class="roi-cta-action">
+          <a href="${roiUrl(ind)}" class="btn btn-primary btn-lg">Calculate Your ROI</a>
+          <p class="note">Opens the ${esc(ind.name)} ROI Calculator. Enter your own figures; every formula is shown.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -307,7 +317,79 @@ ${ind.faqs.map(([q, a]) => `        <details class="faq-item"><summary>${esc(q)}
 ${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Start with up to 5 critical motors. Installation at the panel takes under 2 hours with no motor shutdown, and you receive your first full motor health report within 7 days. No cost, no commitment.',
     `<a href="${hc}" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>`,
     '<a href="/industries/" class="btn btn-outline-white btn-lg">Explore Other Industries</a>')}`;
-  return layout({ title: ind.title, description: ind.description, body, scripts: ['/assets/js/roi.js'], jsonld: faqLd(ind.faqs) });
+  return layout({ title: ind.title, description: ind.description, body, jsonld: faqLd(ind.faqs) });
+}
+
+/* ───────── ROI calculators: one page per industry, plus a hub ───────── */
+const roiUrl = (ind) => `/roi-calculator/${ind.slug}/`;
+const ROI_STEPS = `      <div class="card-grid card-grid--3 reveal-stagger">
+        <div class="icard"><h3>1. Potential annual losses</h3><p>Built from your failure frequency, downtime duration and the cost of each hour or event in your industry.</p></div>
+        <div class="icard"><h3>2. Estimated savings</h3><p>Losses multiplied by the share you believe early warning could avoid. We don't assume a figure for you.</p></div>
+        <div class="icard"><h3>3. Payback and ROI</h3><p>Compared with the annual investment you enter. The defaults are placeholders, not SignaTE pricing.</p></div>
+      </div>`;
+
+// links to every industry calculator, the current one marked
+const roiSwitcher = (current) => `      <nav class="roi-picker" aria-label="ROI calculators by industry">
+${industries.map((i) => `        <a class="tab-btn" href="${roiUrl(i)}"${i === current ? ' aria-current="page"' : ''}>${esc(i.name)}</a>`).join('\n')}
+      </nav>`;
+
+function roiCalculatorPage(ind) {
+  const body = `${heroPlain({
+    crumbs: [['/roi-calculator/', 'ROI Calculator'], ['', ind.name]],
+    kicker: 'ROI Calculator', h1: `${ind.name} ROI Calculator`,
+    lede: `${ind.roiLede} Enter your own figures to see estimated savings, payback and ROI.`,
+    extra: `\n          <p class="hero-back"><a class="link-arrow" href="/industries/${ind.slug}/">${esc(ind.name)}: critical motors, failure modes and how SignaTE helps</a></p>`
+  })}
+
+  <section class="section-pad bg-panel">
+    <div class="container">
+${roiSwitcher(ind)}
+      <div data-roi="${ind.slug}"><noscript><p class="note">The calculator needs JavaScript. <a href="${contactLink(`I'd like an ROI assessment for ${ind.name}.`)}">Request an ROI assessment</a> instead.</p></noscript></div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('How It Works', 'Transparent Formulas, Your Own Numbers', null)}
+${ROI_STEPS}
+    </div>
+  </section>
+
+${finalCta('Get a Detailed ROI Assessment', `The SignaTE team can build an assessment from your actual ${ind.name} motor fleet and failure history.`,
+    `<a href="${contactLink(`I'd like a detailed ROI assessment for ${ind.name}.`)}" class="btn btn-primary btn-lg">Get a Detailed ROI Assessment</a>`,
+    `<a href="/industries/${ind.slug}/" class="btn btn-outline-white btn-lg">Back to ${esc(ind.name)}</a>`)}`;
+  return layout({ title: `${ind.name} ROI Calculator: Cost of Motor Downtime | SignaTE`, description: `Estimate what unplanned motor failures cost your ${ind.name} operation each year, and the payback and ROI of continuous motor monitoring. Your own figures, transparent formulas.`, body, scripts: ['/assets/js/roi.js'] });
+}
+
+function roiHub() {
+  const body = `${heroPlain({ crumbs: [['', 'ROI Calculator']], kicker: 'ROI Calculator', h1: 'What Is Unplanned Motor Downtime Costing You?', lede: 'Choose your industry, enter your own production and failure figures, and see estimated savings, payback and ROI in real time.' })}
+
+  <section class="section-pad bg-panel">
+    <div class="container">
+${sectionHead('Choose Your Industry', 'An ROI Calculator Built for Each Industry', 'Each calculator uses the cost drivers of its industry, such as production loss, restart costs or backup pumping.')}
+      <div class="res-grid reveal-stagger">
+${industries.map((i) => `        <a class="res-card" href="${roiUrl(i)}">
+          <div class="res-card-img"><img src="/assets/${i.image}" alt="${esc(i.imageAlt)}" loading="lazy"></div>
+          <div class="res-card-body">
+            <h3>${esc(i.name)} ROI Calculator</h3>
+            <p>${esc(i.roiLede)}</p>
+            <div class="res-meta"><span>Your figures, every formula shown</span><span class="link-arrow">Calculate</span></div>
+          </div>
+        </a>`).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-canvas">
+    <div class="container">
+${sectionHead('How It Works', 'Transparent Formulas, Your Own Numbers', null)}
+${ROI_STEPS}
+    </div>
+  </section>
+
+${finalCta('Get a Detailed ROI Assessment', 'The SignaTE team can build an assessment from your actual motor fleet and failure history.',
+    `<a href="${contactLink("I'd like a detailed ROI assessment.")}" class="btn btn-primary btn-lg">Get a Detailed ROI Assessment</a>`)}`;
+  return layout({ title: 'Motor Downtime ROI Calculator by Industry | SignaTE', description: 'Estimate the annual cost of unplanned motor failures and the payback of continuous motor monitoring, with calculators for six industries and transparent formulas.', body });
 }
 
 function industriesHub() {
@@ -321,7 +403,7 @@ ${industries.map((i) => `        <a class="res-card" href="/industries/${i.slug}
           <div class="res-card-body">
             <h3>${esc(i.name)}</h3>
             <p>${esc(i.assets.map((a) => a[0]).slice(0, 3).join(', '))} and more.</p>
-            <div class="res-meta"><span>Includes ROI calculator</span><span class="link-arrow">Explore</span></div>
+            <div class="res-meta"><span>With its own ROI calculator</span><span class="link-arrow">Explore</span></div>
           </div>
         </a>`).join('\n')}
       </div>
@@ -416,7 +498,7 @@ function resourceDetail(r) {
             <p>Find out what your most critical motors are telling you, with no motor shutdown and no cost.</p>
             <a href="${contactLink(HC_MSG)}" class="btn btn-primary">Book a Free Motor Health Check</a>
             <a href="${contactLink("I'd like to book a SignaTE demo.")}" class="btn btn-secondary">Book a Demo</a>
-            <p class="aside-more"><a class="link-arrow" href="/industries/">Estimate your downtime cost by industry</a></p>
+            <p class="aside-more"><a class="link-arrow" href="/roi-calculator/">Estimate your downtime cost by industry</a></p>
           </div>`;
   } else if (r.type === 'white-paper') {
     main = `<div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>
@@ -550,6 +632,8 @@ if (require.main === module) {
   const out = [];
   industries.forEach((i) => out.push(write(`industries/${i.slug}/index.html`, industryPage(i))));
   out.push(write('industries/index.html', industriesHub()));
+  industries.forEach((i) => out.push(write(`roi-calculator/${i.slug}/index.html`, roiCalculatorPage(i))));
+  out.push(write('roi-calculator/index.html', roiHub()));
   out.push(write('privacy/index.html', privacyPage()));
   out.push(write('resources/index.html', resourcesHub()));
   Object.keys(TYPES).forEach((t) => out.push(write(`resources/${TYPES[t].dir}/index.html`, resourceCategory(t))));

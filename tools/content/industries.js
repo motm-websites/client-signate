@@ -3,6 +3,7 @@
 module.exports = [
   {
     slug: 'oil-gas',
+    roiLede: 'Estimate the yearly cost of pump and compressor motor failures from the production volume lost and its value.',
     name: 'Oil & Gas',
     title: 'Pump & Compressor Motor Monitoring for Oil & Gas | SignaTE',
     description: 'Monitor pipeline pumps, gas compressors and injection motors in hazardous areas from the motor control panel. ESA fault detection with an oil and gas ROI calculator.',
@@ -44,6 +45,7 @@ module.exports = [
   },
   {
     slug: 'steel-metals',
+    roiLede: 'Estimate the yearly cost of motor-related stoppages from your production loss per hour and the share of production affected.',
     name: 'Steel & Metals',
     title: 'Motor Monitoring for Steel & Metals Plants | SignaTE',
     description: 'Detect rotor, bearing and winding faults in blast furnace blowers, rolling mill drives and caster motors before they stop production. Non-intrusive ESA monitoring with a steel-specific ROI calculator.',
@@ -87,6 +89,7 @@ module.exports = [
   },
   {
     slug: 'power-energy',
+    roiLede: 'Estimate the yearly cost of motor failures from lost generation and repair and replacement costs.',
     name: 'Power & Energy',
     title: 'Thermal Power & Wind Energy Motor Monitoring | SignaTE',
     description: 'Protect generation availability by monitoring boiler feed pumps, draft fans and cooling water pumps in thermal plants, and wind turbine generators. Electrical signature fault detection with a power and energy ROI calculator.',
@@ -135,6 +138,7 @@ module.exports = [
   },
   {
     slug: 'chemicals',
+    roiLede: 'Estimate the yearly cost of motor failures from lost batch production plus restart, cleaning and off-spec costs.',
     name: 'Chemicals & Petrochemicals',
     title: 'Motor Health Monitoring for Chemical Plants | SignaTE',
     description: 'Early warning for reactor agitators, process pumps, compressors and cooling tower fans in continuous and batch chemical plants. ESA monitoring with a chemicals ROI calculator.',
@@ -176,6 +180,7 @@ module.exports = [
   },
   {
     slug: 'cement-mining',
+    roiLede: 'Estimate the yearly cost of kiln and mill stoppages from lost output plus restart fuel and repair costs.',
     name: 'Cement & Mining',
     title: 'Kiln, Mill & Conveyor Motor Monitoring for Cement and Mining | SignaTE',
     description: 'Continuous health monitoring for ball mill drives, kiln drives, crushers and conveyors in dusty, high-temperature sites. ESA fault detection with a cement and mining ROI calculator.',
@@ -217,6 +222,7 @@ module.exports = [
   },
   {
     slug: 'water-wastewater',
+    roiLede: 'Estimate the yearly cost of pump motor failures from emergency repairs and backup pumping or tankering.',
     name: 'Water & Wastewater',
     title: 'Submersible Pump Motor Monitoring for Water & Wastewater | SignaTE',
     description: 'Monitor submersible pumps, aerators, sludge pumps and high-lift stations from the control panel, with no access to the motor. ESA fault detection with a water utility ROI calculator.',

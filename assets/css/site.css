@@ -1899,6 +1899,15 @@ a.icard:hover { box-shadow: var(--shadow-md); border-color: var(--brand-accent);
 .roi-formula ul { list-style: disc; padding-left: 1.2rem; margin-top: 0.5rem; }
 .roi-formula code { font-size: 0.82rem; background: var(--panel); border: 1px solid var(--border); padding: 0.1rem 0.35rem; border-radius: 4px; }
 .roi-picker { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.roi-picker a.tab-btn { text-decoration: none; }
+.roi-picker a.tab-btn[aria-current="page"] { background: var(--brand-accent-2); border-color: var(--brand-accent-2); color: #fff; }
+.hero-back { margin-top: var(--space-2); }
+/* industry pages: button to the industry's own calculator page (replaces the embedded calculator) */
+.roi-cta { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--space-5); align-items: center; padding: clamp(1.75rem, 1rem + 2.5vw, 3rem); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--canvas); }
+.roi-cta .section-lede { margin-bottom: 0; }
+.roi-cta-action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.roi-cta-action .note { margin: 0; }
+@media (max-width: 860px) { .roi-cta { grid-template-columns: 1fr; gap: var(--space-3); } }
 @media (max-width: 900px) { .roi-calc { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .roi-inputs, .roi-results { padding: 1.4rem; } .roi-field input[type="number"] { width: 6.5rem; } .roi-field-top { flex-wrap: wrap; } }
 
