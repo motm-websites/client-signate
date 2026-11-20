@@ -321,7 +321,7 @@
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="SignaTE home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo">
+      <img src="/assets/signate-logo.png" alt="SignaTE logo">
     </a>
 
     <div class="nav-desktop" role="navigation" aria-label="Main navigation">
@@ -551,7 +551,9 @@
           <div class="aside-card">
             <h3>Request this white paper</h3>
             <p>Fill in your details and the SignaTE team will email you a copy.</p>
-            <form data-lead data-topic="White paper request: The Hidden Cost of Unplanned Motor Downtime in Steel Manufacturing" data-success="Thank you. The SignaTE team will email you the white paper shortly.">
+            <form data-form="whitepaper" data-success="Thank you. The SignaTE team will email you the white paper shortly.">
+              <input type="hidden" name="resource" value="hidden-cost-motor-downtime-steel">
+              <div class="hp-field" aria-hidden="true"><label for="lf-hidden-cost-motor-downtime-steel-website">Leave this field empty</label><input type="text" id="lf-hidden-cost-motor-downtime-steel-website" name="website" tabindex="-1" autocomplete="off"></div>
               <div class="form-group"><label for="lf-hidden-cost-motor-downtime-steel-name">Name</label><input type="text" id="lf-hidden-cost-motor-downtime-steel-name" name="name" autocomplete="name" required></div>
               <div class="form-group"><label for="lf-hidden-cost-motor-downtime-steel-email">Work email</label><input type="email" id="lf-hidden-cost-motor-downtime-steel-email" name="email" autocomplete="email" required></div>
               <div class="form-group"><label for="lf-hidden-cost-motor-downtime-steel-company">Company</label><input type="text" id="lf-hidden-cost-motor-downtime-steel-company" name="company" autocomplete="organization" required></div>
@@ -619,7 +621,8 @@
 </main>
 
 <script src="/assets/js/site.js" defer></script>
-
+<script src="/assets/js/forms/form-validation.js" defer></script>
+<script src="/assets/js/forms/whitepaper-form.js" defer></script>
 <script src="/assets/js/chatbot.js" defer></script>
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
@@ -816,7 +819,7 @@
 
       <div class="footer-brand">
         <a href="/" class="footer-logo" aria-label="SignaTE home">
-          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" loading="lazy">
+          <img src="/assets/signate-logo.png" alt="SignaTE logo" loading="lazy">
         </a>
         <p>AI-powered signal intelligence for industrial machines. Detect faults before failure. Cut downtime. Extend asset life.</p>
         <div class="footer-contact-block">

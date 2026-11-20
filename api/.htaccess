@@ -1,0 +1,14 @@
+# Apache: only the three *-handler.php files are web endpoints.
+# The helper files also refuse direct requests in PHP (404), so they stay protected on servers
+# that ignore .htaccess (nginx, LiteSpeed without .htaccess, PHP built-in server).
+Options -Indexes
+
+<FilesMatch "^(config|config\.local|form-helper|mail-helper|resources)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

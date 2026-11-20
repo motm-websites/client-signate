@@ -1,4 +1,5 @@
-/* SignaTE shared site behaviour: reveal on scroll, lead forms, tabs, health-score demo, resource filters. */
+/* SignaTE shared site behaviour: reveal on scroll, tabs, health-score demo, cookie consent, resource filters.
+   Forms live in assets/js/forms/ and post to the PHP handlers in api/. */
 (function () {
   'use strict';
 
@@ -17,67 +18,6 @@
       revealEls.forEach(function (el) { io.observe(el); });
     } else {
       revealEls.forEach(function (el) { el.classList.add('in'); });
-    }
-  } catch (e) {}
-
-  /* Lead forms: every form[data-lead] posts to the same leads API the original contact form used. */
-  var LEADS_URL = 'https://studio.b2botix.ai/api/leads';
-  var PROJECT_ID = 'signate';
-  var FALLBACK = 'Please email us directly at products@tataelxsi.co.in.';
-
-  document.querySelectorAll('form[data-lead]').forEach(function (form) {
-    var status = form.querySelector('.form-status');
-    var btn = form.querySelector('[type="submit"]');
-    var btnText = btn ? btn.textContent : '';
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var data = new FormData(form);
-      var topic = form.getAttribute('data-topic') || '';
-      var message = String(data.get('message') || '');
-      var extra = ['role', 'industry'].map(function (k) {
-        return data.get(k) ? k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data.get(k) : '';
-      }).filter(Boolean).join('\n');
-      var body = {
-        projectId: PROJECT_ID,
-        name: String(data.get('name') || ''),
-        email: String(data.get('email') || ''),
-        phone: String(data.get('phone') || ''),
-        company: String(data.get('company') || ''),
-        message: [topic, extra, message].filter(Boolean).join('\n\n')
-      };
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
-      if (status) { status.className = 'form-status'; status.style.display = 'none'; }
-      try {
-        var res = await fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        var json = await res.json().catch(function () { return {}; });
-        if (res.ok) {
-          show(form.getAttribute('data-success') || 'Thank you, your enquiry has been sent. The SignaTE team will be in touch shortly.', 'success');
-          form.reset();
-        } else {
-          show((json && json.error) ? json.error : 'Something went wrong. ' + FALLBACK, 'error');
-        }
-      } catch (err) {
-        show('Could not send your message. ' + FALLBACK, 'error');
-      }
-      if (btn) { btn.disabled = false; btn.textContent = btnText; }
-    });
-
-    function show(text, kind) {
-      if (!status) return;
-      status.textContent = text;
-      status.className = 'form-status ' + kind;
-      status.style.display = 'block';
-    }
-  });
-
-  /* Prefill the enquiry message from ?msg= (used by "Book a Demo", ROI assessment and similar CTAs). */
-  try {
-    var msg = new URLSearchParams(location.search).get('msg');
-    if (msg) {
-      var box = document.querySelector('form[data-lead] textarea[name="message"]');
-      if (box && !box.value) box.value = msg.slice(0, 2000);
     }
   } catch (e) {}
 

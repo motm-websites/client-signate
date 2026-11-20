@@ -2084,3 +2084,7 @@ a.ind-card:hover .icon { background: var(--brand-accent); color: #fff; }
 .ind-apps b { color: var(--brand-accent-2); font-weight: 600; }
 .ind-card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: var(--space-2); font-size: 0.8rem; color: var(--text-muted); }
 .ind-card-foot .link-arrow { padding-top: 0; }
+
+/* forms: spam trap field, hidden from people and screen readers (bots fill it in) */
+.hp-field { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.form-group input[aria-invalid="true"], .form-group textarea[aria-invalid="true"], .form-group select[aria-invalid="true"] { border-color: #dc2626; }

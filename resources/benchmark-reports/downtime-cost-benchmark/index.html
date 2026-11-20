@@ -321,7 +321,7 @@
 
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="SignaTE home">
-      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo">
+      <img src="/assets/signate-logo.png" alt="SignaTE logo">
     </a>
 
     <div class="nav-desktop" role="navigation" aria-label="Main navigation">
@@ -544,7 +544,9 @@
           <div class="aside-card">
             <h3>Register your interest</h3>
             <p>Be first to receive this report when it is published.</p>
-            <form data-lead data-topic="Benchmark report interest: Downtime Cost Benchmark Across Critical Industries" data-success="Thank you. We will send you the report when it is published.">
+            <form data-form="benchmark" data-success="Thank you. We will send you the report when it is published.">
+              <input type="hidden" name="resource" value="downtime-cost-benchmark">
+              <div class="hp-field" aria-hidden="true"><label for="lf-downtime-cost-benchmark-website">Leave this field empty</label><input type="text" id="lf-downtime-cost-benchmark-website" name="website" tabindex="-1" autocomplete="off"></div>
               <div class="form-group"><label for="lf-downtime-cost-benchmark-name">Name</label><input type="text" id="lf-downtime-cost-benchmark-name" name="name" autocomplete="name" required></div>
               <div class="form-group"><label for="lf-downtime-cost-benchmark-email">Work email</label><input type="email" id="lf-downtime-cost-benchmark-email" name="email" autocomplete="email" required></div>
               <div class="form-group"><label for="lf-downtime-cost-benchmark-company">Company</label><input type="text" id="lf-downtime-cost-benchmark-company" name="company" autocomplete="organization" required></div>
@@ -612,7 +614,8 @@
 </main>
 
 <script src="/assets/js/site.js" defer></script>
-
+<script src="/assets/js/forms/form-validation.js" defer></script>
+<script src="/assets/js/forms/benchmark-form.js" defer></script>
 <script src="/assets/js/chatbot.js" defer></script>
 <!-- lpb-footer:start — edit partials/footer.html, not this block -->
 <footer id="footer">
@@ -809,7 +812,7 @@
 
       <div class="footer-brand">
         <a href="/" class="footer-logo" aria-label="SignaTE home">
-          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/signate.png" alt="SignaTE logo" loading="lazy">
+          <img src="/assets/signate-logo.png" alt="SignaTE logo" loading="lazy">
         </a>
         <p>AI-powered signal intelligence for industrial machines. Detect faults before failure. Cut downtime. Extend asset life.</p>
         <div class="footer-contact-block">
