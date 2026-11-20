@@ -153,7 +153,7 @@
      activates non-essential scripts only after Accept. Add any such script (analytics, pixels) as
      <script type="text/plain" data-consent="analytics" src="..."></script> so it stays inert until consent.
      Bump CONSENT_VERSION whenever the privacy policy changes, so visitors are asked again. */
-  var CONSENT_KEY = 'signate-consent', CONSENT_VERSION = 2, CONSENT_DAYS = 365;
+  var CONSENT_KEY = 'signate-consent', CONSENT_VERSION = 3, CONSENT_DAYS = 365;
   function readConsent() {
     try {
       var c = JSON.parse(localStorage.getItem(CONSENT_KEY));
@@ -176,7 +176,7 @@
       cookieBanner.className = 'cookie-banner';
       cookieBanner.setAttribute('role', 'region');
       cookieBanner.setAttribute('aria-label', 'Cookie choices');
-      cookieBanner.innerHTML = '<p>This website does not currently use analytics or advertising cookies. It only stores the choice you make here. If non-essential cookies, such as analytics, are added, they will run only if you accept. See our <a href="/privacy/">Privacy Policy</a>.</p>' +
+      cookieBanner.innerHTML = '<p>This website does not currently use analytics or advertising cookies. It only stores the choice you make here. If non-essential cookies, such as analytics, are added, they will run only if you accept. See our <a href="/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>' +
         '<div class="cookie-actions"><button type="button" class="btn btn-primary" data-choice="rejected">Reject non-essential</button><button type="button" class="btn btn-primary" data-choice="accepted">Accept</button></div>';
       cookieBanner.addEventListener('click', function (e) {
         var choice = e.target.getAttribute && e.target.getAttribute('data-choice');

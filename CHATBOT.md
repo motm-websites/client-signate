@@ -57,7 +57,7 @@ The server never logs visitors' messages.
 | `tools/build-chat-knowledge.js` | Builds `knowledge.json` from the published pages |
 | `tools/test-chat.js` | Guardrail tests with a fake OpenAI (no key, no cost) |
 | `tools/eval-chat.js` | About 75 real questions through OpenAI; prints every answer for review |
-| `tools/build-pages.js` | `CHAT_AI_ENABLED` switches the privacy-policy text for AI mode |
+| `assets/pdfs/` | Official Tata Elxsi Privacy Policy and Cookie Policy (footer, forms and cookie banner link here). They do not mention the chatbot, so the chat window itself says questions go to OpenAI (`sc-foot` in `chatbot.js`) |
 
 ---
 
@@ -148,7 +148,7 @@ systemctl restart signate-chat
 If you delete the key on OpenAI without replacing it, every request fails with 401 and the site falls back to keyword answers. Nothing breaks, but it is no longer AI.
 
 ### Turn AI mode off completely
-1. Empty `partials/head.html`, set `CHAT_AI_ENABLED = false` in `tools/build-pages.js`, run `node tools/build-pages.js`, bump `CONSENT_VERSION` in `assets/js/site.js`, then push.
+1. Empty `partials/head.html`, run `node tools/build-pages.js`, then push. The chat window then shows the built-in answers and its OpenAI note disappears automatically.
 2. On the VPS: `systemctl disable --now signate-chat`, run `rm /etc/caddy/sites/signate-chat-api.caddy`, then `systemctl reload caddy`.
 
 ### Change limits or models
@@ -203,6 +203,6 @@ With a normal Node install, use `node tools/...` instead.
 1. `node tools/test-chat.js` must pass.
 2. Run `node tools/eval-chat.js` and **read every answer**, not just the pass count. Expect 73–74 of 74. A careful hand-over to the team on a borderline question is acceptable; an invented fact is not.
 3. Never put the API key in any file under `assets/`, `partials/` or anything committed. Anything in the repo is published on the website.
-4. The privacy policy (`privacy/`, text in `tools/build-pages.js`) describes what the chat sends to OpenAI. Keep it accurate if that changes, and bump `CONSENT_VERSION`.
+4. The chat window note (`sc-foot` in `assets/js/chatbot.js`) tells visitors their questions go to OpenAI. The site has no privacy page of its own any more (the footer links to the Tata Elxsi PDFs), so keep that note accurate if what the chat sends changes.
 
 Cost guide: each answered question makes about 3 OpenAI calls and costs well under 1 US cent with `gpt-4.1-mini` plus `gpt-4.1`. A full evaluation run costs a dollar or two.

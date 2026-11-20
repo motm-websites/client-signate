@@ -7,9 +7,6 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-// Set to true when window.SIGNATE_CHAT_ENDPOINT is switched on (partials/head.html), then rebuild,
-// so the privacy policy says chat questions go to the AI service. Also bump CONSENT_VERSION in assets/js/site.js.
-const CHAT_AI_ENABLED = true;
 const industries = require('./content/industries');
 const resources = require('./content/resources');
 
@@ -204,7 +201,7 @@ function faqLd(faqs) {
 
 /* ───────── industry pages ───────── */
 const HC_MSG = "I'd like to book a Free Motor Health Check.";
-const PRIVACY_NOTE = '<p class="form-privacy">Your details are sent to the SignaTE team so they can respond to your request. See our <a href="/privacy/">Privacy Policy</a>.</p>';
+const PRIVACY_NOTE = '<p class="form-privacy">Your details are sent to the SignaTE team so they can respond to your request. See our <a href="/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>';
 // industries may list assets flat, or in titled groups (e.g. Thermal Power / Wind Energy)
 industries.forEach((i) => { if (!i.assets) i.assets = i.assetGroups.flatMap((g) => g[1]); });
 // three columns for grouped cards and multiples of 3, so rows don't end with a lone, stretched card
@@ -552,63 +549,6 @@ ${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a 
   return layout({ title: `${r.title} | SignaTE`, description: r.description, body, jsonld, ogType: r.type === 'blog' ? 'article' : 'website' });
 }
 
-/* ───────── privacy policy ─────────
-   Describes only what the site actually does (see assets/js/site.js and chatbot.js). Update it whenever forms,
-   analytics or third-party services change, and bump CONSENT_VERSION in site.js so visitors are asked again. */
-function privacyPage() {
-  const body = `${heroPlain({ crumbs: [['', 'Privacy Policy']], kicker: 'Privacy Policy', h1: 'Privacy Policy', lede: 'How this website collects and uses information, and the choices you have.' })}
-
-  <section class="section-pad bg-canvas">
-    <div class="container">
-      <article class="prose">
-        <p class="note">Last updated: 18 November 2026</p>
-        <h2>Who we are</h2>
-        <p>This website presents SignaTE, a product of Tata Elxsi Limited. Questions about this policy or your information can be sent to <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>.</p>
-
-        <h2>Information you give us</h2>
-        <p>Forms on this website collect the details you choose to enter. Depending on the form, these are:</p>
-        <ul>
-          <li><strong>Contact, demo, pilot and Free Motor Health Check requests:</strong> your name, email address, phone number, company and message.</li>
-          <li><strong>White paper and benchmark report requests:</strong> your name, work email, company, role and industry, together with the title of the resource you asked for.</li>
-        </ul>
-        <p>When you submit a form, these details are sent over an encrypted connection to the lead-management service used by this website (studio.b2botix.ai) and passed to the SignaTE team.</p>
-
-        <h2>How we use it</h2>
-        <ul>
-          <li>To reply to your enquiry and arrange a demo, pilot or Free Motor Health Check you asked for.</li>
-          <li>To send you a white paper you requested, or a benchmark report you registered interest in once it is published.</li>
-        </ul>
-
-        <h2>The chat assistant</h2>
-${CHAT_AI_ENABLED
-    ? `        <p>When you use the "Ask SignaTE" assistant, your question, your earlier messages in the same chat and the address of the page you are on are sent to the SignaTE chat service. It uses OpenAI to write an answer from SignaTE website content only. Do not enter personal or confidential information in the chat.</p>
-        <p>The chat service does not store your questions. OpenAI processes them to produce the answer and, under its API terms, may keep them for up to 30 days to detect abuse before deleting them; they are not used to train OpenAI's models. If the service is unavailable, the assistant answers from website content inside your browser instead.</p>`
-    : '        <p>The "Ask SignaTE" assistant answers from SignaTE website content inside your browser. Your questions are not sent to a server or stored by this website.</p>'}
-
-        <h2>Cookies and similar storage</h2>
-        <p>This website does not currently use analytics, advertising or other non-essential cookies, and it does not set any cookies of its own.</p>
-        <p>It stores one essential item in your browser's local storage: your cookie choice, so the cookie banner does not appear on every page. If non-essential cookies such as analytics are added in future, they will only be activated after you select <strong>Accept</strong>, and this policy will be updated first.</p>
-        <p>You can change your choice at any time with <button type="button" class="link-button" data-cookie-settings>Cookie Settings</button>, also linked at the bottom of every page.</p>
-
-        <h2>Third-party services</h2>
-        <p>When a page loads, your browser connects to these services, which receive standard technical information such as your IP address and browser type:</p>
-        <ul>
-          <li><strong>Google Fonts</strong> (fonts.googleapis.com and fonts.gstatic.com), which supplies the website's typeface.</li>
-          <li><strong>Supabase Storage</strong>, which hosts the SignaTE logo image.</li>
-        </ul>
-        <p>Links to other websites, such as email links, are governed by those services' own privacy policies.</p>
-
-        <h2>Your choices</h2>
-        <p>To ask what information we hold about you, or to have it corrected or deleted, email <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>.</p>
-
-        <h2>Changes to this policy</h2>
-        <p>We will update this page when the website's use of information changes. The date at the top shows the latest version.</p>
-      </article>
-    </div>
-  </section>`;
-  return layout({ title: 'Privacy Policy | SignaTE', description: 'How the SignaTE website collects and uses information submitted through its forms, and how it uses cookies and similar storage.', body });
-}
-
 /* ───────── stamping (same output as the deploy step's wrapBlock) ───────── */
 function stamp(html) {
   for (const t of ['header', 'footer']) {
@@ -634,7 +574,6 @@ if (require.main === module) {
   out.push(write('industries/index.html', industriesHub()));
   industries.forEach((i) => out.push(write(`roi-calculator/${i.slug}/index.html`, roiCalculatorPage(i))));
   out.push(write('roi-calculator/index.html', roiHub()));
-  out.push(write('privacy/index.html', privacyPage()));
   out.push(write('resources/index.html', resourcesHub()));
   Object.keys(TYPES).forEach((t) => out.push(write(`resources/${TYPES[t].dir}/index.html`, resourceCategory(t))));
   resources.forEach((r) => out.push(write(resUrl(r).slice(1) + 'index.html', resourceDetail(r))));

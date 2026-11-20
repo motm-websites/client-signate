@@ -145,7 +145,7 @@
     '<button type="button" class="sc-close" aria-label="Close assistant">&times;</button></div>' +
     '<div class="sc-log" role="log" aria-live="polite"></div>' +
     '<form class="sc-form"><input type="text" name="q" placeholder="Ask about motors, faults, ROI..." aria-label="Your question" maxlength="500" autocomplete="off"><button type="submit">Send</button></form>' +
-    (endpoint ? '<p class="sc-foot">AI answers can be wrong. Please confirm important details with the SignaTE team.</p>' : '');
+    (endpoint ? '<p class="sc-foot">Your questions are sent to OpenAI to write answers from SignaTE website content. Please do not share personal or confidential information. AI answers can be wrong; confirm important details with the SignaTE team.</p>' : '');
 
   document.body.appendChild(launcher);
   document.body.appendChild(panel);
