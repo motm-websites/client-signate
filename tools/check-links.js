@@ -6,7 +6,10 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 function walk(dir, out = []) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+  let entries;
+  // a folder Windows is still deleting (e.g. a just-hidden resource type) cannot be read; skip it
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch (err) { if (err.code === 'EPERM' || err.code === 'ENOENT') return out; throw err; }
+  for (const e of entries) {
     if (['.git', '.shots', 'node_modules', 'tools', '.vscode', 'partials', '.lpb'].includes(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out); else if (e.name.endsWith('.html')) out.push(p);

@@ -20,7 +20,20 @@ const TYPES = {
   'benchmark': { label: 'Benchmark Report', plural: 'Benchmark Reports', dir: 'benchmark-reports', cta: 'Register Interest' }
 };
 const resUrl = (r) => `/resources/${TYPES[r.type].dir}/${r.slug}/`;
-const bySlug = Object.fromEntries(resources.map((r) => [r.slug, r]));
+
+/* Resource types shown on the public site. White papers and benchmark reports are hidden until the client
+   supplies their content: their pages are not generated and nothing links to them. Their content
+   (tools/content/resources.js), PHP handlers (api/) and form scripts (assets/js/forms/) are kept.
+   To publish them again, add 'white-paper' and/or 'benchmark' here and run node tools/build-pages.js. */
+const PUBLISHED_TYPES = ['blog'];
+const isPublished = (r) => PUBLISHED_TYPES.includes(r.type);
+const published = resources.filter(isPublished);
+const bySlug = Object.fromEntries(published.map((r) => [r.slug, r]));
+
+// Blog passages that point to a hidden type are wrapped in an element with data-requires="<type>"
+// in tools/content/resources.js; they are left out until that type is published.
+const withoutHidden = (html) => html.replace(/<(p|span)\b[^>]*\bdata-requires="([a-z-]+)"[^>]*>[\s\S]*?<\/\1>\s*/g,
+  (m, tag, type) => (PUBLISHED_TYPES.includes(type) ? m : ''));
 
 const ICONS = {
   motor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 12h5M6 7V5h7v2M6 17v2h7v-2"/></svg>',
@@ -211,7 +224,9 @@ ${list.map(([n, d]) => `        <div class="icard"><div class="icon">${ICONS.mot
 
 function industryPage(ind) {
   const hc = contactLink(`I'd like to book a Free Motor Health Check for our ${ind.name} plant.`);
-  const related = ind.related.map((s) => bySlug[s]).filter(Boolean);
+  // the industry's chosen resources that are published, topped up to 3 with other published items for that industry
+  const picked = ind.related.map((s) => bySlug[s]).filter(Boolean);
+  const related = picked.concat(published.filter((r) => !picked.includes(r) && r.industries.includes(ind.slug))).slice(0, 3);
   const body = `${heroSub({
     crumbs: [['/industries/', 'Industries'], ['', ind.name]],
     kicker: ind.name, h1: ind.h1, lede: ind.lede, image: ind.image,
@@ -415,8 +430,9 @@ ${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a 
 
 /* ───────── resources ───────── */
 function filters(gridId, withTypes) {
-  const types = withTypes ? `        <button type="button" class="tab-btn" data-type="all" aria-pressed="true">All Resources</button>
-${Object.entries(TYPES).map(([k, t]) => `        <button type="button" class="tab-btn" data-type="${k}" aria-pressed="false">${t.plural}</button>`).join('\n')}
+  // type buttons only make sense when more than one type is published
+  const types = withTypes && PUBLISHED_TYPES.length > 1 ? `        <button type="button" class="tab-btn" data-type="all" aria-pressed="true">All Resources</button>
+${PUBLISHED_TYPES.map((k) => `        <button type="button" class="tab-btn" data-type="${k}" aria-pressed="false">${TYPES[k].plural}</button>`).join('\n')}
 ` : '';
   return `      <div class="res-filters" data-res-filter="${gridId}">
 ${types}        <label class="visually-hidden" for="${gridId}-ind">Filter by industry</label>
@@ -428,18 +444,20 @@ ${industries.map((i) => `          <option value="${i.slug}">${esc(i.name)}</opt
 }
 
 function resourcesHub() {
-  const body = `${heroPlain({ crumbs: [['', 'Resources']], kicker: 'Resources', h1: 'Insights on Motor Reliability and Predictive Maintenance', lede: 'Blogs, white papers and benchmark reports for plant directors, maintenance heads and reliability engineers.' })}
+  const names = PUBLISHED_TYPES.map((k) => TYPES[k].plural);
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1].toLowerCase() : names[0];
+  const body = `${heroPlain({ crumbs: [['', 'Resources']], kicker: 'Resources', h1: 'Insights on Motor Reliability and Predictive Maintenance', lede: `${list} for plant directors, maintenance heads and reliability engineers.` })}
 
   <section class="section-pad bg-canvas">
     <div class="container">
 ${filters('res-all', true)}
       <div class="res-grid" id="res-all">
-${resources.map(resCard).join('\n')}
+${published.map(resCard).join('\n')}
       </div>
       <p class="res-empty" hidden>No resources match this filter yet.</p>
     </div>
   </section>`;
-  return layout({ title: 'Resources: Blogs, White Papers & Benchmarks | SignaTE', description: 'Articles, technical white papers and benchmark reports on industrial motor reliability, Electrical Signature Analysis and predictive maintenance.', body });
+  return layout({ title: `Resources: ${names.join(', ')} | SignaTE`, description: `${list} on industrial motor reliability, Electrical Signature Analysis and predictive maintenance.`, body });
 }
 
 function resourceCategory(type) {
@@ -487,11 +505,11 @@ function leadForm(r, heading, text, button, formType, success) {
 
 function resourceDetail(r) {
   const t = TYPES[r.type];
-  const related = resources.filter((x) => x !== r && (x.type === r.type || x.industries.some((i) => r.industries.includes(i)))).slice(0, 3);
+  const related = published.filter((x) => x !== r && (x.type === r.type || x.industries.some((i) => r.industries.includes(i)))).slice(0, 3);
   const meta = r.type === 'blog' ? `${r.minutes} min read` : r.type === 'benchmark' ? 'In preparation' : r.pages;
   let main, aside;
   if (r.type === 'blog') {
-    main = `${r.body}
+    main = `${withoutHidden(r.body)}
           <div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
     aside = `<div class="aside-card">
             <h3>See it on your own motors</h3>
@@ -580,14 +598,25 @@ if (require.main === module) {
   industries.forEach((i) => out.push(write(`roi-calculator/${i.slug}/index.html`, roiCalculatorPage(i))));
   out.push(write('roi-calculator/index.html', roiHub()));
   out.push(write('resources/index.html', resourcesHub()));
-  Object.keys(TYPES).forEach((t) => out.push(write(`resources/${TYPES[t].dir}/index.html`, resourceCategory(t))));
-  resources.forEach((r) => out.push(write(resUrl(r).slice(1) + 'index.html', resourceDetail(r))));
+  PUBLISHED_TYPES.forEach((t) => out.push(write(`resources/${TYPES[t].dir}/index.html`, resourceCategory(t))));
+  published.forEach((r) => out.push(write(resUrl(r).slice(1) + 'index.html', resourceDetail(r))));
   // hand-written pages: only refresh their header and footer
   ['index.html', 'platform/index.html'].forEach((rel) => {
     const file = path.join(ROOT, rel);
     if (fs.existsSync(file)) out.push(write(rel, fs.readFileSync(file, 'utf8')));
   });
   console.log(`built ${out.length} pages`);
+  // hidden types: remove previously generated pages so they are not served (regenerated when re-published)
+  Object.keys(TYPES).filter((t) => !PUBLISHED_TYPES.includes(t)).forEach((t) => {
+    const dir = path.join(ROOT, 'resources', TYPES[t].dir);
+    if (!fs.existsSync(dir)) return;
+    try {
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+      console.log(`hidden: removed resources/${TYPES[t].dir}/`);
+    } catch (e) {
+      console.warn(`hidden: could not remove resources/${TYPES[t].dir}/ (${e.code}); delete it by hand`);
+    }
+  });
   // the PHP form handlers only accept resources and industries that exist on the site
   const pick = (type) => Object.fromEntries(resources.filter((r) => r.type === type).map((r) => [r.slug, r.title]));
   const formData = { 'white-paper': pick('white-paper'), benchmark: pick('benchmark'), industries: industries.map((i) => i.name).concat('Other') };

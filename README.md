@@ -17,6 +17,7 @@ Static site for SignaTE (A Tata Elxsi Product), with a small PHP backend for the
 - **Forms:** each form type posts to its own PHP handler in `api/` (`contact-handler.php`, `whitepaper-handler.php`, `benchmark-handler.php`), which emails the submission with PHP `mail()`. Mail settings, hosting requirements and testing are in [DEPLOY.md](DEPLOY.md).
 - **Cookie consent:** `assets/js/site.js` shows the banner and stores the choice. Add any analytics or tracking script as `<script type="text/plain" data-consent="analytics" ...>` so it only runs after the visitor accepts, check with Tata Elxsi that the Cookie Policy PDF (`assets/pdfs/`) covers it, and bump `CONSENT_VERSION` so visitors are asked again.
 - **Policies:** the footer, forms and cookie banner link to the official Tata Elxsi PDFs in `assets/pdfs/` (Privacy Policy and Cookie Policy). Replace a PDF by overwriting the file with the same name.
+- **Hidden resource types:** white papers and benchmark reports are hidden from the site for now (`PUBLISHED_TYPES` in `tools/build-pages.js`). Their content stays in `tools/content/resources.js`, and their PHP handlers and form scripts stay in `api/` and `assets/js/forms/`. To publish them, add `'white-paper'` and/or `'benchmark'` to `PUBLISHED_TYPES`, run `node tools/build-pages.js`, and add the menu links back in `partials/header.html` and `partials/footer.html`.
 
 ## Checks
 

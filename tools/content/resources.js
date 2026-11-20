@@ -1,5 +1,7 @@
 // Resources content. Edit here, then run: node tools/build-pages.js
 // type: 'blog' | 'white-paper' | 'benchmark'. industries: slugs this resource is relevant to.
+// Blog passages that link to a white paper or benchmark report are wrapped in an element with
+// data-requires="white-paper" or data-requires="benchmark"; build-pages.js leaves them out while that type is hidden.
 // Do not add statistics without a verified source. Benchmark reports stay "in preparation" until real data exists.
 const ALL = ['steel-metals', 'oil-gas', 'chemicals', 'power-energy', 'cement-mining', 'water-wastewater'];
 
@@ -63,7 +65,7 @@ module.exports = [
 <h2>Why plants use both</h2>
 <p>ESA and vibration monitoring detect different things at different points in the fault timeline. Most plants that add SignaTE keep their vibration programme. SignaTE fills the coverage gaps and adds an electrical view of motor health, while vibration continues to serve the machines it covers well.</p>
 <p>Electrical signature analysis of three-phase induction motors also has its own international guidance, ISO 20958:2013. See <a href="/platform/#standards">standards and references</a>.</p>
-<p>For a deeper technical view, read the white paper <a href="/resources/white-papers/electrical-signature-analysis-technical-guide/">Electrical Signature Analysis: A Technical Guide</a>.</p>`
+<p data-requires="white-paper">For a deeper technical view, read the white paper <a href="/resources/white-papers/electrical-signature-analysis-technical-guide/">Electrical Signature Analysis: A Technical Guide</a>.</p>`
   },
   {
     type: 'blog', slug: 'predictive-vs-preventive-maintenance', industries: ALL, minutes: 6,
@@ -190,7 +192,7 @@ module.exports = [
 <h2>Why planned repairs cost less</h2>
 <p>The same repair costs far less when it is planned. Parts are staged, crews are scheduled and the work fits into a stop that was happening anyway, such as a roll change. Early fault detection is what turns one into the other.</p>
 <h2>Size your own exposure</h2>
-<p>Every plant's numbers are different, so we don't quote generic figures here. Use the <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI calculator</a> with your own production loss per hour and failure history. For a fuller treatment, request the white paper <a href="/resources/white-papers/hidden-cost-motor-downtime-steel/">The Hidden Cost of Unplanned Motor Downtime in Steel Manufacturing</a>.</p>`
+<p>Every plant's numbers are different, so we don't quote generic figures here. Use the <a href="/roi-calculator/steel-metals/">Steel &amp; Metals ROI calculator</a> with your own production loss per hour and failure history.<span data-requires="white-paper"> For a fuller treatment, request the white paper <a href="/resources/white-papers/hidden-cost-motor-downtime-steel/">The Hidden Cost of Unplanned Motor Downtime in Steel Manufacturing</a>.</span></p>`
   },
 
   /* ───────────── WHITE PAPERS ───────────── */
