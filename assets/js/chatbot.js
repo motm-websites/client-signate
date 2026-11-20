@@ -98,6 +98,51 @@
     { t: 'Book a Free Motor Health Check', q: 'free health check' }
   ];
 
+  /* Conversation in built-in mode (used when the AI service is unavailable). Keep in step with
+     chat-server/chat.js: same approved introduction, same templates, introduction shown once. */
+  var INTRO_MARKER = '[SignaTE introduction shown]'; // stored in history instead of the full introduction
+  var INTRO_LIST = '<p>I can help you with:</p><ul><li>How SignaTE works</li><li>Fault detection</li>' +
+    '<li>Installation</li><li>Integrations</li><li>Industry solutions</li><li>ROI and resources</li></ul>' +
+    '<p>For anything else, the SignaTE team can help you directly.</p>';
+  function intro(opening) { return { a: '<p>' + esc(opening) + ' How can I help you with SignaTE?</p>' + INTRO_LIST, l: [], intro: true }; }
+
+  // the browser's clock is already in the visitor's own time zone
+  function localGreeting() {
+    var h = new Date().getHours();
+    return h >= 6 && h < 12 ? 'Good morning!' : h >= 12 && h < 17 ? 'Good afternoon!' : h >= 17 && h < 21 ? 'Good evening!' : 'Hello!';
+  }
+
+  function conversationKind(text) {
+    var t = String(text || '').toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/^(hi+|hello|hey|hiya|greetings|namaste|good (morning|afternoon|evening|day))( there| team| signate)?$/.test(t)) return 'greeting';
+    if (/^((hi|hello|hey) )?(how are you( doing)?( today)?|how r u|how's it going|how is it going)$/.test(t)) return 'how_are_you';
+    if (/^((ok|okay|great|perfect) )?(thanks?( you)?( so much| a lot| very much)?|thank you( so much| very much)?|thx|ty|cheers)$/.test(t)) return 'thanks';
+    if (/^(bye( bye)?|goodbye|see you( later)?|see ya|good night|take care)$/.test(t)) return 'goodbye';
+    return null;
+  }
+
+  function introShown() {
+    return history.some(function (h) { return h.role === 'assistant' && (h.text === INTRO_MARKER || h.text.indexOf('I can help you with:') !== -1); });
+  }
+
+  // firstContact: the visitor had not written anything before this message
+  function builtInReply(shown, query, firstContact) {
+    var kind = query ? null : conversationKind(shown); // quick-reply chips carry their own query
+    var greet = localGreeting();
+    if (kind === 'greeting') return firstContact && !introShown() ? intro(greet) : { a: '<p>' + greet + ' How can I help you with SignaTE today?</p>', l: [] };
+    if (kind === 'how_are_you') {
+      var fine = "I'm doing well, thank you!";
+      return firstContact && !introShown() ? { a: '<p>' + fine + '</p>' + INTRO_LIST, l: [], intro: true } : { a: '<p>' + fine + ' How can I help you with SignaTE?</p>', l: [] };
+    }
+    if (kind === 'thanks') return { a: "<p>You're welcome! Happy to help!</p>", l: [] };
+    if (kind === 'goodbye') return { a: '<p>Goodbye! Have a great day!</p>', l: [] };
+    var m = match(query || shown);
+    if (m) return m;
+    // nothing matched: guide with the introduction once, then just ask to rephrase
+    if (!introShown()) return intro(firstContact ? greet : "Sorry, I didn't quite catch that.");
+    return { a: "<p>Sorry, I didn't quite catch that. Could you rephrase your question about SignaTE?</p>", l: [] };
+  }
+
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function match(text) {
@@ -116,10 +161,11 @@
       e.k.forEach(function (w) { if (t.indexOf(' ' + w) !== -1) s += w.length > 4 ? 2 : 1; });
       if (s > bestScore) { best = e; bestScore = s; }
     });
-    return best || {
-      a: "<p>I don't have an approved answer for that yet. I can help with how SignaTE works, fault detection, installation, integrations, industry solutions, ROI and resources. For anything else, the SignaTE team can help directly.</p>",
-      l: [DEMO, { label: 'Email products@tataelxsi.co.in', href: 'mailto:products@tataelxsi.co.in' }]
-    };
+    return best; // null when nothing matched: builtInReply decides what to say
+  }
+
+  function visitorTimeZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
   }
 
   var endpoint = window.SIGNATE_CHAT_ENDPOINT || '';
@@ -145,7 +191,7 @@
     '<button type="button" class="sc-close" aria-label="Close assistant">&times;</button></div>' +
     '<div class="sc-log" role="log" aria-live="polite"></div>' +
     '<form class="sc-form"><input type="text" name="q" placeholder="Ask about motors, faults, ROI..." aria-label="Your question" maxlength="500" autocomplete="off"><button type="submit">Send</button></form>' +
-    (endpoint ? '<p class="sc-foot">Your questions are sent to OpenAI to write answers from SignaTE website content. Please do not share personal or confidential information. AI answers can be wrong; confirm important details with the SignaTE team.</p>' : '');
+    (endpoint ? '<p class="sc-foot">Answers are drafted by our AI model based on SignaTE website content.</p>' : '');
 
   document.body.appendChild(launcher);
   document.body.appendChild(panel);
@@ -231,19 +277,21 @@
     if (busy) return;
     add('sc-user', esc(shown));
     var prior = history.slice(-6);
+    var firstContact = !history.some(function (h) { return h.role === 'user'; });
     history.push({ role: 'user', text: shown });
     if (endpoint) {
       busy = true;
-      var typing = add('sc-bot sc-typing', '<p>Checking SignaTE information…</p>');
+      var typing = add('sc-bot sc-typing', '<p>Thinking...</p>');
       var ctrl = 'AbortController' in window ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 30000) : null;
       try {
         var res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
-          body: JSON.stringify({ message: shown, history: prior, page: location.pathname }) });
+          body: JSON.stringify({ message: shown, history: prior, page: location.pathname, timeZone: visitorTimeZone(), introShown: introShown() }) });
         var data = await res.json();
         if (!res.ok || !data || typeof data.reply !== 'string' || !data.reply) throw new Error('bad reply');
         typing.remove();
-        history.push({ role: 'assistant', text: data.reply });
+        // the long introduction is remembered as a short marker so it doesn't fill the history sent next time
+        history.push({ role: 'assistant', text: data.reply.indexOf('I can help you with:') !== -1 ? INTRO_MARKER : data.reply });
         bot(textToHtml(data.reply), Array.isArray(data.links) ? data.links.filter(function (l) { return l && typeof l.label === 'string' && /^(\/(?!\/)|mailto:)/.test(String(l.href)); }) : null);
         return;
       } catch (e) {
@@ -253,8 +301,8 @@
         busy = false;
       }
     }
-    var m = match(query || shown);
-    history.push({ role: 'assistant', text: m.a.replace(/<[^>]+>/g, '') });
+    var m = builtInReply(shown, query, firstContact);
+    history.push({ role: 'assistant', text: m.intro ? INTRO_MARKER : m.a.replace(/<[^>]+>/g, '') });
     bot(m.a, m.l, m.chips);
   }
 
