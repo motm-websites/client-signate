@@ -2088,3 +2088,30 @@ a.ind-card:hover .icon { background: var(--brand-accent); color: #fff; }
 /* forms: spam trap field, hidden from people and screen readers (bots fill it in) */
 .hp-field { position: absolute !important; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .form-group input[aria-invalid="true"], .form-group textarea[aria-invalid="true"], .form-group select[aria-invalid="true"] { border-color: #dc2626; }
+
+/* home: SignaTE vs traditional monitoring. A table on wide screens; each row becomes a stacked card on phones. */
+.compare { margin-top: var(--space-head); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--panel); box-shadow: var(--shadow-sm); }
+.compare-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.compare-table th { padding: 1rem 1.25rem; text-align: left; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); background: var(--canvas); border-bottom: 1px solid var(--border); }
+.compare-table th.compare-signate { background: var(--brand-accent); color: #fff; }
+.compare-table td { padding: 0.95rem 1.25rem 0.95rem 3rem; position: relative; vertical-align: top; font-size: 0.925rem; line-height: 1.55; border-bottom: 1px solid var(--border); }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table td:first-child { color: var(--text-muted); }
+.compare-table td:last-child { color: var(--text-primary); font-weight: 600; background: rgba(221,88,2,0.05); border-left: 2px solid rgba(221,88,2,0.35); }
+/* markers: a neutral dash for traditional methods, the site's check for SignaTE */
+.compare-table td::before { position: absolute; left: 1.25rem; top: 1.05rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; }
+.compare-table td:first-child::before { content: '\2013'; background: var(--canvas); color: var(--text-muted); border: 1px solid var(--border-strong); }
+.compare-table td:last-child::before { content: '\2713'; background: rgba(221,88,2,0.14); color: var(--brand-accent); }
+.compare-note { margin-top: var(--space-2); }
+@media (max-width: 640px) {
+  .compare { border: none; background: none; box-shadow: none; overflow: visible; }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; }
+  .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare-table tr { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-2); }
+  .compare-table td { padding: 1.85rem 1rem 0.85rem 2.75rem; border-bottom: none; }
+  /* small "Traditional" / "SignaTE" label above each half of the card */
+  .compare-table td::after { content: attr(data-label); position: absolute; left: 1rem; top: 0.7rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .compare-table td:last-child::after { color: var(--brand-accent); }
+  .compare-table td::before { left: 1rem; top: 1.95rem; }
+  .compare-table td:last-child { border-left: none; border-top: 1px solid rgba(221,88,2,0.25); }
+}
