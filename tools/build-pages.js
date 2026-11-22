@@ -244,7 +244,7 @@ ${ind.assetGroups ? ind.assetGroups.map(([title, list]) => `      <h3 class="ass
   <section id="failure-modes" class="section-pad bg-canvas">
     <div class="container">
 ${sectionHead('Failure Modes', 'Common Ways These Motors Fail', 'Most of these faults develop gradually, which gives your team a window to act if someone is watching.')}
-      <div class="card-grid reveal-stagger">
+      <div class="card-grid${ind.faults.length === 4 ? ' card-grid--4' : ''} reveal-stagger">
 ${ind.faults.map(([n, d]) => `        <div class="icard"><div class="icon">${ICONS.fault}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('\n')}
       </div>
     </div>

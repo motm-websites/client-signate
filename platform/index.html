@@ -516,7 +516,7 @@
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Platform</span></nav>
           <span class="page-hero-kicker">Platform</span>
           <h1>How SignaTE Detects Motor Faults Before They Cause Downtime</h1>
-          <p class="hero-lede">The full technical picture: the problem SignaTE solves, how it is deployed, what it detects, and how it fits into your plant systems.</p>
+          <p class="hero-lede">How SignaTE detects motor faults, how it is deployed and how it fits into your plant.</p>
         </div>
       </div>
     </div>
@@ -529,28 +529,28 @@
         <span class="section-label">The Problem</span>
         <h2 class="section-heading">Four Ways Industrial Motor Maintenance Leaves Plants Exposed</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">Most industrial plants are running with significant gaps in their motor health visibility. Each of the four dominant maintenance approaches has a structural weakness that only becomes visible when a motor fails.</p>
+        <p class="section-lede">Each common maintenance approach leaves gaps that only show up when a motor fails.</p>
       </div>
       <div class="problem-grid reveal-stagger">
         <div class="problem-card">
           <div class="problem-num">01</div>
           <h3>Reactive and Breakdown Maintenance</h3>
-          <p>Plants that fix motors after they fail face unplanned line stoppages, emergency logistics and rush repairs. For plant directors, every unexpected failure is both an operational crisis and an unbudgeted cost event. For reliability engineers, it means being permanently reactive rather than in control.</p>
+          <p>Unplanned stoppages, rush repairs and unbudgeted costs.</p>
         </div>
         <div class="problem-card">
           <div class="problem-num">02</div>
           <h3>Calendar-Based Preventive Maintenance Blind Spots</h3>
-          <p>Fixed service dates create two distinct problems. Healthy motors are serviced unnecessarily, consuming budget. Meanwhile, motors that begin degrading mid-interval are missed entirely. The gap between service dates is a 90-day window during which a deteriorating motor can progress from early fault to failure.</p>
+          <p>Healthy motors get serviced while failing ones are missed.</p>
         </div>
         <div class="problem-card">
           <div class="problem-num">03</div>
           <h3>Vibration Monitoring Has Limited Reach</h3>
-          <p>Vibration monitoring is well established, but its sensors are mounted on or near each machine. Submersible motors, motors in hazardous-area classifications and remote or hard-to-reach assets are often difficult to cover, and dust, heat and classified environments add to the challenge. Some fault types and operating conditions are also not adequately captured by vibration alone.</p>
+          <p>Hard to cover submersible, ATEX and remote motors.</p>
         </div>
         <div class="problem-card">
           <div class="problem-num">04</div>
           <h3>DCS Alarms That Fire Too Late</h3>
-          <p>Control systems alarm when a parameter crosses a threshold. By the time a DCS alarm fires, the fault condition has already developed. There is no advance maintenance window, only confirmation that a problem has arrived. Threshold alarms and predictive intelligence are not the same thing.</p>
+          <p>Alarms fire after the fault develops, too late to plan.</p>
         </div>
       </div>
     </div>
@@ -569,9 +569,9 @@
           <img src="/assets/SignaTE-Motor-Intelligence-Platform.webp" alt="Engineer checking a motor health score on a tablet, linked to a SignaTE sensor in the motor control panel" loading="lazy">
         </div>
         <div class="split-content-col">
-          <p>SignaTE is a continuous condition monitoring and motor intelligence platform built on Electrical Signature Analysis (ESA) and Motor Current Signature Analysis (MCSA), combined with edge computing and AI. It monitors every connected motor around the clock, delivering real-time health scores, fault alerts and degradation curves to a single fleet-scale dashboard.</p>
-          <p>The hardware is a CT clamp that connects at the motor control panel, outside the switchgear, with no disassembly and no sensors mounted on the motor body. Because the measurement is taken from the electrical supply, SignaTE can monitor motors where vibration monitoring has limited access or visibility: submersible pumps, motors in ATEX hazardous-area zones and remote or hard-to-access assets.</p>
-          <p>Electrical signature analysis complements vibration monitoring, extending condition monitoring to faults and operating conditions that vibration monitoring may not adequately cover. An AI baseline is built for each individual motor over 7 days of real production, accounting for load profile, VFD harmonics and ambient conditions. The first full health report is delivered within 7 days of deployment.</p>
+          <p>Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.</p>
+          <p>A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body.</p>
+          <p>Each motor gets its own 7-day AI baseline, and the first full health report arrives within 7 days.</p>
           <div class="platform-pill-row">
             <span class="platform-pill">ESA / MCSA</span>
             <span class="platform-pill">Edge AI</span>
@@ -591,7 +591,7 @@
         <span class="section-label">How It Works</span>
         <h2 class="section-heading">From Installation to First Health Report in 7 Days</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">SignaTE is designed for live industrial environments. Every step in the deployment sequence is built around the operational constraints of a running plant.</p>
+        <p class="section-lede">Built around the constraints of a running plant.</p>
       </div>
       <div class="steps-layout">
         <div class="steps-image reveal">
@@ -605,7 +605,7 @@
             </div>
             <div class="step-body">
               <h3>CT Clamp Installation at the Panel (Under 2 Hours)</h3>
-              <p>A SignaTE field engineer installs the CT clamp at the motor control panel, outside the switchgear, with no disassembly of the motor or the switchgear itself. Up to 5 motors are connected in under 2 hours. Because SignaTE connects at the panel rather than fitting sensors to individual motors, no motor shutdown is required and there is no hot work on the motor. The motor continues running throughout.</p>
+              <p>CT clamps fit at the motor control panel: up to 5 motors in under 2 hours, with no motor shutdown.</p>
             </div>
           </div>
           <div class="step-item">
@@ -615,7 +615,7 @@
             </div>
             <div class="step-body">
               <h3>Edge Device Connects Automatically via 4G</h3>
-              <p>The SignaTE edge device auto-connects via its embedded 4G SIM, so it does not depend on the site network. Within hours of deployment, the motors appear on the dashboard and health data begins streaming. The dashboard auto-refreshes every 10 seconds.</p>
+              <p>The edge device connects over its own 4G SIM, and motors appear on the dashboard within hours.</p>
             </div>
           </div>
           <div class="step-item">
@@ -625,7 +625,7 @@
             </div>
             <div class="step-body">
               <h3>Per-Motor AI Baseline Built Over 7 Days</h3>
-              <p>Over the first 7 days of real production, SignaTE builds an individual AI baseline for each connected motor, accounting for load profile, VFD harmonics and ambient operating conditions. Operating states are segmented so that a healthy motor running under transient load does not trigger a steady-state alert. The baseline re-anchors automatically after a confirmed maintenance event.</p>
+              <p>Each motor’s 7-day baseline accounts for load profile, VFD harmonics and operating conditions.</p>
             </div>
           </div>
           <div class="step-item">
@@ -635,7 +635,7 @@
             </div>
             <div class="step-body">
               <h3>First Health Report Delivered Within 7 Days</h3>
-              <p>Within 7 days of deployment, the first full motor health report is delivered, covering health scores per motor, any faults detected, the degradation trajectory for each fault and the recommended maintenance window. From this point, the platform monitors continuously and alerts via mobile app and email when fault type, severity trend or recommended action changes.</p>
+              <p>Health scores, faults, degradation trends and maintenance windows, then alerts from that point on.</p>
             </div>
           </div>
         </div>
@@ -653,7 +653,7 @@
       </div>
       <div class="fault-layout">
         <div class="fault-content reveal">
-          <p>SignaTE uses ESA to read the fault signatures carried in the motor's current waveform, measured at the motor control panel. This complements vibration monitoring with electrical signature analysis, giving a broader view of motor health, including faults and operating conditions that conventional vibration monitoring may not capture.</p>
+          <p>SignaTE reads fault signatures in the motor’s current, measured at the control panel.</p>
           <div class="fault-categories">
             <div class="fault-cat">
               <div class="fault-cat-icon">
@@ -661,7 +661,7 @@
               </div>
               <div class="fault-cat-body">
                 <h4>Rotor Faults</h4>
-                <p>Rotor bar degradation produces characteristic signatures in the current waveform. SignaTE detects this signature and tracks its progression on the health score curve.</p>
+                <p>Rotor bar degradation shows up in the current waveform and is tracked on the health score.</p>
               </div>
             </div>
             <div class="fault-cat">
@@ -670,7 +670,7 @@
               </div>
               <div class="fault-cat-body">
                 <h4>Bearing Degradation</h4>
-                <p>ESA captures bearing-related fault signatures in the current spectrum, providing an independent detection path that does not depend on physical access to the motor body, particularly significant for submersible and hazardous-area motors.</p>
+                <p>Bearing-related signatures are detected without access to the motor body.</p>
               </div>
             </div>
             <div class="fault-cat">
@@ -679,7 +679,7 @@
               </div>
               <div class="fault-cat-body">
                 <h4>Winding Failures</h4>
-                <p>Insulation degradation and turn-to-turn faults produce characteristic changes in the motor's electrical behaviour. Early detection gives maintenance teams the opportunity to plan a controlled rewind or replacement rather than responding to an in-service breakdown.</p>
+                <p>Early detection of insulation and turn-to-turn faults allows a planned rewind or replacement.</p>
               </div>
             </div>
           </div>
@@ -696,7 +696,7 @@
             </div>
             <div class="score-text">
               <h4>0 to 100 Health Score</h4>
-              <p>Rather than a binary alarm, every motor receives a degradation curve reflecting fault severity, rate of decline and criticality weighting. Plan intervention at the right moment, not after the fact.</p>
+              <p>A degradation curve reflecting severity, rate of decline and criticality, not a binary alarm.</p>
             </div>
           </div>
         </div>
@@ -714,7 +714,7 @@
         <span class="section-label">Why SignaTE</span>
         <h2 class="section-heading">Why Engineering Teams and Plant Directors Choose SignaTE</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">SignaTE is designed to close the coverage and detection gaps that existing monitoring programmes leave open. Each differentiator addresses a specific limitation of conventional approaches.</p>
+        <p class="section-lede">Each differentiator closes a gap that conventional monitoring leaves open.</p>
       </div>
       <div class="differentiators-grid reveal-stagger">
         <div class="diff-card">
@@ -722,63 +722,63 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3H8l-2 4h12l-2-4z"/></svg>
           </div>
           <h3>Monitors From the Panel, Not the Motor</h3>
-          <p>The CT clamp connects at the motor control panel outside the switchgear. No sensors are mounted on the motor body, which means SignaTE can monitor submersible motors, motors in remote locations and motors in ATEX hazardous-area zones, where conventional vibration monitoring has limited visibility.</p>
+          <p>Monitor motor health from the control panel, with no sensors on the motor body.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           </div>
           <h3>Covers Faults Vibration Monitoring May Not Capture</h3>
-          <p>ESA reads the motor's electrical signature, so it can cover motor faults and operating conditions that conventional vibration monitoring may not capture. Each detected fault comes with a degradation trend and a recommended maintenance window, so teams can plan work rather than react to an emergency.</p>
+          <p>Covers motor faults and conditions that vibration monitoring may not capture.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           </div>
           <h3>Per-Motor AI Baseline With Load and VFD Awareness</h3>
-          <p>Every connected motor receives its own baseline, built over 7 days of real production on that specific asset. The baseline accounts for load profile, VFD harmonics and ambient conditions, preventing transient operating states from generating false alerts on healthy motors.</p>
+          <p>Each motor’s 7-day baseline accounts for load and VFD harmonics to avoid false alerts.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3>Non-Intrusive, Zero-Shutdown Deployment</h3>
-          <p>SignaTE connects at the motor control panel, allowing motor monitoring without installing sensors directly on individual motors. This enables a non-intrusive deployment with no motor shutdown and no hot work on the motor. Installation across 5 motors takes under 2 hours, and the edge device connects via its embedded 4G SIM.</p>
+          <p>Panel connection means no motor shutdown and no hot work on the motor.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l4-4 4 4"/><path d="M12 2v10.5"/><path d="M5 10H3a1 1 0 00-1 1v9a1 1 0 001 1h18a1 1 0 001-1v-9a1 1 0 00-1-1h-2"/></svg>
           </div>
           <h3>Live in 7 Days</h3>
-          <p>Health scores update in real time. The first full motor health report, covering health scores, detected faults, degradation curves and recommended maintenance windows, is delivered within 7 days. Time-to-value is measured in days, not months.</p>
+          <p>Your first full health report arrives within 7 days.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           </div>
           <h3>Fleet-Scale Dashboard Across All Sites</h3>
-          <p>Every monitored motor across every plant site appears in a single dashboard. Engineers can filter by health score, fault type, physical location and asset criticality. The dashboard auto-refreshes every 10 seconds, so the view is always current.</p>
+          <p>All motors across all sites in one dashboard, refreshed every 10 seconds.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </div>
           <h3>Integration With DCS, SCADA, PI System, SAP PM and Maximo</h3>
-          <p>SignaTE connects to existing plant systems via OPC-UA, Modbus TCP and REST/Webhooks. Motor health data flows into the systems reliability engineers and maintenance planners already use. SAP PM and Maximo integration means fault alerts can directly inform work order creation.</p>
+          <p>Connects via OPC-UA, Modbus TCP and REST/Webhooks, and alerts can create work orders.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
           <h3>Complements Existing Vibration Programmes</h3>
-          <p>ESA and vibration monitoring detect different things at different points in the fault timeline. Most plants that add SignaTE keep their vibration programme running. SignaTE fills the coverage gaps (submersible, hazardous-area, remote motors) and adds an electrical view of motor health, while vibration monitoring continues to serve what it covers well.</p>
+          <p>Keep your vibration programme; SignaTE adds an electrical view and wider coverage.</p>
         </div>
         <div class="diff-card">
           <div class="diff-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           </div>
           <h3>Industrial-Grade Hardware</h3>
-          <p>SignaTE is a product of Tata Elxsi. Its industrial-grade hardware and firmware are designed for motor control centres and switch rooms, not laboratory conditions. The hardware is rated IP66, operates from minus 10 to plus 60 degrees Celsius, is EMI-hardened and tested to the IEC 61000-4 series of EMC immunity standards. An ATEX Zone 2* hardware configuration is available as an option.</p>
+          <p>IP66, −10 to +60 °C, EMI-hardened and tested to IEC 61000-4; ATEX Zone 2* optional.</p>
           <p class="note">*ATEX Zone 2 certification applies only to the optional hazardous-area hardware configuration, not to every SignaTE hardware configuration.</p>
         </div>
       </div>
@@ -792,7 +792,7 @@
         <span class="section-label">Capabilities</span>
         <h2 class="section-heading">Platform and Hardware Capabilities</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">SignaTE is built for the operational and technical requirements of large industrial facilities. The platform, hardware and integration architecture are specified to meet the conditions and system demands of heavy industry.</p>
+        <p class="section-lede">Specified for the conditions and system demands of heavy industry.</p>
       </div>
       <div class="capabilities-grid reveal-stagger">
         <div class="cap-card">
@@ -801,7 +801,7 @@
           </div>
           <div class="cap-body">
             <h3>Real-Time Dashboard Refreshing Every 10 Seconds</h3>
-            <p>The fleet dashboard updates every 10 seconds, giving operations teams a current view of motor health across all monitored assets. Filter options include health score, fault type, physical location and asset criticality, so engineers can direct attention to the motors that need it most.</p>
+            <p>Fleet-wide motor health, filterable by score, fault type, location and criticality.</p>
           </div>
         </div>
         <div class="cap-card">
@@ -810,7 +810,7 @@
           </div>
           <div class="cap-body">
             <h3>Hardware Rated for Industrial Environments</h3>
-            <p>IP66 ingress protection rating. Temperature range: minus 10 to plus 60 degrees Celsius. EMI-hardened and tested to the IEC 61000-4 series of EMC immunity standards, designed for motor control centres and switch rooms, not laboratory conditions. An ATEX Zone 2* configuration is available as an option for hazardous-area deployments.</p>
+            <p>IP66, −10 to +60 °C, EMI-hardened and tested to IEC 61000-4; optional ATEX Zone 2*.</p>
             <p class="note">*ATEX Zone 2 certification applies only to the optional hazardous-area hardware configuration, not to every SignaTE hardware configuration.</p>
           </div>
         </div>
@@ -820,7 +820,7 @@
           </div>
           <div class="cap-body">
             <h3>Plant System Integrations via OPC-UA, Modbus TCP and REST/Webhooks</h3>
-            <p>SignaTE integrates with DCS, SCADA, PI System, SAP PM and Maximo. Motor health data and fault alerts can be surfaced directly within the systems maintenance planners already work in, and fault events can trigger work orders in SAP PM or Maximo without manual data transfer.</p>
+            <p>Works with DCS, SCADA, PI System, SAP PM and Maximo; faults can trigger work orders.</p>
           </div>
         </div>
         <div class="cap-card">
@@ -829,7 +829,7 @@
           </div>
           <div class="cap-body">
             <h3>Mobile App and Email Alerts With Fault Detail</h3>
-            <p>When a fault is detected or a health score changes materially, alerts are sent via mobile app and email. Each alert includes the fault type, severity trend and recommended maintenance window, giving the recipient the information needed to make a maintenance planning decision.</p>
+            <p>Mobile app and email alerts with fault type, severity trend and maintenance window.</p>
           </div>
         </div>
         <div class="cap-card">
@@ -838,7 +838,7 @@
           </div>
           <div class="cap-body">
             <h3>Monthly Automated Executive PDF Reports</h3>
-            <p>Every month, SignaTE delivers an automated PDF health report to operations leadership, covering fleet health trend, faults detected during the period, maintenance actions recommended and an ROI summary. Plant directors and maintenance heads get a regular, structured view without requiring them to log into the dashboard.</p>
+            <p>A monthly report on fleet health, faults, recommended actions and ROI for leadership.</p>
           </div>
         </div>
         <div class="cap-card">
@@ -847,7 +847,7 @@
           </div>
           <div class="cap-body">
             <h3>Wireless Connectivity via Embedded 4G SIM</h3>
-            <p>The edge device connects to the SignaTE platform via an embedded 4G SIM, with no dependency on the site's network. Data begins streaming to the dashboard within hours of deployment, maintained independently of plant network availability.</p>
+            <p>Connects independently of the site network; data streams within hours of deployment.</p>
           </div>
         </div>
       </div>
@@ -861,45 +861,45 @@
         <span class="section-label">Standards &amp; References</span>
         <h2 class="section-heading">International Standards for Electrical Signature Analysis</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">Electrical signature analysis is an established condition monitoring technique with its own international guidance. These ISO standards are technical references for the method and for condition monitoring practice. They are guidance documents: they do not certify SignaTE or validate any specific product claim.</p>
+        <p class="section-lede">ISO guidance for electrical signature analysis. These standards are references; they do not certify SignaTE.</p>
       </div>
       <div class="card-grid card-grid--4 reveal-stagger">
         <div class="icard std-card">
           <span class="tag">Directly relevant</span>
           <h3>ISO 20958:2013</h3>
           <p class="std-title">Condition monitoring and diagnostics of machine systems — Electrical signature analysis of three-phase induction motors</p>
-          <p>Guidelines for online condition monitoring and diagnostics using electrical signature analysis of three-phase induction motors: the technique SignaTE is built on.</p>
+          <p>Guidelines for ESA monitoring of three-phase induction motors.</p>
           <p class="std-status">Published, first edition (2013). Current in the ISO catalogue.</p>
         </div>
         <div class="icard std-card">
           <span class="tag tag-navy">Supporting reference</span>
           <h3>ISO 17359:2018</h3>
           <p class="std-title">Condition monitoring and diagnostics of machines — General guidelines</p>
-          <p>General procedures for setting up a condition monitoring programme for any machine, including how to choose and apply monitoring techniques.</p>
+          <p>General guidelines for setting up condition monitoring.</p>
           <p class="std-status">Published (2018 edition). Replaced the 2011 edition.</p>
         </div>
         <div class="icard std-card">
           <span class="tag tag-navy">Supporting reference</span>
           <h3>ISO 13379-1:2025</h3>
           <p class="std-title">Condition monitoring and diagnostics of machine systems — Data interpretation and diagnostics techniques — Part 1: General guidelines</p>
-          <p>Common concepts for turning monitoring data into a diagnosis, and guidance on building diagnostic systems and choosing a diagnostic approach.</p>
+          <p>Guidelines for turning monitoring data into a diagnosis.</p>
           <p class="std-status">Published October 2025 (second edition). Replaced ISO 13379-1:2012.</p>
         </div>
         <div class="icard std-card">
           <span class="tag tag-navy">Supporting reference</span>
           <h3>ISO 13381-1:2025</h3>
           <p class="std-title">Condition monitoring and diagnostics of machine systems — Prognostics — Part 1: General guidelines and requirements</p>
-          <p>Concepts and data requirements for prognostics: estimating how a developing fault will progress, which underpins degradation trends and maintenance windows.</p>
+          <p>Guidelines for estimating how a developing fault will progress.</p>
           <p class="std-status">Published September 2025 (third edition). Replaced ISO 13381-1:2015.</p>
         </div>
       </div>
       <div class="std-types reveal">
         <h3>How to read technical claims</h3>
         <dl>
-          <div><dt>International standards</dt><dd>Published guidance, such as ISO 20958, that describes a method or good practice. Referring to a standard does not mean a product is certified against it.</dd></div>
-          <div><dt>Product certifications</dt><dd>Issued for a specific product configuration, such as the optional ATEX Zone 2* hardware configuration for hazardous areas.</dd></div>
-          <div><dt>Test compliance</dt><dd>Results of testing hardware against defined test methods, such as the IEC 61000-4 series of EMC immunity tests.</dd></div>
-          <div><dt>General technical references</dt><dd>Engineering literature and guides that explain how electrical signature analysis works.</dd></div>
+          <div><dt>International standards</dt><dd>Published guidance on a method; citing one does not mean certification.</dd></div>
+          <div><dt>Product certifications</dt><dd>Issued for a specific configuration, such as the optional ATEX Zone 2* hardware.</dd></div>
+          <div><dt>Test compliance</dt><dd>Hardware test results, such as the IEC 61000-4 EMC immunity tests.</dd></div>
+          <div><dt>General technical references</dt><dd>Engineering literature explaining how electrical signature analysis works.</dd></div>
         </dl>
         <p class="note">*ATEX Zone 2 certification applies only to the optional hazardous-area hardware configuration, not to every SignaTE hardware configuration. Standard titles and status are taken from the ISO catalogue (iso.org).</p>
       </div>
@@ -916,9 +916,9 @@
       </div>
       <div class="pilot-inner">
         <div class="pilot-body reveal">
-          <p>For organisations that want to assess SignaTE's performance across a larger set of motors and over a longer period before committing to a full deployment, the 90-Day Pilot Programme provides a structured evaluation path.</p>
-          <p>You select the motors you consider most critical to your operation. SignaTE connects to that set, collects continuous ESA data for 90 days and delivers regular health reports throughout the period. At the end of 90 days, the results show what faults were detected, at what stage they were caught and what the maintenance outcome would have been without early warning.</p>
-          <p>The pilot is designed to give reliability engineers and maintenance heads the technical evidence they need and to give plant directors and operations leaders the business case they need. Both audiences see the same 90 days of data, presented in the terms most relevant to their decisions.</p>
+          <p>Evaluate SignaTE on your chosen critical motors for 90 days before full deployment.</p>
+          <p>Regular reports show which faults were caught, how early and what it meant for maintenance.</p>
+          <p>Engineers get the technical evidence; leadership gets the business case.</p>
           <div class="offer-cta">
             <a href="/?msg=I'd%20like%20to%20discuss%20a%2090-Day%20Pilot.#contact" class="btn btn-secondary">Request a 90-Day Pilot</a>
           </div>
@@ -932,7 +932,7 @@
             <div class="pilot-m-body">
               <div class="m-label">Start</div>
               <h4>Installation and Go-Live</h4>
-              <p>CT clamp installed at the motor control panel across your selected critical motors. Edge device connects via 4G. Motors appear on the dashboard within hours.</p>
+              <p>CT clamps fitted at the panel; motors appear on the dashboard within hours.</p>
             </div>
           </div>
           <div class="pilot-milestone">
@@ -943,7 +943,7 @@
             <div class="pilot-m-body">
               <div class="m-label">Day 7</div>
               <h4>First Health Report</h4>
-              <p>AI baselines complete. First full motor health report delivered, covering health scores, any faults detected and degradation trajectories to date.</p>
+              <p>Baselines complete and the first full health report arrives.</p>
             </div>
           </div>
           <div class="pilot-milestone">
@@ -954,7 +954,7 @@
             <div class="pilot-m-body">
               <div class="m-label">Days 7 to 90</div>
               <h4>Continuous Monitoring and Regular Reports</h4>
-              <p>Continuous ESA data collection. Regular health updates and alerts throughout the pilot period. Live access to the fleet dashboard for all monitored motors.</p>
+              <p>Continuous monitoring, regular reports, alerts and live dashboard access.</p>
             </div>
           </div>
           <div class="pilot-milestone">
@@ -964,7 +964,7 @@
             <div class="pilot-m-body">
               <div class="m-label">Day 90</div>
               <h4>Pilot Results Review</h4>
-              <p>Full pilot results reviewed with both engineering and business stakeholders. Faults detected, timing of detection, recommended maintenance outcomes and business case summary.</p>
+              <p>Results reviewed with engineering and business stakeholders.</p>
             </div>
           </div>
         </div>
@@ -979,7 +979,7 @@
         <span class="section-label">Who It's For</span>
         <h2 class="section-heading">Built for the People Responsible for Industrial Motor Reliability</h2>
         <div class="section-divider"></div>
-        <p class="section-lede">SignaTE addresses three distinct audiences, each with different priorities and different questions about motor health monitoring. The platform is designed to serve all three.</p>
+        <p class="section-lede">Built for three audiences with different priorities.</p>
       </div>
       <div class="personas-image-top reveal">
         <img src="/assets/personas-industrial-team.webp" alt="Plant director, maintenance head and reliability engineer reviewing motor data in industrial control room" loading="lazy">
@@ -988,17 +988,17 @@
         <div class="persona-card">
           <div class="persona-role-badge">Plant Directors &amp; Owners</div>
           <h3>Operational Continuity and Financial Exposure</h3>
-          <p>Your concern is operational continuity and the financial exposure that comes with unplanned downtime. Every critical motor that fails without warning is a production stoppage, an emergency response and an unbudgeted cost. SignaTE gives you a continuous view of the health of every critical motor on your plant, with fault alerts that arrive in advance of failure. The monthly executive PDF report gives you a structured summary of fleet health, detected faults and recommended maintenance actions without requiring you to manage the platform day to day.</p>
+          <p>See every critical motor’s health, with alerts ahead of failure and a monthly summary.</p>
         </div>
         <div class="persona-card">
           <div class="persona-role-badge">Maintenance Heads</div>
           <h3>Planned Maintenance Within a Tight Schedule</h3>
-          <p>Your challenge is planning maintenance work around a production schedule that leaves limited windows and a maintenance budget that has to be justified. Calendar-based servicing consumes resources on healthy motors while leaving degrading ones undetected. SignaTE tells you which motors need attention now, which are healthy and which are degrading at a rate that allows you to schedule intervention at the next planned stop. Work order integration with SAP PM and Maximo means fault alerts move directly into your existing maintenance planning workflow.</p>
+          <p>Know which motors need attention now and plan work into existing stops.</p>
         </div>
         <div class="persona-card">
           <div class="persona-role-badge">Reliability Engineers</div>
           <h3>Accurate Detection, Full Coverage, Clean Integration</h3>
-          <p>Your requirement is technical: accurate fault detection, low noise, coverage of motors that existing monitoring cannot reach and integration with the systems you already use. SignaTE uses ESA to detect rotor faults, bearing degradation and winding failures from their electrical signature, including on motors where vibration monitoring has limited access. The per-motor AI baseline accounts for load profile, VFD harmonics and operating states, so the health score reflects genuine fault progression. Integration via OPC-UA, Modbus TCP and REST/Webhooks means SignaTE data flows into your DCS, SCADA, PI System or asset management platform. And because ESA is additive rather than a replacement for vibration monitoring, SignaTE extends your coverage without requiring you to dismantle an existing programme.</p>
+          <p>ESA fault detection, per-motor baselines and integration with your plant systems.</p>
         </div>
       </div>
     </div>
@@ -1007,7 +1007,7 @@
   <section class="final-cta" id="get-started">
     <div class="container reveal">
       <h2>Know the Health of Your Critical Motors Before They Fail.</h2>
-      <p>Start with a Free Motor Health Check on up to 5 critical motors, and receive your first full motor health report within 7 days.</p>
+      <p>A Free Motor Health Check on up to 5 critical motors, with your first report within 7 days.</p>
       <div class="section-cta-row">
         <a href="/?msg=I'd%20like%20to%20book%20a%20Free%20Motor%20Health%20Check.#contact" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>
         <a href="/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact" class="btn btn-outline-white btn-lg">Book a Demo</a>

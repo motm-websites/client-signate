@@ -21,9 +21,8 @@ module.exports = [
     faults: [
       ['Bearing degradation', 'Long continuous runs and process-driven load cycling wear bearings over time.'],
       ['Rotor faults', 'High-inertia compressor starts stress rotor bars and end rings.'],
-      ['Winding insulation failure', 'Moisture, heat and voltage stress degrade insulation in remote installations.'],
-      ['Mechanical faults', 'Coupling misalignment and pump-side issues such as cavitation load the motor unevenly.'],
-      ['Phase imbalance', 'Weak or remote supplies can feed motors with unbalanced voltage.']
+      ['Winding insulation failure and phase imbalance', 'Moisture, heat and voltage stress degrade insulation in remote installations, and weak or remote supplies can feed motors with unbalanced voltage.'],
+      ['Mechanical faults', 'Coupling misalignment and pump-side issues such as cavitation load the motor unevenly.']
     ],
     helpLede: 'Measuring at the panel means motors in classified areas can be covered without sensor work in the zone.',
     scenario: {
