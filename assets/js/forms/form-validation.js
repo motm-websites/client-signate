@@ -1,10 +1,16 @@
-/* SignaTE forms: shared submit logic used by contact-form.js, whitepaper-form.js and benchmark-form.js.
-   SignateForms.bind(form, { endpoint, extra }) validates in the browser, posts JSON to the PHP handler,
-   blocks double submits and shows the result in the form's .form-status element.
-   The PHP handler validates everything again; the browser checks are only for convenience. */
+/* Posts to LPB /api/leads — do NOT reintroduce PHP handlers; static hosting cannot run PHP.
+   SignaTE forms: shared submit logic used by whitepaper-form.js and benchmark-form.js (contact-form.js
+   no longer uses this — it posts directly, see its own header comment).
+   SignateForms.bind(form, { buildPayload, defaultSuccessText, afterReset? }) validates in the browser,
+   honors the "website" honeypot field (filled -> fake success, nothing sent), blocks double submits,
+   posts buildPayload(form)'s result (must be the exact lead shape: { projectId, name, email, phone,
+   company, message }) to studio.b2botix.ai/api/leads, and shows the result in the form's .form-status
+   element — the form's own data-success attribute wins if set, else defaultSuccessText (/api/leads has
+   no per-form message of its own to fall back to, unlike the old PHP handlers' json.message). */
 (function () {
   'use strict';
 
+  var LEADS_ENDPOINT = 'https://studio.b2botix.ai/api/leads';
   var FALLBACK = 'Please email us directly at products@tataelxsi.co.in.';
   var TIMEOUT_MS = 30000;
 
@@ -20,12 +26,6 @@
     var status = form.querySelector('.form-status');
     if (status) { status.className = 'form-status'; status.style.display = 'none'; }
     form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-  }
-
-  // when the form was ready to use; the server treats near-instant submits as bots.
-  // Only the elapsed time is sent, so a wrong clock on the visitor's computer can't matter.
-  function stamp(form) {
-    form.__signateReadyAt = Date.now();
   }
 
   function markInvalid(form, fields) {
@@ -47,7 +47,6 @@
     var btn = form.querySelector('[type="submit"]');
     var btnText = btn ? btn.textContent : '';
     var busy = false;
-    stamp(form);
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -55,18 +54,26 @@
       clearStatus(form);
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
-      var data = {};
-      new FormData(form).forEach(function (value, key) { data[key] = typeof value === 'string' ? value : ''; });
-      var extra = typeof options.extra === 'function' ? options.extra(form) : (options.extra || {});
-      Object.keys(extra).forEach(function (k) { data[k] = extra[k]; });
-      data.form_elapsed = Date.now() - form.__signateReadyAt;
+      // Honeypot: a filled hidden "website" field means a bot. Faked
+      // success, nothing is ever sent — judged here, client-side, since
+      // there's no PHP backend left to judge it server-side.
+      var honeypotEl = form.elements.website;
+      var successText = form.getAttribute('data-success') || options.defaultSuccessText || 'Thank you, your message has been sent.';
+      if (honeypotEl && honeypotEl.value.trim()) {
+        show(form, successText, 'success');
+        form.reset();
+        if (typeof options.afterReset === 'function') options.afterReset(form);
+        return;
+      }
+
+      var data = options.buildPayload(form);
 
       busy = true;
       if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
       var ctrl = 'AbortController' in window ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
       try {
-        var res = await fetch(options.endpoint, {
+        var res = await fetch(LEADS_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(data),
@@ -74,9 +81,8 @@
         });
         var json = await res.json().catch(function () { return null; });
         if (res.ok && json && json.ok) {
-          show(form, form.getAttribute('data-success') || json.message || 'Thank you, your message has been sent.', 'success');
+          show(form, successText, 'success');
           form.reset();
-          stamp(form);
           if (typeof options.afterReset === 'function') options.afterReset(form);
         } else {
           markInvalid(form, json && json.fields);
