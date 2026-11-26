@@ -64,9 +64,9 @@ module.exports = [
     faults: [
       ['Rotor bar degradation', 'Frequent starts and shock loads on mill drives stress rotor bars until they crack.'],
       ['Bearing wear', 'Heat, scale and water ingress shorten bearing life on mill-side equipment.'],
-      ['Winding insulation breakdown', 'High ambient temperature and drive switching age insulation faster.'],
+      ['Winding insulation breakdown', 'High ambient temperature and frequent thermal cycling age insulation faster.'],
       ['Mechanical faults', 'Misalignment and looseness in roll and gearbox drivetrains under impact load.'],
-      ['Phase imbalance', 'Supply disturbances from arc furnaces and large drives on the same network.']
+      ['Phase imbalance', 'Supply disturbances from arc furnaces and other large loads on the same network.']
     ],
     helpLede: 'SignaTE monitors from the motor control panel, away from the heat and dust of the mill floor.',
     scenario: {
@@ -79,7 +79,6 @@ module.exports = [
       ]
     },
     faqs: [
-      ['Can SignaTE monitor VFD-driven mill drives?', 'Yes. Each motor gets its own AI baseline over 7 days of real production, which accounts for load profile and VFD harmonics. That way normal drive behaviour isn\'t flagged as a fault.'],
       ['Does the hardware have to survive the mill environment?', 'No. The CT clamp is installed at the motor control panel, outside the switchgear, not on the motor. The hardware is also rated IP66 and works from −10 to +60 °C.'],
       ['Will installation interrupt production?', 'No. SignaTE connects at the motor control panel rather than on individual motors, so there is no motor shutdown and no hot work on the motor. Up to 5 motors are connected in under 2 hours on a live plant.'],
       ['Does it replace our vibration programme?', 'No, it complements it. ESA reads the electrical signature of a developing fault and extends coverage to motors where vibration sensors have limited access. Most plants keep their vibration programme alongside SignaTE.']

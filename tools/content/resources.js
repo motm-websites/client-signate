@@ -226,7 +226,7 @@ module.exports = [
     takeaways: [
       'The principles behind reading motor faults from current signatures.',
       'Which fault types ESA is suited to, and how it complements vibration.',
-      'Practical considerations: VFDs, load variation and baselining.'
+      'Practical considerations: load variation, operating states and baselining.'
     ],
     body: `
 <p>A technical introduction to Electrical Signature Analysis (ESA) and Motor Current Signature Analysis (MCSA) for reliability engineers. It explains how fault signatures appear in a motor's supply current and how they are turned into actionable health information.</p>
@@ -234,7 +234,7 @@ module.exports = [
 <ul>
 <li>How rotor, bearing and winding faults show up in the current spectrum</li>
 <li>Measuring at the motor control panel: CT clamps, signal quality and safety</li>
-<li>Handling VFD harmonics, load variation and changing operating states</li>
+<li>Handling load variation and changing operating states</li>
 <li>Per-motor baselining and why it reduces false alerts</li>
 <li>Where ESA and vibration monitoring each fit in a reliability programme</li>
 </ul>

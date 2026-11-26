@@ -41,7 +41,7 @@
       a: '<p>Installation is non-intrusive. SignaTE connects at the motor control panel, outside the switchgear, rather than fitting sensors to individual motors. That means no motor shutdown and no hot work on the motor. Up to 5 motors are connected in under 2 hours on a live plant.</p><p>Motors appear on the dashboard within hours, the AI baseline is built over 7 days, and the first full health report arrives within 7 days.</p>',
       l: [{ label: 'How it works', href: '/platform/#how-it-works' }] },
     { k: ['baseline', '7 days', 'seven days', 'vfd', 'variable frequency', 'false alarm', 'false alert', 'load'],
-      a: '<p>Each motor gets its own AI baseline, built over 7 days of real production. The baseline accounts for load profile, VFD harmonics and ambient conditions. Operating states are separated, so a healthy motor running under transient load doesn\'t trigger a steady-state alert. The baseline re-anchors automatically after confirmed maintenance.</p>',
+      a: '<p>Each motor gets its own AI baseline, built over 7 days of real production. The baseline accounts for load profile and ambient conditions. Operating states are separated, so a healthy motor running under transient load doesn\'t trigger a steady-state alert. The baseline re-anchors automatically after confirmed maintenance.</p>',
       l: [{ label: 'Platform details', href: '/platform/' }] },
     { k: ['health score', 'score', 'degradation', 'trend', 'dashboard'],
       a: '<p>Every motor gets a 0 to 100 health score instead of a simple on/off alarm. The score reflects fault severity, rate of decline and criticality. The fleet dashboard refreshes every 10 seconds, and you can filter it by health score, fault type, location and asset criticality.</p>',

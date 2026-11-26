@@ -129,7 +129,7 @@ const CONV = [
   ['off-topic after intro -> polite redirect, no intro', 'What is the capital of France?', H_INTRO, 'Asia/Kolkata', AT.istMorning, (r, s) => s === 'off_topic' && !hasIntro(r)],
   ['unsupported SignaTE question -> info unavailable', 'Which customers use SignaTE?', H_INTRO, 'Asia/Kolkata', AT.istMorning, (r, s) => /isn't available/.test(r) && !hasIntro(r)],
   ['greeting + real question is answered, not small talk', 'Hi, how does SignaTE work?', H_NONE, 'Asia/Kolkata', AT.istMorning, (r, s) => s === 'answered'],
-  ['technical follow-up uses history', 'Does it also work on VFD driven ones?', H_TECH, 'Asia/Kolkata', AT.istMorning, (r, s) => s === 'answered' && /VFD/.test(r)],
+  ['technical follow-up uses history', 'Does it also work on VFD driven ones?', H_TECH, 'Asia/Kolkata', AT.istMorning, (r, s) => s === 'answered' && !/VFD|variable[- ](frequency|speed)|not (support|compatible)/i.test(r)],
 ];
 
 (async () => {
