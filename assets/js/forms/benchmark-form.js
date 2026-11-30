@@ -1,5 +1,5 @@
 /* Posts to LPB /api/leads — do NOT reintroduce PHP handlers; static hosting cannot run PHP.
-   SignaTE benchmark report "register interest" forms -> studio.b2botix.ai/api/leads (via
+   SignaTE benchmark report "register interest" forms -> studio.forgegrowth.agency/api/leads (via
    window.SignateForms.bind, assets/js/forms/form-validation.js). Each benchmark report page has
    one form; its hidden "resource" field holds the report's slug.
    TITLES generated from tools/content/resources.js's benchmark entries — regenerate by hand if

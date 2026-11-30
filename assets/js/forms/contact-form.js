@@ -1,11 +1,11 @@
-/* SignaTE homepage contact form -> studio.b2botix.ai/api/leads
+/* SignaTE homepage contact form -> studio.forgegrowth.agency/api/leads
    Also handles Book a Demo, Free Motor Health Check, 90-Day Pilot and ROI Assessment:
    those buttons link to /?msg=...#contact, which pre-fills the message and sets the enquiry type.
    Self-contained submit handler (does not use window.SignateForms.bind) so this fix stays scoped
    to this one form and doesn't touch the shared helper other forms still use. */
 (function () {
   'use strict';
-  var LEADS_ENDPOINT = 'https://studio.b2botix.ai/api/leads';
+  var LEADS_ENDPOINT = 'https://studio.forgegrowth.agency/api/leads';
   var PROJECT_ID = 'signate';
   var FALLBACK = 'Please email us directly at products@tataelxsi.co.in.';
 

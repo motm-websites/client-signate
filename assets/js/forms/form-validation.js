@@ -4,13 +4,13 @@
    SignateForms.bind(form, { buildPayload, defaultSuccessText, afterReset? }) validates in the browser,
    honors the "website" honeypot field (filled -> fake success, nothing sent), blocks double submits,
    posts buildPayload(form)'s result (must be the exact lead shape: { projectId, name, email, phone,
-   company, message }) to studio.b2botix.ai/api/leads, and shows the result in the form's .form-status
+   company, message }) to studio.forgegrowth.agency/api/leads, and shows the result in the form's .form-status
    element — the form's own data-success attribute wins if set, else defaultSuccessText (/api/leads has
    no per-form message of its own to fall back to, unlike the old PHP handlers' json.message). */
 (function () {
   'use strict';
 
-  var LEADS_ENDPOINT = 'https://studio.b2botix.ai/api/leads';
+  var LEADS_ENDPOINT = 'https://studio.forgegrowth.agency/api/leads';
   var FALLBACK = 'Please email us directly at products@tataelxsi.co.in.';
   var TIMEOUT_MS = 30000;
 

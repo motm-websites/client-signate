@@ -1,5 +1,5 @@
 /* Posts to LPB /api/leads — do NOT reintroduce PHP handlers; static hosting cannot run PHP.
-   SignaTE white paper request forms -> studio.b2botix.ai/api/leads (via window.SignateForms.bind,
+   SignaTE white paper request forms -> studio.forgegrowth.agency/api/leads (via window.SignateForms.bind,
    assets/js/forms/form-validation.js). Each white paper page has one form; its hidden "resource"
    field holds the white paper's slug.
    TITLES generated from tools/content/resources.js's white-paper entries — regenerate by hand if
