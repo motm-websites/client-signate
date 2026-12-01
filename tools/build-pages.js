@@ -71,7 +71,7 @@ function layout({ title, description, body, scripts = [], jsonld = null, ogType 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">${ld}
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201">${ld}
 </head>
 <body>
 <!-- lpb-header:start -->
