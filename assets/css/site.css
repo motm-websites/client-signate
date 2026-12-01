@@ -1829,24 +1829,22 @@ a.icard:hover { box-shadow: var(--shadow-md); border-color: var(--brand-accent);
 /* number beside the title, so a row of steps stays short */
 .steps3--compact .step3 { display: grid; grid-template-columns: 40px 1fr; column-gap: 1rem; align-content: start; padding: 1.25rem; }
 .steps3--compact .step3::before { grid-row: span 2; margin: 0; }
-/* home how it works: compact steps beside the deployment image. The steps set the row height and the
-   image fills exactly that height (top and bottom edges line up with the first and last step card).
-   The image is near-square, so it is cropped from the top: the day-by-day timeline along its bottom
-   edge always stays in view. */
+/* home how it works: compact steps beside the deployment image, vertically centred against each other.
+   The image is never cropped. */
 .steps-timeline { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 0.5rem + 2vw, 2.5rem); align-items: stretch; margin-top: var(--space-head); }
 .steps-timeline .steps3 { grid-template-columns: 1fr; margin-top: 0; gap: 0.875rem; }
 .steps-timeline .steps3--compact .step3 { padding: 1.125rem 1.25rem; align-content: center; }
-.timeline-banner { position: relative; min-height: 320px; }
-.timeline-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 92%; }
+/* the image carries the timeline labels along its bottom edge, so it is shown whole at its own
+   aspect ratio rather than cropped to the height of the step list */
+.steps-timeline:has(.timeline-banner) { align-items: center; }
+.timeline-banner { position: relative; }
+.timeline-banner img { display: block; width: 100%; height: auto; }
 @media (max-width: 1024px) { .steps-timeline { grid-template-columns: 1.1fr 0.9fr; } }
-/* below 960px a side-by-side image column would be narrower than the image and lose the timeline's
-   edges, so the image stacks under the steps with a landscape crop that keeps the full timeline */
+/* below 960px the image stacks under the steps at full width */
 @media (max-width: 960px) {
   .steps-timeline { grid-template-columns: 1fr; gap: var(--grid-gap); }
-  .timeline-banner { min-height: 0; aspect-ratio: 16 / 10; }
-  .timeline-banner img { object-position: center bottom; }
+  .timeline-banner { max-width: 640px; margin-inline: auto; width: 100%; }
 }
-@media (max-width: 560px) { .timeline-banner { aspect-ratio: 4 / 3; } }
 
 /* tabs (platform walkthrough, resource filters) */
 .tabs { margin-top: var(--space-head); }
