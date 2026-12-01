@@ -2011,6 +2011,8 @@ a.icard:hover { box-shadow: var(--shadow-md); border-color: var(--brand-accent);
 .prose ul { list-style: disc; } .prose ol { list-style: decimal; }
 .prose strong { color: var(--text-primary); }
 .prose a { color: var(--brand-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* call-to-action button inside an article: keep the button look instead of the prose link style */
+.prose .article-cta a.btn { color: #fff; text-decoration: none; }
 .table-wrap { overflow-x: auto; }
 .prose table { width: 100%; border-collapse: collapse; font-size: var(--text-support); }
 .prose th, .prose td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }

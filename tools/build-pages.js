@@ -54,7 +54,23 @@ function isPortrait(file) {
 }
 
 /* ───────── layout ───────── */
-function layout({ title, description, body, scripts = [], jsonld = null, ogType = 'website' }) {
+// live site origin, for canonical, og:url and og:image on pages that pass `path` (and `image`)
+const SITE = 'https://signate.io';
+
+function seoTags({ title, description, path, image, imageAlt }) {
+  return [
+    path && `<link rel="canonical" href="${SITE}${path}">`,
+    path && `<meta property="og:url" content="${SITE}${path}">`,
+    image && `<meta property="og:image" content="${SITE}/assets/${image}">`,
+    image && `<meta property="og:image:alt" content="${esc(imageAlt)}">`,
+    path && `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`,
+    path && `<meta name="twitter:title" content="${esc(title)}">`,
+    path && `<meta name="twitter:description" content="${esc(description)}">`,
+    image && `<meta name="twitter:image" content="${SITE}/assets/${image}">`
+  ].filter(Boolean).map((l) => l + '\n').join('');
+}
+
+function layout({ title, description, body, scripts = [], jsonld = null, ogType = 'website', path = null, image = null, imageAlt = '' }) {
   const ld = jsonld ? `\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : '';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -66,12 +82,12 @@ function layout({ title, description, body, scripts = [], jsonld = null, ogType 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
-<meta name="theme-color" content="#dd5802">
+${seoTags({ title, description, path, image, imageAlt })}<meta name="theme-color" content="#dd5802">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23dd5802'/><rect x='8' y='10' width='16' height='3' rx='1.5' fill='white'/><rect x='8' y='15' width='11' height='3' rx='1.5' fill='white'/><rect x='8' y='20' width='14' height='3' rx='1.5' fill='white'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201">${ld}
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201-2">${ld}
 </head>
 <body>
 <!-- lpb-header:start -->
@@ -457,7 +473,7 @@ ${published.map(resCard).join('\n')}
       <p class="res-empty" hidden>No resources match this filter yet.</p>
     </div>
   </section>`;
-  return layout({ title: `Resources: ${names.join(', ')} | SignaTE`, description: `${list} on industrial motor reliability, Electrical Signature Analysis and predictive maintenance.`, body });
+  return layout({ title: `Resources: ${names.join(', ')} | SignaTE`, description: `${list} on industrial motor reliability, Electrical Signature Analysis and predictive maintenance.`, body, path: '/resources/' });
 }
 
 function resourceCategory(type) {
@@ -479,7 +495,7 @@ ${list.map(resCard).join('\n')}
       <p class="res-empty" hidden>No ${t.plural.toLowerCase()} for this industry yet. <a class="link-arrow" href="/resources/">See all resources</a></p>
     </div>
   </section>`;
-  return layout({ title: `${t.plural} | SignaTE Resources`, description: `${t.plural} from SignaTE: ${ledes[type]}`, body });
+  return layout({ title: `${t.plural} | SignaTE Resources`, description: `${t.plural} from SignaTE: ${ledes[type]}`, body, path: `/resources/${t.dir}/` });
 }
 
 // formType: 'whitepaper' or 'benchmark'. Posted by assets/js/forms/<formType>-form.js to api/<formType>-handler.php.
@@ -509,8 +525,9 @@ function resourceDetail(r) {
   const meta = r.type === 'blog' ? `${r.minutes} min read` : r.type === 'benchmark' ? 'In preparation' : r.pages;
   let main, aside;
   if (r.type === 'blog') {
-    main = `${withoutHidden(r.body)}
-          <div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
+    // approved articles carry their own structure, so the takeaways box is only added when an entry lists takeaways
+    main = withoutHidden(r.body) + (r.takeaways ? `
+          <div class="takeaways"><h2>Key takeaways</h2><ul>${r.takeaways.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></div>` : '');
     aside = `<div class="aside-card">
             <h3>See it on your own motors</h3>
             <p>Find out what your most critical motors are telling you, with no motor shutdown and no cost.</p>
@@ -564,12 +581,14 @@ ${related.map(resCard).join('\n')}
 ${finalCta('Know the Health of Your Critical Motors Before They Fail.', 'Book a Free Motor Health Check or see the platform in a live demo.',
     `<a href="${contactLink(HC_MSG)}" class="btn btn-primary btn-lg">Book a Free Motor Health Check</a>`,
     `<a href="${contactLink("I'd like to book a SignaTE demo.")}" class="btn btn-outline-white btn-lg">Book a Demo</a>`)}`;
-  const jsonld = r.type === 'blog'
-    ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: r.title, description: r.description, author: { '@type': 'Organization', name: 'Tata Elxsi' }, publisher: { '@type': 'Organization', name: 'Tata Elxsi' } }
-    : null;
+  const url = resUrl(r);
+  const post = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: r.title, description: r.description, image: `${SITE}/assets/${r.image}`, mainEntityOfPage: SITE + url, author: { '@type': 'Organization', name: 'Tata Elxsi' }, publisher: { '@type': 'Organization', name: 'Tata Elxsi' } };
+  const jsonld = r.type === 'blog' ? (r.faqs ? [post, faqLd(r.faqs)] : post) : null;
   const formType = { 'white-paper': 'whitepaper', benchmark: 'benchmark' }[r.type];
   const scripts = formType ? ['/assets/js/forms/form-validation.js', `/assets/js/forms/${formType}-form.js`] : [];
-  return layout({ title: `${r.title} | SignaTE`, description: r.description, body, scripts, jsonld, ogType: r.type === 'blog' ? 'article' : 'website' });
+  // seoTitle: the approved SEO title, used as-is for <title>; otherwise the page title plus the brand
+  return layout({ title: r.seoTitle || `${r.title} | SignaTE`, description: r.description, body, scripts, jsonld, ogType: r.type === 'blog' ? 'article' : 'website',
+    path: r.type === 'blog' ? url : null, image: r.type === 'blog' ? r.image : null, imageAlt: r.imageAlt });
 }
 
 /* ───────── stamping (same output as the deploy step's wrapBlock) ───────── */

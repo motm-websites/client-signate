@@ -40,7 +40,7 @@ module.exports = [
       ['Can alerts flow into our maintenance system?', 'Yes. SignaTE integrates with DCS, SCADA, PI System, SAP PM and Maximo via OPC-UA, Modbus TCP and REST/Webhooks, so alerts can create work orders.'],
       ['How quickly do we see results?', 'Motors appear on the dashboard within hours. The first full health report follows within 7 days, once each motor\'s baseline is built.']
     ],
-    related: ['esa-vs-vibration-monitoring', 'predictive-maintenance-without-shutdown', 'critical-motor-failure-risk']
+    related: ['motor-current-signature-analysis', 'predictive-maintenance-without-shutdown', 'critical-motor-failure-risk']
   },
   {
     slug: 'steel-metals',
@@ -83,7 +83,7 @@ module.exports = [
       ['Will installation interrupt production?', 'No. SignaTE connects at the motor control panel rather than on individual motors, so there is no motor shutdown and no hot work on the motor. Up to 5 motors are connected in under 2 hours on a live plant.'],
       ['Does it replace our vibration programme?', 'No, it complements it. ESA reads the electrical signature of a developing fault and extends coverage to motors where vibration sensors have limited access. Most plants keep their vibration programme alongside SignaTE.']
     ],
-    related: ['hidden-cost-unplanned-downtime-steel', 'hidden-cost-motor-downtime-steel', 'motor-failure-warning-signs']
+    related: ['prevent-critical-motor-failures-steel-plants', 'hidden-cost-motor-downtime-steel', 'traditional-motor-maintenance-methods']
   },
   {
     slug: 'power-energy',
@@ -132,7 +132,7 @@ module.exports = [
       ['Will data reach our plant historian?', 'Yes. SignaTE integrates with PI System, DCS and SCADA via OPC-UA, Modbus TCP and REST/Webhooks.'],
       ['Does it need a unit outage to install?', 'No. SignaTE connects at the motor control panel rather than on the equipment itself, so no unit outage or motor shutdown is required.']
     ],
-    related: ['motor-health-scores-maintenance-decisions', 'business-case-motor-intelligence', 'industrial-motor-reliability-benchmark']
+    related: ['traditional-motor-maintenance-methods', 'business-case-motor-intelligence', 'industrial-motor-reliability-benchmark']
   },
   {
     slug: 'chemicals',
@@ -174,7 +174,7 @@ module.exports = [
       ['Can it support our planned shutdown schedule?', 'Yes. Health scores and degradation trends show which motors need attention at the next planned stop and which can safely run on.'],
       ['How do we start?', 'Book a Free Motor Health Check. It covers up to 5 critical motors, with no motor shutdown and no cost, and you receive your first full motor health report within 7 days.']
     ],
-    related: ['predictive-vs-preventive-maintenance', 'predictive-maintenance-without-shutdown', 'motor-health-scores-maintenance-decisions']
+    related: ['traditional-motor-maintenance-methods', 'predictive-maintenance-without-shutdown', 'motor-current-signature-analysis']
   },
   {
     slug: 'cement-mining',
@@ -216,7 +216,7 @@ module.exports = [
       ['How many motors can we start with?', 'The Free Motor Health Check covers up to 5 critical motors. The 90-Day Pilot can cover a larger set.'],
       ['What does the maintenance team receive?', 'Mobile and email alerts with the fault type, severity trend and recommended maintenance window, plus a monthly executive PDF report.']
     ],
-    related: ['prioritize-critical-motors', 'motor-monitoring-implementation-guide', 'downtime-cost-benchmark']
+    related: ['traditional-motor-maintenance-methods', 'motor-monitoring-implementation-guide', 'downtime-cost-benchmark']
   },
   {
     slug: 'water-wastewater',
@@ -258,6 +258,6 @@ module.exports = [
       ['Can we see all stations in one place?', 'Yes. The fleet dashboard shows every monitored motor across all sites, filtered by health score, fault type, location and criticality.'],
       ['Does it work alongside our SCADA?', 'Yes. SignaTE integrates with SCADA via OPC-UA, Modbus TCP and REST/Webhooks.']
     ],
-    related: ['motor-failure-warning-signs', 'prioritize-critical-motors', 'electrical-signature-analysis-technical-guide']
+    related: ['traditional-motor-maintenance-methods', 'motor-current-signature-analysis', 'electrical-signature-analysis-technical-guide']
   }
 ];
