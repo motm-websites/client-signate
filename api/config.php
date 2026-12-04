@@ -21,7 +21,7 @@ $signateEnv = function ($name, $default) {
 
 $config = [
     // Who receives form submissions. Confirm with the client before go-live.
-    'mail_to'            => $signateEnv('SIGNATE_MAIL_TO', 'products@tataelxsi.co.in'),
+    'mail_to'            => $signateEnv('SIGNATE_MAIL_TO', 'signate@tataelxsi.co.in'),
 
     // Sender address. MUST be an address on a domain the hosting server is allowed to send for,
     // otherwise most mail servers reject or spam the message. Left empty on purpose: the

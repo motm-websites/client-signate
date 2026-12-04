@@ -14,21 +14,65 @@ if (!defined('SIGNATE_API')) { http_response_code(404); exit; }
 
 require_once __DIR__ . '/mail-helper.php';
 
-const SIGNATE_FALLBACK = 'Please email us directly at products@tataelxsi.co.in.';
+const SIGNATE_FALLBACK = 'Please email us directly at signate@tataelxsi.co.in.';
 
 /* ───────── responses and error handling ───────── */
 
+/**
+ * The site's scripts send JSON and ask for JSON. Anything else is a normal HTML form post
+ * (for example with JavaScript switched off), which gets a small HTML page instead.
+ */
+function signate_wants_json(): bool
+{
+    $type = strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? ''));
+    $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? ''));
+    return strpos($type, 'application/json') !== false || strpos($accept, 'application/json') !== false;
+}
+
+/** Path of the page the visitor came from on this site, or '/' (used for the "back" link). */
+function signate_referer_path(): string
+{
+    $referer = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+    $ownHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    if ($referer === '' || signate_url_host($referer) !== $ownHost) { return '/'; }
+    $path = (string) parse_url($referer, PHP_URL_PATH);
+    return preg_match('#^/[A-Za-z0-9/_.-]*$#', $path) ? $path : '/';
+}
+
 function signate_respond(int $status, array $payload, array $headers = []): void
 {
+    $json = signate_wants_json();
     if (!headers_sent()) {
         http_response_code($status);
-        header('Content-Type: application/json; charset=utf-8');
+        header($json ? 'Content-Type: application/json; charset=utf-8' : 'Content-Type: text/html; charset=utf-8');
         header('Cache-Control: no-store');
         header('X-Content-Type-Options: nosniff');
         foreach ($headers as $h) { header($h); }
     }
-    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    echo $json ? json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : signate_html_page($payload);
     exit;
+}
+
+/** Plain result page for HTML form posts. Every value is escaped. */
+function signate_html_page(array $payload): string
+{
+    $e = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
+    $ok = !empty($payload['ok']);
+    $title = $ok ? 'Thank you' : 'Your message was not sent';
+    $text = $ok ? ($payload['message'] ?? 'Thank you, your message has been sent.') : ($payload['error'] ?? 'Sorry, something went wrong. ' . SIGNATE_FALLBACK);
+    $list = '';
+    if (!$ok && !empty($payload['fields']) && count($payload['fields']) > 1) {
+        $list = '<ul>' . implode('', array_map(function ($m) use ($e) { return '<li>' . $e($m) . '</li>'; }, array_values($payload['fields']))) . '</ul>';
+    }
+    $hint = $ok ? '' : '<p>Use your browser&rsquo;s Back button to return to the form with your details still filled in.</p>';
+    $back = $e(signate_referer_path());
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<meta name="robots" content="noindex"><title>' . $e($title) . ' | SignaTE</title>'
+        . '<style>body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:#4a5568;background:#f5f7fa}'
+        . 'main{max-width:560px;margin:12vh auto;padding:2.5rem 2rem;background:#fff;border-top:3px solid #dd5802;border-radius:8px;box-shadow:0 4px 20px rgba(1,31,66,.08)}'
+        . 'h1{color:#011f42;font-size:1.5rem;margin:0 0 1rem}a.btn{display:inline-block;margin-top:1rem;padding:.7rem 1.4rem;background:#dd5802;color:#fff;border-radius:6px;text-decoration:none;font-weight:600}</style>'
+        . '</head><body><main><h1>' . $e($title) . '</h1><p>' . $e($text) . '</p>' . $list . $hint
+        . '<a class="btn" href="' . $back . '">' . ($ok ? 'Back to the website' : 'Back to the form') . '</a></main></body></html>';
 }
 
 /** Never show PHP warnings, paths or stack traces to visitors; log them for the site owner instead. */
@@ -264,6 +308,8 @@ function signate_handle_form(array $spec): void
     signate_require_post();
     signate_check_origin($config);
     $input = signate_read_input();
+    // HTML form posts don't send the page field (the script adds it), so take it from the Referer.
+    if (!isset($input['page'])) { $input['page'] = signate_referer_path(); }
 
     // Spam gets a normal-looking success so bots learn nothing, but nothing is sent.
     if (signate_looks_like_spam($input, $config)) {

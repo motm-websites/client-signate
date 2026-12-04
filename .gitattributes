@@ -20,3 +20,9 @@
 /Blogs[[:space:]]Content export-ignore
 /original-contact-form.js export-ignore
 /Hero-image.webp export-ignore
+
+# images no published page uses (kept for the hidden white paper and benchmark pages, or unused)
+/assets/hero-img.webp export-ignore
+/assets/signate-hardware.webp export-ignore
+/assets/platform-dashboard-overview.webp export-ignore
+/assets/tata-elxsi-engineering.webp export-ignore

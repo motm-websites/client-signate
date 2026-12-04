@@ -86,7 +86,7 @@
       a: '<p>SignaTE is a product of Tata Elxsi, an engineering and technology services company with deep capability in industrial product development, embedded systems and AI-driven platforms.</p>',
       l: [{ label: 'Explore the platform', href: '/platform/' }] },
     { k: ['demo', 'contact', 'talk', 'sales', 'call', 'meeting', 'speak', 'human', 'person'],
-      a: '<p>The SignaTE team can walk you through the dashboard, the health score system and fault detection in a live demo. You can also email <a href="mailto:products@tataelxsi.co.in">products@tataelxsi.co.in</a>.</p>',
+      a: '<p>The SignaTE team can walk you through the dashboard, the health score system and fault detection in a live demo. You can also email <a href="mailto:signate@tataelxsi.co.in">signate@tataelxsi.co.in</a>.</p>',
       l: [DEMO, HEALTH_CHECK] }
   ];
 

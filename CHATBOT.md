@@ -32,7 +32,7 @@ assets/js/chatbot.js  ── POST signate-chat.b2botix.ai/api/chat ──▶  Ca
 | 2 | OpenAI moderation on the question | Fixed "I can't help with that" reply |
 | 3 | The answer model returns strict JSON: `status`, `answer`, `sources`, `refer_to_team`. `sources` must be one of the site's real URLs (enum). | — |
 | 4 | Only `status: "answered"` shows model text. `off_topic`, `not_in_content` and `greeting` get **fixed, server-written replies** | Fixed reply |
-| 5 | Code checks on the answer: length; no URLs or HTML; no e-mail except products@tataelxsi.co.in; English only; no "not mentioned in the information" talk; **every number must appear on the website** | Fixed "I don't have approved information" reply |
+| 5 | Code checks on the answer: length; no URLs or HTML; no e-mail except signate@tataelxsi.co.in; English only; no "not mentioned in the information" talk; **every number must appear on the website** | Fixed "I don't have approved information" reply |
 | 6 | Fact check by a stronger model: every claim needs an exact quote from the website, and the code checks that each quote is really on the site (80% word-for-word minimum) | One rewrite with the problems listed; if it still fails, fixed reply |
 | 7 | "The SignaTE team can confirm the details for your site." is added by the server, never written by the model | — |
 | 8 | Rate limits: 20 questions per IP per 10 minutes, plus a daily cap | HTTP 429, so the browser uses keyword answers |

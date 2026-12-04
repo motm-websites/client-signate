@@ -509,7 +509,7 @@ function leadForm(r, heading, text, button, formType, success) {
   return `<div class="aside-card">
             <h3>${esc(heading)}</h3>
             <p>${esc(text)}</p>
-            <form data-form="${formType}" data-success="${esc(success)}">
+            <form data-form="${formType}" action="/api/${formType}-handler.php" method="post" data-success="${esc(success)}">
               <input type="hidden" name="resource" value="${esc(r.slug)}">
               <div class="hp-field" aria-hidden="true"><label for="${id}-website">Leave this field empty</label><input type="text" id="${id}-website" name="website" tabindex="-1" autocomplete="off"></div>
               <div class="form-group"><label for="${id}-name">Name</label><input type="text" id="${id}-name" name="name" autocomplete="name" required></div>

@@ -4,11 +4,14 @@ Static site for SignaTE (A Tata Elxsi Product) with a small PHP backend for the 
 
 ## Client package
 
-GitHub's **Download ZIP** leaves out everything marked `export-ignore` in `.gitattributes`: this file, `tools/`, `partials/`, `.lpb/`, `.vscode/`, `chat-server/`, `CHATBOT.md`, `README-PREVIEW.md`, `assets/js/chatbot.js` and the source Word files. Check what a ZIP will contain with:
+GitHub's **Download ZIP** leaves out everything marked `export-ignore` in `.gitattributes`: this file, `tools/`, `partials/`, `.lpb/`, `.vscode/`, `chat-server/`, `CHATBOT.md`, `README-PREVIEW.md`, `assets/js/chatbot.js`, the source Word files and the images no published page uses. Build the client ZIP from the last commit, and check what it contains, with:
 
 ```
+git archive --format=zip --prefix=signate-website/ -o dist/signate-website.zip HEAD
 git archive --format=tar HEAD | tar -t
 ```
+
+`dist/` is git-ignored.
 
 Never zip the working folder directly: it can contain git-ignored secrets such as `chat-server/.env` and `api/config.local.php`.
 
@@ -20,7 +23,7 @@ Never zip the working folder directly: it can contain git-ignored secrets such a
 - **Styles:** `assets/css/site.css`. Bump the `?v=` value on the stylesheet link (all pages and `tools/build-pages.js`) after changing it, so browsers fetch the new file.
 - **Scripts:** `assets/js/site.js` (menus, tabs, cookie banner, filters), `assets/js/roi.js` (calculators), `assets/js/forms/` (forms).
 - **Header menu script:** the root `.htaccess` allows it by SHA-256 hash in the Content Security Policy. If you edit the inline `<script>` in `partials/header.html`, recalculate the hash and update `.htaccess` and README.md.
-- **Forms:** each form type posts JSON to its own PHP handler in `api/` (`contact-handler.php`, `whitepaper-handler.php`, `benchmark-handler.php`), which emails the submission with PHP `mail()`. Keep the browser checks in `assets/js/forms/` in step with the server rules in the handlers.
+- **Forms:** each form names its PHP handler in `action` (`method="post"`): `api/contact-handler.php`, `whitepaper-handler.php` or `benchmark-handler.php`, which emails the submission with PHP `mail()` to `mail_to` (`signate@tataelxsi.co.in`). `assets/js/forms/` sends the form as JSON and shows the result in place; without JavaScript the browser posts it normally and the handler answers with an HTML page (`signate_wants_json()` in `api/form-helper.php` decides which). Keep the browser checks in `assets/js/forms/` in step with the server rules in the handlers.
 - **Cookie consent:** `assets/js/site.js` shows the banner and stores the choice. Add any analytics script as `<script type="text/plain" data-consent="analytics" ...>`, check with Tata Elxsi that the Cookie Policy PDF covers it, and bump `CONSENT_VERSION`.
 - **Policies:** the footer, forms and cookie banner link to the Tata Elxsi PDFs in `assets/pdfs/`. Replace a PDF by overwriting the file with the same name.
 - **Hidden resource types:** white papers and benchmark reports are hidden for now (`PUBLISHED_TYPES` in `tools/build-pages.js`). To publish them, add `'white-paper'` and/or `'benchmark'` to `PUBLISHED_TYPES`, run `node tools/build-pages.js`, and add the menu links back in `partials/header.html` and `partials/footer.html`.

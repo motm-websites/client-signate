@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 
 const KNOWLEDGE = JSON.parse(fs.readFileSync(path.join(__dirname, 'knowledge.json'), 'utf8'));
-const CONTACT_EMAIL = 'products@tataelxsi.co.in';
+const CONTACT_EMAIL = 'signate@tataelxsi.co.in';
 
 const LIMITS = { message: 500, historyTurns: 6, historyText: 800, answerChars: 1200 };
 
@@ -58,7 +58,7 @@ const FIXED = {
     links: []
   },
   unknown: {
-    reply: "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at products@tataelxsi.co.in.",
+    reply: "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tataelxsi.co.in.",
     links: []
   },
   unclearAgain: {

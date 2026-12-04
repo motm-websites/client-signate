@@ -1,11 +1,13 @@
 /* SignaTE forms: shared submit logic used by contact-form.js, whitepaper-form.js and benchmark-form.js.
+   The form's action attribute names its PHP handler. Without JavaScript the browser posts the form there
+   normally and the handler answers with an HTML page; with JavaScript this script sends JSON instead.
    SignateForms.bind(form, { endpoint, extra }) validates in the browser, posts JSON to the PHP handler,
    blocks double submits and shows the result in the form's .form-status element.
    The PHP handler validates everything again; the browser checks are only for convenience. */
 (function () {
   'use strict';
 
-  var FALLBACK = 'Please email us directly at products@tataelxsi.co.in.';
+  var FALLBACK = 'Please email us directly at signate@tataelxsi.co.in.';
   var TIMEOUT_MS = 30000;
 
   function show(form, text, kind) {
@@ -66,7 +68,7 @@
       var ctrl = 'AbortController' in window ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
       try {
-        var res = await fetch(options.endpoint, {
+        var res = await fetch(form.getAttribute('action') || options.endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(data),

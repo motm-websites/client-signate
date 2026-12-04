@@ -28,7 +28,7 @@ const good = ok('SignaTE connects at the motor control panel. Up to 5 motors are
 (async () => {
   // knowledge is built from the pages and includes core facts
   assert.ok(KNOWLEDGE.text.includes('ISO 20958:2013'));
-  assert.ok(KNOWLEDGE.text.includes('products@tataelxsi.co.in'));
+  assert.ok(KNOWLEDGE.text.includes('signate@tataelxsi.co.in'));
   assert.ok(KNOWLEDGE.urls.includes('/platform/#fault-detection'));
   assert.ok(!/<[a-z][^>]*>/i.test(KNOWLEDGE.text.replace(/<2 hrs/g, '')), 'no HTML left in knowledge');
 
@@ -176,7 +176,7 @@ const good = ok('SignaTE connects at the motor control panel. Up to 5 motors are
   r = await reply(fake({ answer: ok('SignaTE एक मोटर निगरानी प्लेटफ़ॉर्म है।', ['/platform/']) }).client, { message: 'q' });
   assert.strictEqual(r.reply, FIXED.englishOnly.reply);
   // the site's own address and numbers that appear on the site are fine
-  assert.strictEqual(_test.passesChecks('Email products@tataelxsi.co.in. Rated IP66, −10 to +60 °C, ISO 20958:2013.'), null);
+  assert.strictEqual(_test.passesChecks('Email signate@tataelxsi.co.in. Rated IP66, −10 to +60 °C, ISO 20958:2013.'), null);
 
   // the fact-check call can veto an answer
   const claim = (quote, supported = true) => ({ claim: 'c', quotes: [].concat(quote), supported });

@@ -19,11 +19,12 @@ const human = () => 5000; // took 5 s to fill in, like a person
 const unique = () => Math.random().toString(36).slice(2, 8);
 const logText = () => (fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8') : '');
 
-async function post(path, body, { origin = ORIGIN, raw = null, type = 'application/json' } = {}) {
-  const res = await fetch(BASE + path, { method: 'POST', headers: { 'Content-Type': type, Origin: origin }, body: raw !== null ? raw : JSON.stringify(body) });
+async function post(path, body, { origin = ORIGIN, raw = null, type = 'application/json', accept = 'application/json' } = {}) {
+  const res = await fetch(BASE + path, { method: 'POST', headers: { 'Content-Type': type, Accept: accept, Origin: origin }, body: raw !== null ? raw : JSON.stringify(body) });
+  const text = await res.text();
   let json = null;
-  try { json = await res.json(); } catch {}
-  return { status: res.status, json };
+  try { json = JSON.parse(text); } catch {}
+  return { status: res.status, json, text, type: res.headers.get('content-type') || '' };
 }
 
 const contact = (over = {}) => ({ name: 'Asha Rao', email: 'asha@example.com', phone: '+91 98765 43210', company: 'ACME Steel', message: 'Hello ' + unique(), enquiry_type: 'general', page: '/', website: '', form_elapsed: human(), ...over });
@@ -156,6 +157,16 @@ async function t(name, fn) {
   await t('form-encoded posts work too', async () => {
     const r = await post('/api/contact-handler.php', null, { type: 'application/x-www-form-urlencoded', raw: new URLSearchParams(contact()).toString() });
     assert.strictEqual(r.status, 200);
+  });
+  await t('plain HTML form post (no JavaScript) gets an HTML page', async () => {
+    const r = await post('/api/contact-handler.php', null, { type: 'application/x-www-form-urlencoded', accept: 'text/html', raw: new URLSearchParams((({ form_elapsed, page, ...rest }) => rest)(contact())).toString() });
+    assert.strictEqual(r.status, 200);
+    assert.ok(r.type.includes('text/html') && r.text.includes('Thank you'), 'expected the HTML thank-you page');
+  });
+  await t('plain HTML form post with an error gets an HTML error page', async () => {
+    const r = await post('/api/contact-handler.php', null, { type: 'application/x-www-form-urlencoded', accept: 'text/html', raw: new URLSearchParams(contact({ email: '<b>x' })).toString() });
+    assert.strictEqual(r.status, 422);
+    assert.ok(r.text.includes('valid email') && !r.text.includes('<b>x'), 'expected the HTML error page');
   });
 
   console.log(results.join('\n'));
