@@ -1,0 +1,22 @@
+# Left out of the client package (GitHub "Download ZIP" and git archive). They stay in the repository.
+# See DEVELOPMENT.md, "Client package".
+
+# development tools, page sources and editor settings
+/tools export-ignore
+/partials export-ignore
+/.lpb export-ignore
+/.vscode export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/DEVELOPMENT.md export-ignore
+/README-PREVIEW.md export-ignore
+
+# chat assistant: switched off for the client and runs on our own server
+/chat-server export-ignore
+/CHATBOT.md export-ignore
+/assets/js/chatbot.js export-ignore
+
+# source material and leftovers not used by the website
+/Blogs[[:space:]]Content export-ignore
+/original-contact-form.js export-ignore
+/Hero-image.webp export-ignore

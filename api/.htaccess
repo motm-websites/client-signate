@@ -3,7 +3,7 @@
 # that ignore .htaccess (nginx, LiteSpeed without .htaccess, PHP built-in server).
 Options -Indexes
 
-<FilesMatch "^(config|config\.local|form-helper|mail-helper|resources)\.php$">
+<FilesMatch "^(config|config\.local|config\.local\.example|form-helper|mail-helper|resources)\.php$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

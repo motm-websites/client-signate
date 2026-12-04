@@ -1,0 +1,51 @@
+# SignaTE website: settings for Apache and LiteSpeed hosting.
+# Every block is optional and wrapped so a missing module is skipped instead of causing an error.
+# nginx and IIS ignore this file: README.md lists the equivalent settings.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ── Files that must never be served ──
+# Hidden files and folders (.env, .git, ...) except .well-known (used by HTTPS certificate checks).
+<IfModule mod_alias.c>
+  RedirectMatch 404 "/\.(?!well-known/)"
+</IfModule>
+# Documentation, logs, backups and scripts that are not part of the website.
+<FilesMatch "(\.(md|log|bak|old|orig|sql|sh|ini|dist|swp)|~)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ── HTTPS ──
+# Once the SSL certificate works, uncomment these lines to send every visitor to HTTPS.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ── Security headers ──
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Clickjacking protection: only this site may show its pages in a frame.
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+
+  # Full Content Security Policy, in report-only mode: browsers report anything it would block in
+  # the developer console, but block nothing. After checking every page on the live site, change
+  # the header name to Content-Security-Policy and remove the shorter policy above.
+  # The sha256 value allows the header menu's inline script; if that script is ever edited,
+  # the value must be recalculated (README.md explains how).
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-1R90RR+psXE5HbcHHo9X2YWze5+PcB160eUZ4a2EDhk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+
+  # Enable only after HTTPS works on the domain and every subdomain you use:
+  # browsers then refuse plain HTTP for a year.
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

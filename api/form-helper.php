@@ -55,19 +55,43 @@ function signate_require_post(): void
     }
 }
 
-/** Rejects posts from other websites. The site's own host is always allowed. */
+/** host[:port] of a URL, lower-cased; '' if it has none. */
+function signate_url_host(string $url): string
+{
+    $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+    $port = parse_url($url, PHP_URL_PORT);
+    return ($host !== '' && $port) ? $host . ':' . $port : $host;
+}
+
+/**
+ * Cross-site request protection. The forms carry no login, so the risk is other websites using
+ * them to relay spam; a same-origin check is the standard defence for a static site posting JSON.
+ * Browsers send Origin on every cross-site POST. When it is missing, the Fetch Metadata header
+ * (Sec-Fetch-Site) and then the Referer are checked instead. The site's own host is always allowed.
+ */
 function signate_check_origin(array $config): void
 {
-    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if ($origin === '') { return; } // same-origin form posts from older browsers may omit it
-    $originHost = strtolower((string) parse_url($origin, PHP_URL_HOST));
-    $originPort = parse_url($origin, PHP_URL_PORT);
-    if ($originPort) { $originHost .= ':' . $originPort; }
     $ownHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
     $allowed = array_map(function ($o) { return rtrim(strtolower($o), '/'); }, $config['allowed_origins']);
-    if ($originHost !== $ownHost && !in_array(rtrim(strtolower($origin), '/'), $allowed, true)) {
+    $isAllowed = function (string $url) use ($ownHost, $allowed) {
+        return signate_url_host($url) === $ownHost || in_array(rtrim(strtolower($url), '/'), $allowed, true);
+    };
+    $deny = function () {
         signate_respond(403, ['ok' => false, 'error' => 'This form can only be submitted from the SignaTE website.']);
+    };
+
+    $origin = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+    if ($origin !== '') {
+        if (!$isAllowed($origin)) { $deny(); }
+        return;
     }
+    if (strtolower((string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')) === 'cross-site') { $deny(); }
+    $referer = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+    if ($referer !== '') {
+        $refererOrigin = (string) parse_url($referer, PHP_URL_SCHEME) . '://' . signate_url_host($referer);
+        if (!$isAllowed($refererOrigin)) { $deny(); }
+    }
+    // no Origin, Fetch Metadata or Referer: not a browser request from another site, so it is not a CSRF risk
 }
 
 /** Reads a JSON body (what the site sends) or a normal form post. */

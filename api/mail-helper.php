@@ -3,8 +3,8 @@
  * Email formatting and sending for the SignaTE forms.
  *
  * This is the only file that knows HOW mail is sent. The handlers call signate_send_mail()
- * and never mail() directly, so switching to SMTP or another method for the client's hosting
- * means changing this file only.
+ * and never mail() directly. Mail is sent with PHP's built-in mail(), so the hosting provider
+ * must support and configure it (see README.md).
  *
  * This file is not a web endpoint: it returns 404 if requested directly.
  */
@@ -78,7 +78,6 @@ function signate_send_mail(array $config, string $subject, string $body, string 
     if ($transport === 'mail') {
         return signate_send_with_php_mail($config, $to, $subject, $body, $replyToEmail, $replyToName);
     }
-    // Add further transports here (for example SMTP) when the client's hosting is confirmed.
     throw new SignateMailConfigError('unknown mail_transport: ' . $transport);
 }
 
@@ -86,7 +85,7 @@ function signate_send_with_php_mail(array $config, string $to, string $subject, 
 {
     $from = signate_header_safe((string) $config['mail_from']);
     if (!filter_var($from, FILTER_VALIDATE_EMAIL)) {
-        throw new SignateMailConfigError('mail_from is not set; configure it for the hosting domain (see DEPLOY.md)');
+        throw new SignateMailConfigError('mail_from is not set; configure it for the hosting domain (see README.md)');
     }
     if (!function_exists('mail')) {
         throw new SignateMailConfigError('PHP mail() is disabled on this server');

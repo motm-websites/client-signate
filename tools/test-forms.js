@@ -6,7 +6,7 @@
    2. In another terminal:
         node tools/test-forms.js http://localhost:8080 /tmp/signate-mail.log
    Passing proves the PHP validates, rejects and formats correctly. It does NOT prove email delivery:
-   that needs a real send on the client's hosting (see DEPLOY.md). */
+   that needs a real send on the client's hosting (see README.md). */
 const fs = require('fs');
 const assert = require('assert');
 

@@ -6,7 +6,8 @@
  *   1. the defaults below,
  *   2. environment variables (SIGNATE_MAIL_TO, SIGNATE_MAIL_FROM, ...),
  *   3. api/config.local.php, which returns an array of overrides. That file is git-ignored,
- *      so hosting-specific values never end up in the repository.
+ *      so hosting-specific values never end up in the repository. Start from
+ *      api/config.local.example.php; README.md explains each setting.
  *
  * This file is not a web endpoint: it returns 404 if requested directly.
  */
@@ -31,8 +32,8 @@ $config = [
     // Optional envelope sender (passed to mail() as -f). Some hosts require it to match mail_from.
     'mail_envelope_from' => $signateEnv('SIGNATE_MAIL_ENVELOPE_FROM', ''),
 
-    // 'mail' = PHP mail() (default). 'log' = write the email to mail_log_file instead of sending,
-    // for testing only. Add other transports in api/mail-helper.php (e.g. SMTP) once hosting is known.
+    // 'mail' = PHP mail() (default; the hosting provider must support and configure it).
+    // 'log' = write the email to mail_log_file instead of sending, for testing only.
     'mail_transport'     => $signateEnv('SIGNATE_MAIL_TRANSPORT', 'mail'),
     'mail_log_file'      => $signateEnv('SIGNATE_MAIL_LOG_FILE', rtrim(sys_get_temp_dir(), '/\\') . '/signate-mail.log'),
 

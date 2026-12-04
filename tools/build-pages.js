@@ -57,6 +57,12 @@ function isPortrait(file) {
 // live site origin, for canonical, og:url and og:image on pages that pass `path` (and `image`)
 const SITE = 'https://signate.io';
 
+/* The chat assistant is switched off for the client delivery: no page loads assets/js/chatbot.js,
+   so there is no launcher and no request to the chat API. To switch it back on: set this to true,
+   add the chatbot.js tag back to index.html and platform/index.html (before the footer block),
+   restore the endpoint in partials/head.html, and run node tools/build-pages.js. See CHATBOT.md. */
+const CHATBOT_ENABLED = false;
+
 function seoTags({ title, description, path, image, imageAlt }) {
   return [
     path && `<link rel="canonical" href="${SITE}${path}">`,
@@ -100,8 +106,7 @@ ${body}
 
 <script src="/assets/js/site.js" defer></script>
 ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
-<script src="/assets/js/chatbot.js" defer></script>
-<!-- lpb-footer:start -->
+${CHATBOT_ENABLED ? '<script src="/assets/js/chatbot.js" defer></script>\n' : ''}<!-- lpb-footer:start -->
 <!-- lpb-footer:end -->
 </body>
 </html>
