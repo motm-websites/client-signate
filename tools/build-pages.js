@@ -61,7 +61,7 @@ const SITE = 'https://signate.io';
    so there is no launcher and no request to the chat API. To switch it back on: set this to true,
    add the chatbot.js tag back to index.html and platform/index.html (before the footer block),
    restore the endpoint in partials/head.html, and run node tools/build-pages.js. See CHATBOT.md. */
-const CHATBOT_ENABLED = false;
+const CHATBOT_ENABLED = true;
 
 function seoTags({ title, description, path, image, imageAlt }) {
   return [
