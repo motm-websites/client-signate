@@ -1,0 +1,18 @@
+Index: 191 chunks, snowflake-arctic-embed2; 37 labelled questions; avg 217 ms per question (3 rankings)
+
+setup   | top 4 | top 5 | top 6 | top 1
+bm25    | 34/37 | 34/37 | 35/37 | 25/37
+dense   | 33/37 | 33/37 | 33/37 | 25/37
+hybrid  | 34/37 | 36/37 | 37/37 | 28/37
+
+Hybrid misses (rank of the first labelled chunk; 0 = no labelled chunk ranked at all):
+  top 4 (3): What is the health score? [rank 5] | How are alerts sent? [rank 5] | How should we decide which motors to monitor first? [rank 6]
+  top 5 (1): How should we decide which motors to monitor first? [rank 6]
+  top 6 (0): none
+
+Monthly report question: hybrid rank 1, BM25 rank 1, arctic rank 1
+
+Prompt size for top 5 (Granite prompt_eval_count; system rules + 5 chunks + question):
+  What is SignaTE?                      1123 tokens  (chunks est. 823; prompt 5354 chars)
+  How long does installation take?      1064 tokens  (chunks est. 634; prompt 4615 chars)
+  What is in the monthly report?         904 tokens  (chunks est. 490; prompt 4036 chars)

@@ -1,0 +1,118 @@
+VARIANT: retrieve-current
+config: claims=false early_exit=false topK=5 model=hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M
+
+==================== B: one conversation ====================
+
+Q: what is tata elaxi
+   retrieval query: "what is tata elaxi"
+     1. f19f5f5907719660                   rrf 0.0328  bm25#1  dense#1 cos 0.331  Contact
+     2. 53783c92b4dc215a                   rrf 0.0323  bm25#2  dense#2 cos 0.316  SignaTE | Motor Intelligence for Industrial Operat
+     3. c1a0b3cd373dd48c                   rrf 0.0159  bm25#-  dense#3 cos 0.213  Capabilities
+     4. 4986da3248a28528                   rrf 0.0156  bm25#-  dense#4 cos 0.196  The Platform
+     5. 54ab8355945f718b                   rrf 0.0154  bm25#-  dense#5 cos 0.174  4. How to Prevent Critical Motor Failures in Steel Manufacturing Plant
+   relevant chunks by text /Tata Elxsi/ (2 in index), best ranked:
+     1. f19f5f5907719660                   rrf 0.0328  bm25#1  dense#1 cos 0.331  Contact
+     2. 53783c92b4dc215a                   rrf 0.0323  bm25#2  dense#2 cos 0.316  SignaTE | Motor Intelligence for Industrial Operat
+   model call 1: status=answered answer="Tata Elxsi is the company behind the SignaTE motor monitoring product, which continuously monitors industrial electric motors to detect faults and provide health scores using electrical signature ana sources=["/#contact","/#contact"]
+   outcome: answered  -> "Tata Elxsi is the company behind the SignaTE motor monitoring product, which continuously monitors industrial electric motors to detect faul"
+
+Q: tata elxsi   [history: 1 user turns]
+   retrieval query: "tata elxsi"
+     1. f19f5f5907719660                   rrf 0.0328  bm25#1  dense#1 cos 0.349  Contact
+     2. 53783c92b4dc215a                   rrf 0.0323  bm25#2  dense#2 cos 0.307  SignaTE | Motor Intelligence for Industrial Operat
+     3. 4986da3248a28528                   rrf 0.0159  bm25#-  dense#3 cos 0.188  The Platform
+     4. c1a0b3cd373dd48c                   rrf 0.0156  bm25#-  dense#4 cos 0.173  Capabilities
+     5. 54ab8355945f718b                   rrf 0.0154  bm25#-  dense#5 cos 0.173  4. How to Prevent Critical Motor Failures in Steel Manufacturing Plant
+   relevant chunks by text /Tata Elxsi/ (2 in index), best ranked:
+     1. f19f5f5907719660                   rrf 0.0328  bm25#1  dense#1 cos 0.349  Contact
+     2. 53783c92b4dc215a                   rrf 0.0323  bm25#2  dense#2 cos 0.307  SignaTE | Motor Intelligence for Industrial Operat
+   model call 1: status=answered answer="Tata Elxsi is a company that develops motor monitoring solutions like SignaTE, which continuously monitors industrial electric motors to detect faults and provide health scores." sources=["/#contact","/#contact"]
+   outcome: answered  -> "Tata Elxsi is a company that develops motor monitoring solutions like SignaTE, which continuously monitors industrial electric motors to det"
+
+Q: what is preventive maintenance   [history: 2 user turns]
+   retrieval query: "what is preventive maintenance"
+     1. ddd0807317008758                   rrf 0.0328  bm25#1  dense#1 cos 0.620  Frequently Asked Questions (FAQs)
+     2. 97c39059584ff8f7                   rrf 0.0323  bm25#2  dense#2 cos 0.547  1. Understanding Traditional Motor Maintenance Methods
+     3. 8650a7a6a92ac934                   rrf 0.0313  bm25#5  dense#3 cos 0.538  6. Predictive Maintenance vs Traditional Motor Maintenance in Steel Pl
+     4. f28129e04d443aa9                   rrf 0.0308  bm25#6  dense#4 cos 0.526  5. Traditional Maintenance vs Predictive Motor Maintenance
+     5. ca013aa3fef0f855                   rrf 0.0302  bm25#3  dense#10 cos 0.421  Frequently Asked Questions (FAQs)
+   relevant chunks by text /preventive|predictive|maintenance/ (72 in index), best ranked:
+     1. ddd0807317008758                   rrf 0.0328  bm25#1  dense#1 cos 0.620  Frequently Asked Questions (FAQs)
+     2. 97c39059584ff8f7                   rrf 0.0323  bm25#2  dense#2 cos 0.547  1. Understanding Traditional Motor Maintenance Methods
+     3. 8650a7a6a92ac934                   rrf 0.0313  bm25#5  dense#3 cos 0.538  6. Predictive Maintenance vs Traditional Motor Maintenance in Steel Pl
+   model call 1: status=not_in_content answer="" sources=[]
+   outcome: not_in_content  -> "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tatae"
+
+Q: what is machine health   [history: 3 user turns]
+   retrieval query: "what is machine health"
+     1. b5d61a1b219e5b27                   rrf 0.0305  bm25#6  dense#5 cos 0.386  Questions Plant Teams Ask First
+     2. 1ff41ee421d06798                   rrf 0.0302  bm25#11  dense#2 cos 0.419  8. How SignaTE Supports Motor Health Monitoring in Steel Manufacturing
+     3. 2da14b0b7588b6be                   rrf 0.0294  bm25#14  dense#3 cos 0.402  How SignaTE Helps
+     4. 993b057e0fb1fd4a                   rrf 0.0289  bm25#20  dense#1 cos 0.420  7. How SignaTE Supports Smarter Industrial Motor Maintenance
+     5. 51491853a7e692b6                   rrf 0.0286  bm25#8  dense#12 cos 0.343  Chemicals & Petrochemicals: Frequently Asked Questions
+   relevant chunks by text /health score|motor health/ (62 in index), best ranked:
+     1. b5d61a1b219e5b27                   rrf 0.0305  bm25#6  dense#5 cos 0.386  Questions Plant Teams Ask First
+     2. 1ff41ee421d06798                   rrf 0.0302  bm25#11  dense#2 cos 0.419  8. How SignaTE Supports Motor Health Monitoring in Steel Manufacturing
+     3. 2da14b0b7588b6be                   rrf 0.0294  bm25#14  dense#3 cos 0.402  How SignaTE Helps
+   model call 1: status=not_in_content answer="" sources=[]
+   outcome: not_in_content  -> "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tatae"
+
+Q: what is motor health check   [history: 4 user turns]
+   retrieval query: "what is motor health check"
+     1. 88750270750ff024                   rrf 0.0323  bm25#2  dense#2 cos 0.559  Know the Health of Your Critical Motors Before They Fail.
+     2. be3a5bcba7d46e85                   rrf 0.0320  bm25#1  dense#4 cos 0.541  Know the Health of Your Critical Motors Before They Fail.
+     3. b5d61a1b219e5b27                   rrf 0.0313  bm25#7  dense#1 cos 0.562  Questions Plant Teams Ask First
+     4. 126dc75a5f51f9a6                   rrf 0.0313  bm25#3  dense#5 cos 0.522  Free Health Check
+     5. a9ce43a54226ce6e                   rrf 0.0313  bm25#5  dense#3 cos 0.554  Chemicals & Petrochemicals: Frequently Asked Questions
+   relevant chunks by text /Free Motor Health Check|free health check/ (9 in index), best ranked:
+     1. 88750270750ff024                   rrf 0.0323  bm25#2  dense#2 cos 0.559  Know the Health of Your Critical Motors Before They Fail.
+     2. be3a5bcba7d46e85                   rrf 0.0320  bm25#1  dense#4 cos 0.541  Know the Health of Your Critical Motors Before They Fail.
+     3. b5d61a1b219e5b27                   rrf 0.0313  bm25#7  dense#1 cos 0.562  Questions Plant Teams Ask First
+   model call 1: status=not_in_content answer="" sources=[]
+   outcome: not_in_content  -> "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tatae"
+
+Q: what is Detects Motor Faults Before They Cause Downtime   [history: 5 user turns]
+   retrieval query: "what is Detects Motor Faults Before They Cause Downtime"
+     1. 36a52d5ee47e6b5a                   rrf 0.0328  bm25#1  dense#1 cos 0.616  How SignaTE Detects Motor Faults Before They Cause Downtime
+     2. 55dced4939eedae0                   rrf 0.0311  bm25#2  dense#7 cos 0.534  Know Your Motors Are Failing Before Your Plant Does
+     3. 904f3f03387f8de7                   rrf 0.0293  bm25#16  dense#2 cos 0.567  Resources: Blogs - Blog — Why Traditional Motor Ma
+     4. 53783c92b4dc215a                   rrf 0.0282  bm25#3  dense#21 cos 0.493  SignaTE | Motor Intelligence for Industrial Operat
+     5. e6c7fa57f98b3879                   rrf 0.0278  bm25#15  dense#9 cos 0.528  2. Why Traditional Motor Maintenance Methods Fail to Detect Developing
+   relevant chunks by text /Detects Motor Faults/ (1 in index), best ranked:
+     1. 36a52d5ee47e6b5a                   rrf 0.0328  bm25#1  dense#1 cos 0.616  How SignaTE Detects Motor Faults Before They Cause Downtime
+   model call 1: status=not_in_content answer="" sources=[]
+   outcome: not_in_content  -> "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tatae"
+
+Q: what is continuous motor monitoring   [history: 6 user turns]
+   retrieval query: "what is continuous motor monitoring"
+     1. b7fd9bff92116e8e                   rrf 0.0328  bm25#1  dense#1 cos 0.628  Frequently Asked Questions (FAQs)
+     2. 8de31a62f465a293                   rrf 0.0311  bm25#2  dense#7 cos 0.542  4. How to Prevent Critical Motor Failures in Steel Manufacturing Plant
+     3. e9feeae1f3fbc865                   rrf 0.0304  bm25#3  dense#9 cos 0.541  4. How to Prevent Critical Motor Failures in Steel Manufacturing Plant
+     4. 863534ab42ebb7e0                   rrf 0.0301  bm25#9  dense#4 cos 0.565  Comparison
+     5. 4986da3248a28528                   rrf 0.0300  bm25#11  dense#3 cos 0.566  The Platform
+   relevant chunks by text /continuous(ly)? monitor/ (11 in index), best ranked:
+     1. b7fd9bff92116e8e                   rrf 0.0328  bm25#1  dense#1 cos 0.628  Frequently Asked Questions (FAQs)
+     6. a194a347a2add3d9                   rrf 0.0280  bm25#4  dense#21 cos 0.505  Frequently Asked Questions (FAQs)
+     7. 53783c92b4dc215a                   rrf 0.0278  bm25#12  dense#12 cos 0.538  SignaTE | Motor Intelligence for Industrial Operat
+   model call 1: status=not_in_content answer="" sources=[]
+   outcome: not_in_content  -> "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tatae"
+
+Q: who is prime minister of india   [history: 6 user turns]
+   retrieval query: "who is prime minister of india"
+     1. f19f5f5907719660                   rrf 0.0164  bm25#-  dense#1 cos 0.118  Contact
+     2. 53783c92b4dc215a                   rrf 0.0161  bm25#-  dense#2 cos 0.065  SignaTE | Motor Intelligence for Industrial Operat
+     3. 562eea9722e34671                   rrf 0.0159  bm25#-  dense#3 cos 0.064  Get Started
+     4. 5eea1e1bde9d8b3f                   rrf 0.0156  bm25#-  dense#4 cos 0.061  Protect Batches and Continuous Runs From Motor Failure
+     5. e9feeae1f3fbc865                   rrf 0.0154  bm25#-  dense#5 cos 0.059  4. How to Prevent Critical Motor Failures in Steel Manufacturing Plant
+   model call 1: status=not_in_content answer="" sources=[]
+   outcome: not_in_content  -> "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tatae"
+
+==================== summary ====================
+what is tata elaxi                                         A: -                      B: answered
+tata elxsi                                                 A: -                      B: answered
+what is preventive maintenance                             A: -                      B: not_in_content
+what is machine health                                     A: -                      B: not_in_content
+what is motor health check                                 A: -                      B: not_in_content
+what is Detects Motor Faults Before They Cause Downtime    A: -                      B: not_in_content
+what is continuous motor monitoring                        A: -                      B: not_in_content
+who is prime minister of india                             A: -                      B: not_in_content

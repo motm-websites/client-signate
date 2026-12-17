@@ -1,0 +1,76 @@
+{
+  "_readme": "Every sentence the chat server writes itself, and the widget's texts (welcome, privacyNote, errors; sent to it by GET /config). Plain text only (no HTML or markdown). {greet} = time-of-day greeting. Fixed replies list link keys from 'links'. Link hrefs must start with / or mailto:. The server checks this file at start and will not start if it is broken.",
+  "timeOfDay": {
+    "morning": "Good morning!",
+    "afternoon": "Good afternoon!",
+    "evening": "Good evening!",
+    "night": "Hello!",
+    "unknown": "Hello!"
+  },
+  "welcome": "Hi! I'm the SignaTE Motor Intelligence Assistant. I can help you understand motor health monitoring, explore industry solutions, and estimate the impact of unplanned downtime.",
+  "privacyNote": "Your questions are sent to the SignaTE assistant to answer them. Please don't include personal or confidential details.",
+  "pagePointer": "This page on the SignaTE site covers it:",
+  "intro": "{greet} How can I help you with SignaTE?",
+  "introBody": "I can help you with:\n- How SignaTE works\n- Fault detection\n- Installation\n- Integrations\n- Industry solutions\n- ROI and resources\n\nFor anything else, the SignaTE team can help you directly.",
+  "greeting": "{greet} How can I help you with SignaTE today?",
+  "howAreYou": "I'm doing well, thank you! How can I help you with SignaTE?",
+  "thanks": "You're welcome! Happy to help!",
+  "goodbye": "Goodbye! Have a great day!",
+  "unclear": {
+    "reply": "Sorry, I didn't quite catch that. Could you rephrase your question about SignaTE?",
+    "links": []
+  },
+  "unknown": {
+    "reply": "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tataelxsi.co.in.",
+    "links": [
+      "contact"
+    ]
+  },
+  "offTopic": {
+    "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+    "links": []
+  },
+  "englishOnly": {
+    "reply": "Sorry, I can only answer in English. Please ask your question in English, or contact the SignaTE team directly.",
+    "links": [
+      "email"
+    ]
+  },
+  "blocked": {
+    "reply": "I can't help with that. I can answer questions about SignaTE and its motor monitoring platform.",
+    "links": []
+  },
+  "handover": "The SignaTE team can confirm the details for your site.",
+  "roiIntro": "There is an ROI calculator built for each industry. Enter your own figures to estimate the yearly cost of motor downtime; every formula is shown.",
+  "resourcesIntro": "These are the blogs published on the SignaTE website:",
+  "busy": "The assistant is busy right now. Please try again in a moment, or contact the SignaTE team directly.",
+  "errors": {
+    "unavailable": "The assistant isn't available right now. The SignaTE team can help you directly.",
+    "busy": "The assistant is busy right now. Please try again in a moment, or contact the SignaTE team directly.",
+    "rateLimited": "You've sent a lot of questions in a short time. Please wait a few minutes, or contact the SignaTE team directly.",
+    "tooLong": "That message couldn't be sent. Please shorten it and try again.",
+    "timeout": "The assistant took too long to answer. Please try again, or contact the SignaTE team directly."
+  },
+  "links": {
+    "contact": {
+      "label": "Contact the SignaTE team",
+      "href": "/#contact"
+    },
+    "healthCheck": {
+      "label": "Book a Free Motor Health Check",
+      "href": "/?msg=I'd%20like%20to%20book%20a%20Free%20Motor%20Health%20Check.#contact"
+    },
+    "demo": {
+      "label": "Book a Demo",
+      "href": "/?msg=I'd%20like%20to%20book%20a%20SignaTE%20demo.#contact"
+    },
+    "email": {
+      "label": "Email signate@tataelxsi.co.in",
+      "href": "mailto:signate@tataelxsi.co.in"
+    },
+    "privacy": {
+      "label": "Privacy Policy",
+      "href": "/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf"
+    }
+  }
+}

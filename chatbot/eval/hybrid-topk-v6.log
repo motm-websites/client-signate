@@ -1,0 +1,9 @@
+top k | hits  | still missed   (configured top k = 5)
+4     | 34/37 | What is the health score? | How are alerts sent? | How should we decide which motors to monitor first?
+5     | 36/37 | How should we decide which motors to monitor first?
+6     | 37/37 | 
+
+top k | chunk tokens avg (max) | added vs top 4, avg (max)
+4     | 426 (838)              | +0 (+0)
+5     | 551 (963)              | +125 (+323)
+6     | 670 (1216)             | +244 (+725)

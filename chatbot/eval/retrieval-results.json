@@ -1,0 +1,168 @@
+{
+  "stats": {
+    "nomic-embed-text": {
+      "indexMs": 25891,
+      "avgQueryMs": 31,
+      "truncated": 0,
+      "maxTokens": 943
+    },
+    "qwen3-embedding:0.6b": {
+      "indexMs": 126831,
+      "avgQueryMs": 262,
+      "truncated": 0,
+      "maxTokens": 872
+    },
+    "snowflake-arctic-embed2": {
+      "indexMs": 129578,
+      "avgQueryMs": 88,
+      "truncated": 0,
+      "maxTokens": 1131
+    }
+  },
+  "report": {
+    "BM25": {
+      "top4": 33,
+      "top1": 23,
+      "avgRank": 3.2,
+      "misses": [
+        "What is SignaTE?",
+        "How long does installation take?",
+        "Who makes SignaTE?",
+        "How is the steel ROI calculator worked out?",
+        "What white papers do you have?",
+        "Will it work at a desert site where it gets to 70°C?"
+      ],
+      "watch": {
+        "Who makes SignaTE?": 8,
+        "What is SignaTE?": 31,
+        "How long does installation take?": 16,
+        "How is the steel ROI calculator worked out?": 5,
+        "What white papers do you have?": 10,
+        "Will it work at a desert site where it gets to 70°C?": 8
+      }
+    },
+    "nomic-embed-text": {
+      "top4": 33,
+      "top1": 24,
+      "avgRank": 5.2,
+      "misses": [
+        "How does SignaTE work?",
+        "How long does installation take?",
+        "Is SignaTE ISO certified?",
+        "What white papers do you have?",
+        "When will the benchmark reports be published?",
+        "What is in the monthly report?"
+      ],
+      "watch": {
+        "Who makes SignaTE?": 1,
+        "What is SignaTE?": 3,
+        "How long does installation take?": 9,
+        "How is the steel ROI calculator worked out?": 2,
+        "What white papers do you have?": 62,
+        "Will it work at a desert site where it gets to 70°C?": 4
+      }
+    },
+    "hybrid BM25 + nomic-embed-text": {
+      "top4": 33,
+      "top1": 24,
+      "avgRank": 2.6,
+      "misses": [
+        "What is SignaTE?",
+        "How does SignaTE work?",
+        "How long does installation take?",
+        "Is SignaTE ISO certified?",
+        "What white papers do you have?",
+        "What is in the monthly report?"
+      ],
+      "watch": {
+        "Who makes SignaTE?": 2,
+        "What is SignaTE?": 13,
+        "How long does installation take?": 6,
+        "How is the steel ROI calculator worked out?": 3,
+        "What white papers do you have?": 16,
+        "Will it work at a desert site where it gets to 70°C?": 4
+      }
+    },
+    "qwen3-embedding:0.6b": {
+      "top4": 34,
+      "top1": 22,
+      "avgRank": 3.9,
+      "misses": [
+        "What is SignaTE?",
+        "How does SignaTE work?",
+        "How long does installation take?",
+        "What white papers do you have?",
+        "What is in the monthly report?"
+      ],
+      "watch": {
+        "Who makes SignaTE?": 1,
+        "What is SignaTE?": 19,
+        "How long does installation take?": 13,
+        "How is the steel ROI calculator worked out?": 3,
+        "What white papers do you have?": 22,
+        "Will it work at a desert site where it gets to 70°C?": 2
+      }
+    },
+    "hybrid BM25 + qwen3-embedding:0.6b": {
+      "top4": 34,
+      "top1": 26,
+      "avgRank": 2.6,
+      "misses": [
+        "What is SignaTE?",
+        "How does SignaTE work?",
+        "How long does installation take?",
+        "What white papers do you have?",
+        "What is in the monthly report?"
+      ],
+      "watch": {
+        "Who makes SignaTE?": 1,
+        "What is SignaTE?": 25,
+        "How long does installation take?": 9,
+        "How is the steel ROI calculator worked out?": 4,
+        "What white papers do you have?": 10,
+        "Will it work at a desert site where it gets to 70°C?": 3
+      }
+    },
+    "snowflake-arctic-embed2": {
+      "top4": 33,
+      "top1": 23,
+      "avgRank": 2.9,
+      "misses": [
+        "How does SignaTE work?",
+        "How long does installation take?",
+        "What white papers do you have?",
+        "When will the benchmark reports be published?",
+        "What is in the monthly report?",
+        "Will it work at a desert site where it gets to 70°C?"
+      ],
+      "watch": {
+        "Who makes SignaTE?": 1,
+        "What is SignaTE?": 3,
+        "How long does installation take?": 8,
+        "How is the steel ROI calculator worked out?": 2,
+        "What white papers do you have?": 8,
+        "Will it work at a desert site where it gets to 70°C?": 7
+      }
+    },
+    "hybrid BM25 + snowflake-arctic-embed2": {
+      "top4": 34,
+      "top1": 25,
+      "avgRank": 2.3,
+      "misses": [
+        "What is SignaTE?",
+        "How long does installation take?",
+        "What white papers do you have?",
+        "What is in the monthly report?",
+        "Will it work at a desert site where it gets to 70°C?"
+      ],
+      "watch": {
+        "Who makes SignaTE?": 1,
+        "What is SignaTE?": 12,
+        "How long does installation take?": 6,
+        "How is the steel ROI calculator worked out?": 3,
+        "What white papers do you have?": 9,
+        "Will it work at a desert site where it gets to 70°C?": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,456 @@
+{
+ "browser": "Chrome/158.0.8127.108",
+ "at": "2026-12-12T18:49:26.003Z",
+ "results": [
+  {
+   "item": 11,
+   "name": "no innerHTML / outerHTML / insertAdjacentHTML / document.write / eval / new Function / on* or style attributes in widget.js",
+   "pass": true,
+   "detail": "none found"
+  },
+  {
+   "item": 1,
+   "name": "defaults: two script tags on the page, exactly one widget",
+   "pass": true,
+   "detail": "1 widget element(s)"
+  },
+  {
+   "item": 1,
+   "name": "defaults: \"Ask SignaTE\", \"SignaTE Assistant\", right, #c24e02, #011f42, closed",
+   "pass": true,
+   "detail": "{\"launcher\":\"Ask SignaTE\",\"title\":\"SignaTE Assistant\",\"pos\":\"right\",\"primary\":\"rgb(194, 78, 2)\",\"header\":\"rgb(1, 31, 66)\",\"open\":false}"
+  },
+  {
+   "item": 1,
+   "name": "defaults: no warnings",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 4,
+   "name": "strict CSP page: zero CSP violations (styles via adoptedStyleSheets, colours via CSSOM)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 1,
+   "name": "valid values: title, launcher, left, #1a4fa0, #222, open=true all applied",
+   "pass": true,
+   "detail": "{\"launcher\":\"Need help?\",\"title\":\"Motor help\",\"pos\":\"left\",\"primary\":\"rgb(26, 79, 160)\",\"header\":\"rgb(34, 34, 34)\",\"open\":true,\"left\":20,\"active\":\"page:BODY\"}"
+  },
+  {
+   "item": 8,
+   "name": "data-open / restored panel does not take focus on page load",
+   "pass": true,
+   "detail": "page:BODY"
+  },
+  {
+   "item": 1,
+   "name": "valid values: no warnings",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 1,
+   "name": "invalid values (title 61, launcher 31, position middle, primary #dd5802 = 3.84:1, header \"red\", site http://evil): all defaults",
+   "pass": true,
+   "detail": "{\"launcher\":\"Ask SignaTE\",\"title\":\"SignaTE Assistant\",\"pos\":\"right\",\"primary\":\"rgb(194, 78, 2)\",\"header\":\"rgb(1, 31, 66)\"}"
+  },
+  {
+   "item": 1,
+   "name": "invalid values: exactly one warning each (6)",
+   "pass": true,
+   "detail": "data-title is longer than 60 characters; default used | data-launcher is longer than 30 characters; default used | data-position must be left or right | data-primary gives white text a contrast of 3.84:1 (needs 4.5:1); default used | data-header must be #rgb or #rrggbb; default used | data-site must be an https origin; this page's origin used"
+  },
+  {
+   "item": 1,
+   "name": "missing data-api: no widget, one warning",
+   "pass": true,
+   "detail": "0 widget(s); [SignaTE chat] data-api is required"
+  },
+  {
+   "item": 1,
+   "name": "data-api=\"javascript:alert(1)\": no widget, one warning",
+   "pass": true,
+   "detail": "0 widget(s); [SignaTE chat] data-api must be https (or this site, or localhost), with no query or \"..\""
+  },
+  {
+   "item": 1,
+   "name": "data-api=\"http://evil.example/api\" (not https, not local): no widget, one warning",
+   "pass": true,
+   "detail": "0 widget(s); [SignaTE chat] data-api must be https (or this site, or localhost), with no query or \"..\""
+  },
+  {
+   "item": 1,
+   "name": "data-api=\"/chat-api/../x\": no widget, one warning",
+   "pass": true,
+   "detail": "0 widget(s); [SignaTE chat] data-api must be https (or this site, or localhost), with no query or \"..\""
+  },
+  {
+   "item": 2,
+   "name": "welcome text from /config (texts.json)",
+   "pass": true,
+   "detail": "Hi! I'm the SignaTE Motor Intelligence Assistant. I can help"
+  },
+  {
+   "item": 2,
+   "name": "chips = suggested.json labels, in order",
+   "pass": true,
+   "detail": "Explore Motor Monitoring / Calculate Downtime Risk / Explore Resources / Book a Free Motor Health Check"
+  },
+  {
+   "item": 2,
+   "name": "privacy note + Privacy Policy link shown",
+   "pass": true,
+   "detail": "{\"text\":\"Your questions are sent to the SignaTE assistant to answer them. Please don't include personal or confidential details. Privacy Policy\",\"href\":\"http://localhost:8090/assets/pdfs/Tata-Elxsi-Privacy-Policy.pdf\"}"
+  },
+  {
+   "item": 8,
+   "name": "launcher click (user) moves focus to the input",
+   "pass": true,
+   "detail": "input#sc-input"
+  },
+  {
+   "item": 2,
+   "name": "/config down: built-in welcome, no chips, one warning",
+   "pass": true,
+   "detail": "Ask a question about SignaTE.; 0 chips; [SignaTE chat] could not load http://localhost:8090/stub-api/noconfig/config; built-in texts used"
+  },
+  {
+   "item": 3,
+   "name": "chip \"Explore Motor Monitoring\": sends its label, shows the API reply + links exactly",
+   "pass": true,
+   "detail": "139 ms; links: The SignaTE Platform → /platform/"
+  },
+  {
+   "item": 3,
+   "name": "after a chip is used the chip row is disabled",
+   "pass": true,
+   "detail": "[true,true,true,true]"
+  },
+  {
+   "item": 3,
+   "name": "chip \"Calculate Downtime Risk\": sends its label, shows the API reply + links exactly",
+   "pass": true,
+   "detail": "43 ms; links: Oil & Gas ROI Calculator → /roi-calculator/oil-gas/, Steel & Metals ROI Calculator → /roi-calculator/steel-metals/, Power & Energy ROI Calculator → /roi-calculator/power-energy/, Chemicals & Petrochemicals ROI Calculator → /roi-calculator/chemicals/, Cement & Mining ROI Calculator → /roi-calculator/cement-mining/, Water & Wastewater ROI Calculator → /roi-calculator/water-wastewater/"
+  },
+  {
+   "item": 3,
+   "name": "chip \"Explore Resources\": sends its label, shows the API reply + links exactly",
+   "pass": true,
+   "detail": "142 ms; links: Why Traditional Motor Maintenance Methods Often Fail to Detect Developing Faults → /resources/blogs/traditional-motor-maintenance-methods/, How to Prevent Critical Motor Failures in Steel Manufacturing Plants → /resources/blogs/prevent-critical-motor-failures-steel-plants/, Motor Current Signature Analysis: A Smarter Way to Detect Electrical Motor Faults → /resources/blogs/motor-current-signature-analysis/"
+  },
+  {
+   "item": 3,
+   "name": "chip \"Book a Free Motor Health Check\": sends its label, shows the API reply + links exactly",
+   "pass": true,
+   "detail": "139 ms; links: SignaTE › Free Health Check → /#free-health-check"
+  },
+  {
+   "item": 3,
+   "name": "typed question: shows the API reply + links exactly",
+   "pass": true,
+   "detail": "7161 ms; \"Installation takes under 2 hours with no motor shutdown, allowing motors to continue runni…\"; links: Motor Monitoring for Steel & Metals Plants › Steel & Metals: Frequently Asked Questions, Thermal Power & Wind Energy Motor Monitoring › Power & Energy: Frequently Asked Questions"
+  },
+  {
+   "item": 3,
+   "name": "first request: introShown false, history empty, page + timeZone sent",
+   "pass": true,
+   "detail": "{\"message\":\"…\",\"history\":[],\"page\":\"/demo.html\",\"introShown\":false,\"timeZone\":\"Asia/Calcutta\"}"
+  },
+  {
+   "item": 3,
+   "name": "second request: introShown true; history = the visitor's first turn only",
+   "pass": true,
+   "detail": "[{\"role\":\"user\",\"text\":\"How long does installation take?\"}]"
+  },
+  {
+   "item": 12,
+   "name": "/chat request carries no Cookie header (page has a cookie)",
+   "pass": true,
+   "detail": "page cookie: demo_session=visitor-cookie-123; /chat headers: Accept, Accept-Encoding, Accept-Language, Cache-Control, Connection, Content-Length, Content-Type, Host, Origin, Pragma, Referer, Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site, User-Agent, sec-ch-ua, sec-ch-ua-mobile, sec-ch-ua-platform"
+  },
+  {
+   "item": 12,
+   "name": "network: only demo page/css + widget.js, /config, /chat; nothing third-party",
+   "pass": true,
+   "detail": "/demo.html, /demo.css, /chat-api/widget.js, /chat-api/config, /chat-api/chat"
+  },
+  {
+   "item": 12,
+   "name": "widget.js requested once even with two script tags; /config once",
+   "pass": true,
+   "detail": "widget.js ×1, /config ×1"
+  },
+  {
+   "item": 4,
+   "name": "no page script errors during the session",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 7,
+   "name": "navigate via an answer link: conversation and open panel restored on the next page",
+   "pass": true,
+   "detail": "/industries/steel-metals/: 5 messages"
+  },
+  {
+   "item": 8,
+   "name": "restored open panel does not steal focus",
+   "pass": true,
+   "detail": "page:BODY"
+  },
+  {
+   "item": 7,
+   "name": "sessionStorage holds display only (v, open, introShown, chipsUsed, messages)",
+   "pass": true,
+   "detail": "v, open, introShown, chipsUsed, messages"
+  },
+  {
+   "item": 12,
+   "name": "nothing in localStorage",
+   "pass": true,
+   "detail": "0 keys"
+  },
+  {
+   "item": 7,
+   "name": "a new tab starts empty (sessionStorage is per tab)",
+   "pass": true,
+   "detail": "1 message(s)"
+  },
+  {
+   "item": 7,
+   "name": "\"Clear conversation\": only the welcome + enabled chips left, storage emptied too",
+   "pass": true,
+   "detail": "1 shown, 1 stored"
+  },
+  {
+   "item": 7,
+   "name": "max 30 messages shown and stored (after 41)",
+   "pass": true,
+   "detail": "{\"shown\":30,\"stored\":30}"
+  },
+  {
+   "item": 3,
+   "name": "history sent = the visitor's own last 6 turns, role user only, no assistant text",
+   "pass": true,
+   "detail": "[\"question 14\",\"question 15\",\"question 16\",\"question 17\",\"question 18\",\"question 19\"]"
+  },
+  {
+   "item": 12,
+   "name": "stub API received no cookie and no credentials",
+   "pass": true,
+   "detail": "{\"cookie\":null,\"origin\":\"http://localhost:8090\"}"
+  },
+  {
+   "item": 4,
+   "name": "503: \"The assistant is busy right now. Please …\", contact link yes, Try again yes",
+   "pass": true,
+   "detail": "{\"text\":\"The assistant is busy right now. Please try again \",\"links\":1,\"retry\":true}"
+  },
+  {
+   "item": 4,
+   "name": "503: input usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 4,
+   "name": "429: \"You've sent a lot of questions in a shor…\", contact link yes, Try again no",
+   "pass": true,
+   "detail": "{\"text\":\"You've sent a lot of questions in a short time. Pl\",\"links\":1,\"retry\":false}"
+  },
+  {
+   "item": 4,
+   "name": "429: input usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 4,
+   "name": "413: \"That message couldn't be sent. Please sh…\", contact link no, Try again no",
+   "pass": true,
+   "detail": "{\"text\":\"That message couldn't be sent. Please shorten it a\",\"links\":0,\"retry\":false}"
+  },
+  {
+   "item": 4,
+   "name": "413: input usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 4,
+   "name": "500: \"The assistant isn't available right now.…\", contact link yes, Try again yes",
+   "pass": true,
+   "detail": "{\"text\":\"The assistant isn't available right now. The Signa\",\"links\":1,\"retry\":true}"
+  },
+  {
+   "item": 4,
+   "name": "500: input usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 4,
+   "name": "403: \"The assistant isn't available right now.…\", contact link yes, Try again yes, console warning for the admin",
+   "pass": true,
+   "detail": "{\"text\":\"The assistant isn't available right now. The Signa\",\"links\":1,\"retry\":true}"
+  },
+  {
+   "item": 4,
+   "name": "403: input usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 4,
+   "name": "down: \"The assistant isn't available right now.…\", contact link yes, Try again yes",
+   "pass": true,
+   "detail": "{\"text\":\"The assistant isn't available right now. The Signa\",\"links\":1,\"retry\":true}"
+  },
+  {
+   "item": 4,
+   "name": "down: input usable again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "item": 4,
+   "name": "\"Try again\" re-sends the same message and shows the answer (question not duplicated)",
+   "pass": true,
+   "detail": "Hi! I'm the SignaTE Motor Inte | First try fails | The assistant is busy right no | Recovered after a retry."
+  },
+  {
+   "item": 4,
+   "name": "input stops at 500 characters (20 KB message cannot be typed; the API itself returns 413, see api selftest)",
+   "pass": true,
+   "detail": "500 chars"
+  },
+  {
+   "item": 3,
+   "name": "while waiting: typing dots, Send and chips disabled, \"is typing\" announced once",
+   "pass": true,
+   "detail": "{\"send\":true,\"chips\":true,\"typing\":true,\"status\":\"SignaTE Assistant is typing\"}"
+  },
+  {
+   "item": 6,
+   "name": "HTML in the reply is shown as text: no <img>/<script>/<b> created, nothing ran",
+   "pass": true,
+   "detail": "{\"pwned\":null,\"imgs\":0,\"lis\":2}"
+  },
+  {
+   "item": 6,
+   "name": "\"- \" lines become a list (only formatting interpreted)",
+   "pass": true,
+   "detail": "2 list items"
+  },
+  {
+   "item": 6,
+   "name": "links: only /platform/, mailto: and /resources/ kept; javascript:, //evil, https://evil, data:, /\\evil dropped",
+   "pass": true,
+   "detail": "/platform/, mailto:signate@tataelxsi.co.in, /resources/"
+  },
+  {
+   "item": 6,
+   "name": "link label \"<b>html label</b>\" shown as text",
+   "pass": true,
+   "detail": "Good page | Email | <b>html label</b>"
+  },
+  {
+   "item": 6,
+   "name": "one console warning for the dropped links",
+   "pass": true,
+   "detail": "[SignaTE chat] 5 link(s) from the API were not / or mailto: and were not shown"
+  },
+  {
+   "item": 6,
+   "name": "data-site set: /links resolve to that site and open in a new tab with noopener",
+   "pass": true,
+   "detail": "{\"label\":\"Platform\",\"href\":\"https://www.signate.example/platform/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\"}"
+  },
+  {
+   "item": 8,
+   "name": "Enter on the launcher opens the panel, focus in the input, aria-expanded=true",
+   "pass": true,
+   "detail": "{\"open\":true,\"active\":\"input#sc-input\",\"expanded\":\"true\"}"
+  },
+  {
+   "item": 8,
+   "name": "typing + Enter sends; the reply arrives; focus stays in the input",
+   "pass": true,
+   "detail": "\"Hello! How can I help you with SignaTE?\nI can help you with:\""
+  },
+  {
+   "item": 8,
+   "name": "Shift+Tab walks back through the panel (log links, chips, close, clear)",
+   "pass": true,
+   "detail": "button → button → button → button"
+  },
+  {
+   "item": 8,
+   "name": "Esc closes the panel and returns focus to the launcher",
+   "pass": true,
+   "detail": "{\"open\":false,\"active\":\"launcher\"}"
+  },
+  {
+   "item": 8,
+   "name": "roles: dialog labelled by the title, log polite, input labelled, close button named, not modal on desktop",
+   "pass": true,
+   "detail": "{\"dialog\":\"dialog\",\"label\":\"sc-title\",\"log\":\"log\",\"live\":\"polite\",\"inputLabel\":\"Your question\",\"close\":\"Close assistant\",\"modal\":\"false\"}"
+  },
+  {
+   "item": 8,
+   "name": "every visible button at least 44 px (launcher, close, clear, chips)",
+   "pass": true,
+   "detail": "smallest 48 px"
+  },
+  {
+   "item": 4,
+   "name": "hostile page CSS does not reach the widget (system font, 15 px, no uppercase, 16 px input, 380 px panel, visible)",
+   "pass": true,
+   "detail": "{\"font\":\"system-ui, -apple-sy\",\"size\":\"15px\",\"tt\":\"none\",\"input\":\"16px\",\"panelW\":380,\"panelShown\":\"flex\",\"svg\":0,\"launcherOnTop\":true,\"hostBox\":\"fixed\"}"
+  },
+  {
+   "item": 4,
+   "name": "launcher stays clickable above the page's fixed footer (z-index max)",
+   "pass": true,
+   "detail": "element at launcher centre: signate-chat"
+  },
+  {
+   "item": 10,
+   "name": "no adoptedStyleSheets: falls back to /chat-api/widget.css, styled, no CSP violation",
+   "pass": true,
+   "detail": "{\"link\":true,\"bg\":\"rgb(194, 78, 2)\",\"csp\":[]}"
+  },
+  {
+   "item": 9,
+   "name": "360x640: panel fills the layout viewport (the hostile page itself is 380 px wide), launcher hidden, aria-modal=true, input inside the screen, 16 px input (no iOS zoom)",
+   "pass": true,
+   "detail": "{\"vw\":380,\"docW\":380,\"wide\":[],\"panel\":[0,0,380,640],\"launcher\":\"none\",\"modal\":\"true\",\"inputBottom\":581,\"fontSize\":\"16px\"}"
+  },
+  {
+   "item": 9,
+   "name": "Tab is kept inside the full-screen panel",
+   "pass": true,
+   "detail": "clear → close → button → button → button → button → input#sc-input → button → a → clear → close → button"
+  },
+  {
+   "item": 9,
+   "name": "following an answer link on a phone: next page shows the page, panel closed, conversation kept",
+   "pass": true,
+   "detail": "/industries/steel-metals/"
+  },
+  {
+   "item": 9,
+   "name": "390x844: panel fills the layout viewport, launcher hidden, aria-modal=true, input inside the screen, 16 px input (no iOS zoom)",
+   "pass": true,
+   "detail": "{\"vw\":390,\"docW\":390,\"wide\":[],\"panel\":[0,0,390,844],\"launcher\":\"none\",\"modal\":\"true\",\"inputBottom\":785,\"fontSize\":\"16px\"}"
+  },
+  {
+   "item": 5,
+   "name": "API that never answers: timeout message after 30 s, Try again, input usable",
+   "pass": true,
+   "detail": "30.1 s; \"The assistant took too long to answer. Please try \""
+  }
+ ]
+}

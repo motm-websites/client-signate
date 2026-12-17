@@ -1,0 +1,66 @@
+{
+  "site_root": "..",
+  "skip_dirs": [
+    "partials",
+    "chatbot",
+    "node_modules",
+    ".lpb",
+    "dist",
+    ".git"
+  ],
+  "client_folder": "content/client",
+  "output": "data/chunks.json",
+  "report": "data/chunks-report.md",
+  "chunk": {
+    "min_words": 40,
+    "target_words": 250,
+    "max_words": 350,
+    "client_overlap_words": 60
+  },
+  "priority": {
+    "definition": 1,
+    "listing": 1,
+    "faq": 1,
+    "product": 1,
+    "industry": 1,
+    "roi": 1,
+    "client-doc": 0.9,
+    "blog": 0.8
+  },
+  "definition": {
+    "sentences": [
+      "SignaTE continuously monitors industrial electric motors.",
+      "It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score.",
+      "A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body.",
+      "SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.",
+      "SignaTE is a product of Tata Elxsi.",
+      "Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI."
+    ]
+  },
+  "client": {
+    "citation": "title_contact",
+    "contact_url": "/#contact",
+    "skip_files": [
+      "README.md"
+    ]
+  },
+  "drop_sentences": [
+    "Try the example states."
+  ],
+  "retrieval": {
+    "top_k": 5
+  },
+  "chat": {
+    "mode": "pick_rephrase",
+    "trim_words": 80,
+    "num_predict": 512,
+    "num_ctx": 8192,
+    "claims": false,
+    "early_exit": false,
+    "synonyms": true,
+    "pointer": {
+      "min_cos": 0.3,
+      "coverage": 1
+    }
+  }
+}

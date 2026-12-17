@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Deliberately strict: no inline script or style anywhere, only this origin. The widget must work under it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>SignaTE widget demo (hostile page)</title>
+<link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+<header><h1>Widget demo: a hostile host page</h1></header>
+<main>
+  <p>This page has a strict Content-Security-Policy, a stylesheet that restyles every element it can reach, a fixed
+     footer, and the widget's script tag twice. Exactly one assistant must appear, look the same as on a clean page,
+     and work.</p>
+  <p><a href="/platform/">A normal page link</a> · <a href="/resources/">Another one</a> · <button type="button">A page button</button></p>
+  <form><label>A page input <input type="text" name="q"></label></form>
+  <section class="tall"><p>Long content so the page scrolls.</p></section>
+  <p>End of page.</p>
+</main>
+<footer>Fixed footer with a very high z-index</footer>
+<script src="/chat-api/widget.js" defer data-api="/chat-api"></script>
+<script src="/chat-api/widget.js" defer data-api="/chat-api"></script>
+</body>
+</html>

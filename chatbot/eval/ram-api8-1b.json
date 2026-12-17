@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-14T06:49:57.596Z",
+  "models": [
+    {
+      "name": "hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M",
+      "size": 1800656649,
+      "sizeVram": 0,
+      "context": 8192
+    },
+    {
+      "name": "snowflake-arctic-embed2:latest",
+      "size": 1244166879,
+      "sizeVram": 0,
+      "context": 8192
+    }
+  ],
+  "procs": [
+    {
+      "name": "llama-server",
+      "id": 14356,
+      "workingSet": 6824136704
+    },
+    {
+      "name": "llama-server",
+      "id": 30476,
+      "workingSet": 634245120
+    },
+    {
+      "name": "ollama",
+      "id": 23440,
+      "workingSet": 31162368
+    },
+    {
+      "name": "ollama app",
+      "id": 32572,
+      "workingSet": 48951296
+    }
+  ]
+}

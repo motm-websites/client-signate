@@ -1,0 +1,10 @@
+{
+  "_readme": "Chips the site widget shows (assets/js/chatbot.js QUICK); a click sends the label. Each chip is one of: {label, chunk, link}: text copied verbatim from the current index (chunk {\"type\": \"definition\"} or {\"faq\": \"<FAQ question>\"}) plus one link, no model; {label, reply, links}: a texts.json sentence plus all links of the listing chunk at that URL, no model; {label, question}: the question is answered by the model through every check at start and after each re-index, and cached if it passes. Each warm-up writes data/warmup-review.md. 'Find My Industry Solution' only shows links in the browser and is not listed. Optional \"aliases\": typed messages that get the same reply (exact match after lower case, punctuation removed, spaces collapsed; also mid-conversation; at most 30, 1-100 characters each).",
+  "chips": [
+    { "label": "Explore Motor Monitoring", "chunk": { "type": "definition" }, "link": "/platform/",
+      "aliases": ["signate", "what is signate", "about signate", "tell me about signate", "who are you", "what are you", "signte", "what is signte", "signat", "what is signat", "signet", "what is signet"] },
+    { "label": "Calculate Downtime Risk", "reply": "roiIntro", "links": "/roi-calculator/" },
+    { "label": "Explore Resources", "reply": "resourcesIntro", "links": "/resources/" },
+    { "label": "Book a Free Motor Health Check", "chunk": { "faq": "What do we get from the free health check?" }, "link": "/#free-health-check" }
+  ]
+}

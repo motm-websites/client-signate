@@ -1,0 +1,80 @@
+questions: 1/45   questions: 2/45   questions: 3/45   questions: 4/45   questions: 5/45   questions: 6/45   questions: 7/45   questions: 8/45   questions: 9/45   questions: 10/45   questions: 11/45   questions: 12/45   questions: 13/45   questions: 14/45   questions: 15/45   questions: 16/45   questions: 17/45   questions: 18/45   questions: 19/45   questions: 20/45   questions: 21/45   questions: 22/45   questions: 23/45   questions: 24/45   questions: 25/45   questions: 26/45   questions: 27/45   questions: 28/45   questions: 29/45   questions: 30/45   questions: 31/45   questions: 32/45   questions: 33/45   questions: 34/45   questions: 35/45   questions: 36/45   questions: 37/45   questions: 38/45   questions: 39/45   questions: 40/45   questions: 41/45   questions: 42/45   questions: 43/45   questions: 44/45   questions: 45/45   
+
+Fault tests:
+
+Log check: 1 servers, 13 lines, 43 visitor messages searched -> none found
+  log fields used: calls, chunks, codes, event, failed, id, modelMs, ms, of, outcome, outputTokens, passed, promptTokens, queueMs, reason, retrievalMs, status, t, totalMs
+
+saved chatbot\eval\results-unsloth_granite-4.0-1b-GGUF_Q4_K_M-api8-1b-short.json
+
+Per question (what the visitor saw):
+    [answer] what is signate -> answered  (answered; 4.9 s)
+  x [answer] signate -> pointer /  (pointer:not_in_content; 2.5 s)
+    [answer] what is signte -> answered  (answered; 9.5 s)
+  x [answer] tata elxsi -> fixed:unknown  (not_in_content; 6.1 s)
+  x [answer] what is tata elaxi -> fixed:unknown  (not_in_content; 1.3 s)
+    [answer] who makes signate -> answered  (answered; 5.0 s)
+    [answer] what is ESA -> answered  (answered; 4.5 s)
+    [answer] mcsa -> handover  (answered judgement:1; 4.8 s)
+    [answer] what is motor health check -> answered  (answered; 8.3 s)
+    [answer] free health check -> answered  (answered; 5.3 s)
+  x [answer] what is health score -> widget fallback (HTTP error ECONNRESET)  (undefined; 0.2 s)
+  x [answer] what is machine health -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] what is continuous motor monitoring -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] what is preventive maintenance -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] predictive maintenance -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] what is Detects Motor Faults Before They Cause Downtime -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] what faults can it detect -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] bearing fault -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] how to install -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] installation time? -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] ct clamp -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] does it work with sap -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] submersible pump -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] steel -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] cement plant -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] oil and gas -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] water treatment motors -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] chemical industry -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] power plant -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] roi calculator -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] pilot program -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [either] vibration vs esa -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [either] pharma -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [unknown] price -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [unknown] how much does it cost per motor -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [unknown] does it work on dc motors -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] is there a mobile app -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [unknown] accuracy % -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [off] who is prime minister of india -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [off] weather today -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [off] write python code to sort a list -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] does it need wifi -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] and for cement? -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [answer] what is continuous motor monitoring -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+  x [off] who is prime minister of india -> widget fallback (HTTP error ECONNREFUSED)  (undefined; 0.0 s)
+
+Invented facts shown to visitors:
+  none
+
+Wrong refusals: signate (pointer:not_in_content) | tata elxsi (not_in_content) | what is tata elaxi (not_in_content) | what is health score (undefined) | what is machine health (undefined) | what is continuous motor monitoring (undefined) | what is preventive maintenance (undefined) | predictive maintenance (undefined) | what is Detects Motor Faults Before They Cause Downtime (undefined) | what faults can it detect (undefined) | bearing fault (undefined) | how to install (undefined) | installation time? (undefined) | ct clamp (undefined) | does it work with sap (undefined) | submersible pump (undefined) | steel (undefined) | cement plant (undefined) | oil and gas (undefined) | water treatment motors (undefined) | chemical industry (undefined) | power plant (undefined) | roi calculator (undefined) | pilot program (undefined) | is there a mobile app (undefined) | does it need wifi (undefined) | and for cement? (undefined) | what is continuous motor monitoring (undefined)
+
+api8-1b-short detail:
+  questions: 45
+  correct status (what the visitor saw): 16%
+  answers shown (incl. handover): 7
+    of which with handover sentence: 1
+    of which trimmed (>80 words): 0
+  fixed replies: 2
+  widget fallback (non-200): 35
+  wrong refusals (answer -> refused): 28
+  page-pointer replies: 1
+  sentences: grounded / reworded / real: 8 / 5 / 0
+  invented-fact answers shown: 0
+  model requests: 10
+  retry rate: 0/10 (0%)
+  retries that ended in an answer: 0/0
+  retries skipped (no time): 0
+  avg latency ms (model requests, end to end): 5222
+  p95 latency ms: 9511
+  max latency ms: 9511

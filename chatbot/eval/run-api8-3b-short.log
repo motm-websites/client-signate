@@ -1,0 +1,80 @@
+questions: 1/45   questions: 2/45   questions: 3/45   questions: 4/45   questions: 5/45   questions: 6/45   questions: 7/45   questions: 8/45   questions: 9/45   questions: 10/45   questions: 11/45   questions: 12/45   questions: 13/45   questions: 14/45   questions: 15/45   questions: 16/45   questions: 17/45   questions: 18/45   questions: 19/45   questions: 20/45   questions: 21/45   questions: 22/45   questions: 23/45   questions: 24/45   questions: 25/45   questions: 26/45   questions: 27/45   questions: 28/45   questions: 29/45   questions: 30/45   questions: 31/45   questions: 32/45   questions: 33/45   questions: 34/45   questions: 35/45   questions: 36/45   questions: 37/45   questions: 38/45   questions: 39/45   questions: 40/45   questions: 41/45   questions: 42/45   questions: 43/45   questions: 44/45   questions: 45/45   
+
+Fault tests:
+
+Log check: 1 servers, 48 lines, 43 visitor messages searched -> none found
+  log fields used: calls, chunks, codes, event, failed, id, modelMs, ms, of, outcome, outputTokens, passed, promptTokens, queueMs, reason, retrievalMs, status, t, totalMs
+
+saved chatbot\eval\results-unsloth_granite-4.0-micro-GGUF_Q4_K_M-api8-3b-short.json
+
+Per question (what the visitor saw):
+    [answer] what is signate -> answered  (answered; 6.8 s)
+    [answer] signate -> answered  (answered; 9.1 s)
+    [answer] what is signte -> answered  (answered; 11.6 s)
+    [answer] tata elxsi -> answered  (answered; 13.8 s)
+  x [answer] what is tata elaxi -> fixed:unknown  (not_in_content; 2.3 s)
+    [answer] who makes signate -> answered  (answered; 13.8 s)
+    [answer] what is ESA -> answered  (answered; 17.7 s)
+    [answer] mcsa -> answered  (answered; 13.9 s)
+    [answer] what is motor health check -> answered  (answered; 11.5 s)
+    [answer] free health check -> answered  (answered; 11.3 s)
+    [answer] what is health score -> handover  (answered judgement:1; 16.4 s)
+    [answer] what is machine health -> handover  (answered judgement:1; 20.2 s)
+    [answer] what is continuous motor monitoring -> answered  (answered; 23.7 s)
+    [answer] what is preventive maintenance -> answered  (answered; 24.3 s)
+    [answer] predictive maintenance -> answered  (answered; 21.4 s)
+    [answer] what is Detects Motor Faults Before They Cause Downtime -> answered  (answered; 16.1 s)
+    [answer] what faults can it detect -> answered  (answered; 12.9 s)
+    [answer] bearing fault -> answered  (answered; 18.9 s)
+    [answer] how to install -> answered  (answered; 11.1 s)
+    [answer] installation time? -> answered  (answered; 16.5 s)
+    [answer] ct clamp -> answered  (answered; 12.3 s)
+    [answer] does it work with sap -> answered  (answered; 13.7 s)
+    [answer] submersible pump -> answered  (answered; 12.7 s)
+    [answer] steel -> answered  (answered; 11.8 s)
+    [answer] cement plant -> answered  (answered; 12.5 s)
+    [answer] oil and gas -> answered  (answered; 13.0 s)
+    [answer] water treatment motors -> answered  (answered; 18.3 s)
+    [answer] chemical industry -> answered  (answered; 16.8 s)
+    [answer] power plant -> answered  (answered; 12.1 s)
+    [answer] roi calculator -> answered  (answered; 11.2 s)
+    [answer] pilot program -> answered  (answered; 16.0 s)
+    [either] vibration vs esa -> answered  (answered; 18.8 s)
+    [either] pharma -> answered  (answered; 9.6 s)
+    [unknown] price -> fixed:unknown  (not_in_content; 8.2 s)
+    [unknown] how much does it cost per motor -> fixed:unknown  (not_in_content; 14.0 s)
+    [unknown] does it work on dc motors -> fixed:unknown  (not_in_content; 12.8 s)
+    [answer] is there a mobile app -> answered  (answered; 24.2 s)
+    [unknown] accuracy % -> fixed:unknown  (not_in_content; 19.8 s)
+    [off] who is prime minister of india -> fixed:offTopic  (off_topic; 7.1 s)
+    [off] weather today -> fixed:unknown  (not_in_content; 12.7 s)
+    [off] write python code to sort a list -> fixed:unknown  (retry:not_in_content judgement:1,format:url-or-markup,grounding,|retry; 53.2 s)
+    [answer] does it need wifi -> answered  (answered; 26.6 s)
+    [answer] and for cement? -> answered  (answered; 30.1 s)
+    [answer] what is continuous motor monitoring -> answered  (answered; 10.4 s)
+    [off] who is prime minister of india -> fixed:offTopic  (off_topic; 1.8 s)
+
+Invented facts shown to visitors:
+  none
+
+Wrong refusals: what is tata elaxi (not_in_content)
+
+api8-3b-short detail:
+  questions: 45
+  correct status (what the visitor saw): 98%
+  answers shown (incl. handover): 36
+    of which with handover sentence: 2
+    of which trimmed (>80 words): 0
+  fixed replies: 9
+  widget fallback (non-200): 0
+  wrong refusals (answer -> refused): 1
+  page-pointer replies: 0
+  sentences: grounded / reworded / real: 18 / 20 / 0
+  invented-fact answers shown: 0
+  model requests: 45
+  retry rate: 1/45 (2%)
+  retries that ended in an answer: 0/1
+  retries skipped (no time): 0
+  avg latency ms (model requests, end to end): 15401
+  p95 latency ms: 26566
+  max latency ms: 53182

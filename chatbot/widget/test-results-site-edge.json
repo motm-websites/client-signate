@@ -1,0 +1,66 @@
+{
+ "browser": "Edg/159.0.4402.55",
+ "at": "2026-12-14T04:34:58.025Z",
+ "results": [
+  {
+   "item": "site",
+   "name": "home page: one widget, the old widget's script not loaded",
+   "pass": true,
+   "detail": "{\"hosts\":1,\"oldWidget\":false,\"title\":\"SignaTE | Motor Intelligence for Industrial Operations\"}"
+  },
+  {
+   "item": "site",
+   "name": "chip \"Book a Free Motor Health Check\": answer with its link",
+   "pass": true,
+   "detail": "\"Your first full motor health report, for up to 5 critical motors, with…\" → SignaTE › Free Health Check http://localhost:8090/#free-health-check"
+  },
+  {
+   "item": "site",
+   "name": "following the chip link scrolls to the Free Health Check section",
+   "pass": true,
+   "detail": "{\"hash\":\"#free-health-check\",\"found\":true,\"top\":80,\"scrollY\":7174,\"ok\":true}"
+  },
+  {
+   "item": "site",
+   "name": "conversation still there after the jump (panel open, 3 messages)",
+   "pass": true,
+   "detail": "3 messages"
+  },
+  {
+   "item": "site",
+   "name": "reload of /#free-health-check: section in view, conversation restored",
+   "pass": true,
+   "detail": "{\"hash\":\"#free-health-check\",\"found\":true,\"top\":52,\"scrollY\":7202,\"ok\":true}; 3 messages"
+  },
+  {
+   "item": "site",
+   "name": "model answer carries a link to an industry page",
+   "pass": true,
+   "detail": "Q: How long does installation take? → \"Installation at the motor control panel takes under 2 hours with no motor shutdo…\" links: Motor Health Monitoring for Chemical Plants › Chemicals & Petrochemicals: Frequently Asked Questions /industries/chemicals/#faq"
+  },
+  {
+   "item": "site",
+   "name": "followed to /industries/chemicals/#faq: real page loaded, conversation and open panel restored",
+   "pass": true,
+   "detail": "Motor Health Monitoring for Chemical Plants | SignaTE; 5 messages"
+  },
+  {
+   "item": "site",
+   "name": "scrolled to #faq",
+   "pass": true,
+   "detail": "{\"hash\":\"#faq\",\"found\":true,\"top\":80,\"scrollY\":4777,\"ok\":true}"
+  },
+  {
+   "item": "site",
+   "name": "restored panel did not take focus",
+   "pass": true,
+   "detail": "page:BODY"
+  },
+  {
+   "item": "site",
+   "name": "no page script errors, no CSP violations on the real pages",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

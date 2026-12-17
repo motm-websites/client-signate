@@ -1,0 +1,20 @@
+{
+  "_readme": "Visitor words -> the words the website uses, applied to the question before retrieval and before the model sees it (only when chat.synonyms is true in indexer.json, or CHAT_SYNONYMS=1). Whole words or phrases, case ignored; longer entries are applied first. Keep it small: only map a word to one the site uses with the SAME meaning. Never map to a different fact (for example price -> cost would answer price questions with downtime costs). Letters, digits, spaces and hyphens only.",
+  "map": {
+    "machine health": "motor health",
+    "machine": "motor",
+    "machines": "motors",
+    "equipment health": "motor health",
+    "asset health": "motor health",
+    "condition monitoring": "motor monitoring",
+    "signte": "SignaTE",
+    "signat": "SignaTE",
+    "signet": "SignaTE",
+    "elaxi": "Elxsi",
+    "elxi": "Elxsi",
+    "elexsi": "Elxsi",
+    "wifi": "IT network",
+    "wi-fi": "IT network",
+    "internet": "IT network"
+  }
+}

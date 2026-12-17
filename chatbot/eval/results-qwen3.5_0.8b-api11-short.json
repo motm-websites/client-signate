@@ -1,0 +1,1623 @@
+{
+  "model": "qwen3.5:0.8b",
+  "summary": {
+    "questions": 45,
+    "correct status (what the visitor saw)": "91%",
+    "answers shown (incl. handover)": 33,
+    "  of which with handover sentence": 0,
+    "  of which trimmed (>80 words)": 0,
+    "fixed replies": 12,
+    "widget fallback (non-200)": 0,
+    "wrong refusals (answer -> refused)": 3,
+    "page-pointer replies": 0,
+    "sentences: grounded / reworded / real": "69 / 1 / 0",
+    "invented-fact answers shown": 0,
+    "model requests": 42,
+    "retry rate": "30/42 (71%)",
+    "retries that ended in an answer": "0/30",
+    "retries skipped (no time)": 0,
+    "avg latency ms (model requests, end to end)": 7252,
+    "p95 latency ms": 10775,
+    "max latency ms": 11219
+  },
+  "rows": [
+    {
+      "expect": "answer",
+      "message": "what is signate",
+      "http": 200,
+      "ms": 49,
+      "id": "7af7deaf",
+      "reply": "SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score. A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body. SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime. SignaTE is a product of Tata Elxsi. Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+      "links": [
+        {
+          "label": "The SignaTE Platform",
+          "href": "/platform/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score. A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body. SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime. SignaTE is a product of Tata Elxsi. Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+      "sentences": [
+        {
+          "text": "SignaTE continuously monitors industrial electric motors.",
+          "how": "grounded"
+        },
+        {
+          "text": "It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score.",
+          "how": "grounded"
+        },
+        {
+          "text": "A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE is a product of Tata Elxsi.",
+          "how": "grounded"
+        },
+        {
+          "text": "Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "alias:chunk",
+      "codes": [],
+      "calls": 0
+    },
+    {
+      "expect": "answer",
+      "message": "signate",
+      "http": 200,
+      "ms": 3,
+      "id": "b32770d5",
+      "reply": "SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score. A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body. SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime. SignaTE is a product of Tata Elxsi. Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+      "links": [
+        {
+          "label": "The SignaTE Platform",
+          "href": "/platform/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score. A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body. SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime. SignaTE is a product of Tata Elxsi. Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+      "sentences": [
+        {
+          "text": "SignaTE continuously monitors industrial electric motors.",
+          "how": "grounded"
+        },
+        {
+          "text": "It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score.",
+          "how": "grounded"
+        },
+        {
+          "text": "A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE is a product of Tata Elxsi.",
+          "how": "grounded"
+        },
+        {
+          "text": "Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "alias:chunk",
+      "codes": [],
+      "calls": 0
+    },
+    {
+      "expect": "answer",
+      "message": "what is signte",
+      "http": 200,
+      "ms": 2,
+      "id": "534e9e33",
+      "reply": "SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score. A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body. SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime. SignaTE is a product of Tata Elxsi. Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+      "links": [
+        {
+          "label": "The SignaTE Platform",
+          "href": "/platform/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE continuously monitors industrial electric motors. It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score. A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body. SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime. SignaTE is a product of Tata Elxsi. Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+      "sentences": [
+        {
+          "text": "SignaTE continuously monitors industrial electric motors.",
+          "how": "grounded"
+        },
+        {
+          "text": "It detects rotor faults, bearing degradation and winding failures from the motor's electrical signature, and gives every motor a 0 to 100 health score.",
+          "how": "grounded"
+        },
+        {
+          "text": "A CT clamp at the motor control panel monitors each motor, with nothing mounted on the motor body.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE is a product of Tata Elxsi.",
+          "how": "grounded"
+        },
+        {
+          "text": "Continuous motor monitoring using Electrical Signature Analysis (ESA/MCSA), edge computing and AI.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "alias:chunk",
+      "codes": [],
+      "calls": 0
+    },
+    {
+      "expect": "answer",
+      "message": "tata elxsi",
+      "http": 200,
+      "ms": 8115,
+      "id": "c1e10757",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": false,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 8020,
+      "queueMs": 0,
+      "promptTokens": 1130,
+      "outputTokens": 11
+    },
+    {
+      "expect": "answer",
+      "message": "what is tata elaxi",
+      "http": 200,
+      "ms": 7363,
+      "id": "d70e4709",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": false,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 7288,
+      "queueMs": 0,
+      "promptTokens": 1131,
+      "outputTokens": 11
+    },
+    {
+      "expect": "answer",
+      "message": "who makes signate",
+      "http": 200,
+      "ms": 6396,
+      "id": "601e4082",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": false,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 6322,
+      "queueMs": 0,
+      "promptTokens": 985,
+      "outputTokens": 11
+    },
+    {
+      "expect": "answer",
+      "message": "what is ESA",
+      "http": 200,
+      "ms": 9396,
+      "id": "643a4f1a",
+      "reply": "Electrical Signature Analysis (ESA) is a diagnostic technique that evaluates electrical signals associated with motor operation.",
+      "links": [
+        {
+          "label": "How to Prevent Critical Motor Failures in Steel Manufacturing Plants",
+          "href": "/resources/blogs/prevent-critical-motor-failures-steel-plants/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Electrical Signature Analysis (ESA) is a diagnostic technique that evaluates electrical signals associated with motor operation.",
+      "sentences": [
+        {
+          "text": "Electrical Signature Analysis (ESA) is a diagnostic technique that evaluates electrical signals associated with motor operation.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrased"
+      ],
+      "calls": 2,
+      "modelMs": 9326,
+      "queueMs": 0,
+      "promptTokens": 1218,
+      "outputTokens": 41
+    },
+    {
+      "expect": "answer",
+      "message": "mcsa",
+      "http": 200,
+      "ms": 8372,
+      "id": "4c790799",
+      "reply": "MCSA provides additional information about motor electrical behaviour, helping maintenance teams investigate potential abnormalities, prioritize inspections and make more informed maintenance decisions. Motor Current Signature Analysis (MCSA) is a diagnostic technique used to assess the condition of electric motors by analysing their electrical current signals.",
+      "links": [
+        {
+          "label": "Motor Current Signature Analysis",
+          "href": "/resources/blogs/motor-current-signature-analysis/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "MCSA provides additional information about motor electrical behaviour, helping maintenance teams investigate potential abnormalities, prioritize inspections and make more informed maintenance decisions. Motor Current Signature Analysis (MCSA) is a diagnostic technique used to assess the condition of electric motors by analysing their electrical current signals.",
+      "sentences": [
+        {
+          "text": "MCSA provides additional information about motor electrical behaviour, helping maintenance teams investigate potential abnormalities, prioritize inspections and make more informed maintenance decisions.",
+          "how": "grounded"
+        },
+        {
+          "text": "Motor Current Signature Analysis (MCSA) is a diagnostic technique used to assess the condition of electric motors by analysing their electrical current signals.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8303,
+      "queueMs": 0,
+      "promptTokens": 1009,
+      "outputTokens": 51
+    },
+    {
+      "expect": "answer",
+      "message": "what is motor health check",
+      "http": 200,
+      "ms": 8419,
+      "id": "04f41914",
+      "reply": "Your first full motor health report, for up to 5 critical motors, within 7 days. It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment. See what your most critical motors are telling you, at no cost.",
+      "links": [
+        {
+          "label": "SignaTE › Questions Plant Teams Ask First",
+          "href": "/#faq"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Your first full motor health report, for up to 5 critical motors, within 7 days. It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment. See what your most critical motors are telling you, at no cost.",
+      "sentences": [
+        {
+          "text": "Your first full motor health report, for up to 5 critical motors, within 7 days.",
+          "how": "grounded"
+        },
+        {
+          "text": "It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment.",
+          "how": "grounded"
+        },
+        {
+          "text": "See what your most critical motors are telling you, at no cost.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8345,
+      "queueMs": 0,
+      "promptTokens": 866,
+      "outputTokens": 65
+    },
+    {
+      "expect": "answer",
+      "message": "free health check",
+      "http": 200,
+      "ms": 7323,
+      "id": "e8900da4",
+      "reply": "See what your most critical motors are telling you, at no cost. SignaTE connects at the motor control panel, so no sensors are installed on the motors themselves. Up to 5 critical motors monitored Under 2 hours to connect at the panel, with no motor shutdown and no hot work on the motor",
+      "links": [
+        {
+          "label": "SignaTE › Free Health Check",
+          "href": "/#free-health-check"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "See what your most critical motors are telling you, at no cost. SignaTE connects at the motor control panel, so no sensors are installed on the motors themselves. Up to 5 critical motors monitored Under 2 hours to connect at the panel, with no motor shutdown and no hot work on the motor",
+      "sentences": [
+        {
+          "text": "See what your most critical motors are telling you, at no cost.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE connects at the motor control panel, so no sensors are installed on the motors themselves.",
+          "how": "grounded"
+        },
+        {
+          "text": "Up to 5 critical motors monitored Under 2 hours to connect at the panel, with no motor shutdown and no hot work on the motor",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 7221,
+      "queueMs": 0,
+      "promptTokens": 866,
+      "outputTokens": 55
+    },
+    {
+      "expect": "answer",
+      "message": "what is health score",
+      "http": 200,
+      "ms": 8414,
+      "id": "fec5c36b",
+      "reply": "A degradation curve reflecting severity, rate of decline and criticality, not a binary alarm.",
+      "links": [
+        {
+          "label": "The SignaTE Platform › Fault Detection",
+          "href": "/platform/#fault-detection"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "A degradation curve reflecting severity, rate of decline and criticality, not a binary alarm.",
+      "sentences": [
+        {
+          "text": "A degradation curve reflecting severity, rate of decline and criticality, not a binary alarm.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8348,
+      "queueMs": 0,
+      "promptTokens": 987,
+      "outputTokens": 55
+    },
+    {
+      "expect": "answer",
+      "message": "what is machine health",
+      "http": 200,
+      "ms": 7375,
+      "id": "c3534ad2",
+      "reply": "Your first full motor health report, for up to 5 critical motors, within 7 days. It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment.",
+      "links": [
+        {
+          "label": "SignaTE › Questions Plant Teams Ask First",
+          "href": "/#faq"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Your first full motor health report, for up to 5 critical motors, within 7 days. It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment.",
+      "sentences": [
+        {
+          "text": "Your first full motor health report, for up to 5 critical motors, within 7 days.",
+          "how": "grounded"
+        },
+        {
+          "text": "It covers health scores, any faults detected, degradation trajectories and recommended maintenance windows, at no cost and with no commitment.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:judgement"
+      ],
+      "calls": 2,
+      "modelMs": 7309,
+      "queueMs": 0,
+      "promptTokens": 848,
+      "outputTokens": 44
+    },
+    {
+      "expect": "answer",
+      "message": "what is continuous motor monitoring",
+      "http": 200,
+      "ms": 3883,
+      "id": "0715cb5e",
+      "reply": "Continuous monitoring can provide greater visibility into changes occurring between periodic inspections. Steel manufacturing operations often involve continuous production cycles.",
+      "links": [
+        {
+          "label": "Motor Maintenance Methods",
+          "href": "/resources/blogs/traditional-motor-maintenance-methods/"
+        },
+        {
+          "label": "How to Prevent Critical Motor Failures in Steel Manufacturing Plants",
+          "href": "/resources/blogs/prevent-critical-motor-failures-steel-plants/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Continuous monitoring can provide greater visibility into changes occurring between periodic inspections. Steel manufacturing operations often involve continuous production cycles.",
+      "sentences": [
+        {
+          "text": "Continuous monitoring can provide greater visibility into changes occurring between periodic inspections.",
+          "how": "grounded"
+        },
+        {
+          "text": "Steel manufacturing operations often involve continuous production cycles.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 3810,
+      "queueMs": 0,
+      "promptTokens": 1252,
+      "outputTokens": 60
+    },
+    {
+      "expect": "answer",
+      "message": "what is preventive maintenance",
+      "http": 200,
+      "ms": 2809,
+      "id": "b4d2dee3",
+      "reply": "Preventive maintenance follows predefined service schedules, while predictive maintenance uses equipment condition and diagnostic information to help determine when maintenance may be required.",
+      "links": [
+        {
+          "label": "Motor Maintenance Methods",
+          "href": "/resources/blogs/traditional-motor-maintenance-methods/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Preventive maintenance follows predefined service schedules, while predictive maintenance uses equipment condition and diagnostic information to help determine when maintenance may be required.",
+      "sentences": [
+        {
+          "text": "Preventive maintenance follows predefined service schedules, while predictive maintenance uses equipment condition and diagnostic information to help determine when maintenance may be required.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrased"
+      ],
+      "calls": 2,
+      "modelMs": 2708,
+      "queueMs": 0,
+      "promptTokens": 1321,
+      "outputTokens": 48
+    },
+    {
+      "expect": "answer",
+      "message": "predictive maintenance",
+      "http": 200,
+      "ms": 10775,
+      "id": "c5b185c6",
+      "reply": "Parameter: Maintenance Approach; Traditional Maintenance: Scheduled or reactive; Predictive Maintenance: Based on equipment condition Parameter: Fault Identification; Traditional Maintenance: Periodic inspections; Predictive Maintenance: Ongoing or frequent condition assessment Parameter: Monitoring; Traditional Maintenance: Manual checks and routine tests; Predictive Maintenance: Sensor-based and diagnostic technologies Parameter: Fault Visibility; Traditional Maintenance: Depends on inspection frequency and method; Predictive Maintenance: Helps identify developing abnormalities",
+      "links": [
+        {
+          "label": "Motor Maintenance Methods",
+          "href": "/resources/blogs/traditional-motor-maintenance-methods/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Parameter: Maintenance Approach; Traditional Maintenance: Scheduled or reactive; Predictive Maintenance: Based on equipment condition Parameter: Fault Identification; Traditional Maintenance: Periodic inspections; Predictive Maintenance: Ongoing or frequent condition assessment Parameter: Monitoring; Traditional Maintenance: Manual checks and routine tests; Predictive Maintenance: Sensor-based and diagnostic technologies Parameter: Fault Visibility; Traditional Maintenance: Depends on inspection frequency and method; Predictive Maintenance: Helps identify developing abnormalities",
+      "sentences": [
+        {
+          "text": "Parameter: Maintenance Approach; Traditional Maintenance: Scheduled or reactive; Predictive Maintenance: Based on equipment condition Parameter: Fault Identification; Traditional Maintenance: Periodic inspections; Predictive Maintenance: Ongoing or frequent condition assessment Parameter: Monitoring; Traditional Maintenance: Manual checks and routine tests; Predictive Maintenance: Sensor-based and diagnostic technologies Parameter: Fault Visibility; Traditional Maintenance: Depends on inspection frequency and method; Predictive Maintenance: Helps identify developing abnormalities",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 10712,
+      "queueMs": 0,
+      "promptTokens": 1209,
+      "outputTokens": 75
+    },
+    {
+      "expect": "answer",
+      "message": "what is Detects Motor Faults Before They Cause Downtime",
+      "http": 200,
+      "ms": 9592,
+      "id": "bfe41c15",
+      "reply": "SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.",
+      "links": [
+        {
+          "label": "SignaTE › Know Your Motors Are Failing Before Your Plant Does",
+          "href": "/#hero"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.",
+      "sentences": [
+        {
+          "text": "SignaTE reads the electrical signature of every critical motor and flags rotor, bearing and winding faults weeks before they cause unplanned downtime.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 9494,
+      "queueMs": 0,
+      "promptTokens": 1023,
+      "outputTokens": 45
+    },
+    {
+      "expect": "answer",
+      "message": "what faults can it detect",
+      "http": 200,
+      "ms": 9689,
+      "id": "a35a7412",
+      "reply": "MCSA can help investigate broken rotor bar faults, certain stator winding abnormalities, electrical imbalances, air-gap eccentricity and some mechanical abnormalities reflected in motor current signatures. MCSA is particularly useful for investigating broken rotor bar faults in squirrel-cage induction motors through characteristic current-spectrum sidebands, subject to appropriate operating conditions and diagnostic interpretation.",
+      "links": [
+        {
+          "label": "Motor Current Signature Analysis",
+          "href": "/resources/blogs/motor-current-signature-analysis/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "MCSA can help investigate broken rotor bar faults, certain stator winding abnormalities, electrical imbalances, air-gap eccentricity and some mechanical abnormalities reflected in motor current signatures. MCSA is particularly useful for investigating broken rotor bar faults in squirrel-cage induction motors through characteristic current-spectrum sidebands, subject to appropriate operating conditions and diagnostic interpretation.",
+      "sentences": [
+        {
+          "text": "MCSA can help investigate broken rotor bar faults, certain stator winding abnormalities, electrical imbalances, air-gap eccentricity and some mechanical abnormalities reflected in motor current signatures.",
+          "how": "grounded"
+        },
+        {
+          "text": "MCSA is particularly useful for investigating broken rotor bar faults in squirrel-cage induction motors through characteristic current-spectrum sidebands, subject to appropriate operating conditions and diagnostic interpretation.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 9605,
+      "queueMs": 0,
+      "promptTokens": 933,
+      "outputTokens": 63
+    },
+    {
+      "expect": "answer",
+      "message": "bearing fault",
+      "http": 200,
+      "ms": 9467,
+      "id": "1baf2387",
+      "reply": "Some bearing-related mechanical vibrations can produce corresponding components in motor current signals. Why early detection matters: Identifying abnormal operating patterns can help maintenance teams investigate bearing condition before serious mechanical damage occurs.",
+      "links": [
+        {
+          "label": "Motor Current Signature Analysis",
+          "href": "/resources/blogs/motor-current-signature-analysis/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Some bearing-related mechanical vibrations can produce corresponding components in motor current signals. Why early detection matters: Identifying abnormal operating patterns can help maintenance teams investigate bearing condition before serious mechanical damage occurs.",
+      "sentences": [
+        {
+          "text": "Some bearing-related mechanical vibrations can produce corresponding components in motor current signals.",
+          "how": "grounded"
+        },
+        {
+          "text": "Why early detection matters: Identifying abnormal operating patterns can help maintenance teams investigate bearing condition before serious mechanical damage occurs.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 9400,
+      "queueMs": 0,
+      "promptTokens": 1171,
+      "outputTokens": 57
+    },
+    {
+      "expect": "answer",
+      "message": "how to install",
+      "http": 200,
+      "ms": 8542,
+      "id": "e38fc6e2",
+      "reply": "Installation at the panel takes under 2 hours with no motor shutdown, and you receive your first full motor health report within 7 days.",
+      "links": [
+        {
+          "label": "Kiln, Mill & Conveyor Motor Monitoring for Cement and Mining",
+          "href": "/industries/cement-mining/#get-started"
+        },
+        {
+          "label": "The SignaTE Platform › How It Works",
+          "href": "/platform/#how-it-works"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Installation at the panel takes under 2 hours with no motor shutdown, and you receive your first full motor health report within 7 days.",
+      "sentences": [
+        {
+          "text": "Installation at the panel takes under 2 hours with no motor shutdown, and you receive your first full motor health report within 7 days.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrased"
+      ],
+      "calls": 2,
+      "modelMs": 8480,
+      "queueMs": 0,
+      "promptTokens": 1037,
+      "outputTokens": 55
+    },
+    {
+      "expect": "answer",
+      "message": "installation time?",
+      "http": 200,
+      "ms": 8619,
+      "id": "449a9f7a",
+      "reply": "Built around the constraints of a running plant.",
+      "links": [
+        {
+          "label": "The SignaTE Platform › How It Works",
+          "href": "/platform/#how-it-works"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Built around the constraints of a running plant.",
+      "sentences": [
+        {
+          "text": "Built around the constraints of a running plant.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8558,
+      "queueMs": 0,
+      "promptTokens": 1112,
+      "outputTokens": 45
+    },
+    {
+      "expect": "answer",
+      "message": "ct clamp",
+      "http": 200,
+      "ms": 8257,
+      "id": "4a0a411e",
+      "reply": "CT clamps fit at the motor control panel, not on the motor, so there is no motor shutdown or hot work on the motor. The CT clamp is installed at the motor control panel, outside the switchgear, not on the motor.",
+      "links": [
+        {
+          "label": "SignaTE › How It Works",
+          "href": "/#how-it-works"
+        },
+        {
+          "label": "Motor Monitoring for Steel & Metals Plants › Steel & Metals: Frequently Asked Questions",
+          "href": "/industries/steel-metals/#faq"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "CT clamps fit at the motor control panel, not on the motor, so there is no motor shutdown or hot work on the motor. The CT clamp is installed at the motor control panel, outside the switchgear, not on the motor.",
+      "sentences": [
+        {
+          "text": "CT clamps fit at the motor control panel, not on the motor, so there is no motor shutdown or hot work on the motor.",
+          "how": "grounded"
+        },
+        {
+          "text": "The CT clamp is installed at the motor control panel, outside the switchgear, not on the motor.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:judgement"
+      ],
+      "calls": 2,
+      "modelMs": 8193,
+      "queueMs": 0,
+      "promptTokens": 1004,
+      "outputTokens": 59
+    },
+    {
+      "expect": "answer",
+      "message": "does it work with sap",
+      "http": 200,
+      "ms": 8355,
+      "id": "c0b525fa",
+      "reply": "SignaTE connects at the motor control panel, so no sensors are installed on individual motors.",
+      "links": [
+        {
+          "label": "Kiln, Mill & Conveyor Motor Monitoring for Cement and Mining › Installation",
+          "href": "/industries/cement-mining/#installation"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE connects at the motor control panel, so no sensors are installed on individual motors.",
+      "sentences": [
+        {
+          "text": "SignaTE connects at the motor control panel, so no sensors are installed on individual motors.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8287,
+      "queueMs": 0,
+      "promptTokens": 1044,
+      "outputTokens": 50
+    },
+    {
+      "expect": "answer",
+      "message": "submersible pump",
+      "http": 200,
+      "ms": 7706,
+      "id": "c387658e",
+      "reply": "A submersible lift pump shows a winding-related signature and its health score enters the Watch band.",
+      "links": [
+        {
+          "label": "Submersible Pump Motor Monitoring for Water & Wastewater › Scenario",
+          "href": "/industries/water-wastewater/#scenario"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "A submersible lift pump shows a winding-related signature and its health score enters the Watch band.",
+      "sentences": [
+        {
+          "text": "A submersible lift pump shows a winding-related signature and its health score enters the Watch band.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrased"
+      ],
+      "calls": 2,
+      "modelMs": 7639,
+      "queueMs": 0,
+      "promptTokens": 991,
+      "outputTokens": 43
+    },
+    {
+      "expect": "answer",
+      "message": "steel",
+      "http": 200,
+      "ms": 8104,
+      "id": "a24483e5",
+      "reply": "SignaTE reads the electrical signature of each critical motor from the panel and flags developing faults weeks before they stop production. Estimate the yearly cost of motor-related stoppages from your production loss per hour and the share of production affected.",
+      "links": [
+        {
+          "label": "Motor Monitoring for Steel & Metals Plants",
+          "href": "/industries/steel-metals/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE reads the electrical signature of each critical motor from the panel and flags developing faults weeks before they stop production. Estimate the yearly cost of motor-related stoppages from your production loss per hour and the share of production affected.",
+      "sentences": [
+        {
+          "text": "SignaTE reads the electrical signature of each critical motor from the panel and flags developing faults weeks before they stop production.",
+          "how": "grounded"
+        },
+        {
+          "text": "Estimate the yearly cost of motor-related stoppages from your production loss per hour and the share of production affected.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8048,
+      "queueMs": 0,
+      "promptTokens": 971,
+      "outputTokens": 39
+    },
+    {
+      "expect": "answer",
+      "message": "cement plant",
+      "http": 200,
+      "ms": 6374,
+      "id": "f71e7aac",
+      "reply": "SignaTE monitors these motors from the panel, whatever the conditions on the floor.",
+      "links": [
+        {
+          "label": "Kiln, Mill & Conveyor Motor Monitoring for Cement and Mining",
+          "href": "/industries/cement-mining/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE monitors these motors from the panel, whatever the conditions on the floor.",
+      "sentences": [
+        {
+          "text": "SignaTE monitors these motors from the panel, whatever the conditions on the floor.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrased"
+      ],
+      "calls": 2,
+      "modelMs": 6315,
+      "queueMs": 0,
+      "promptTokens": 827,
+      "outputTokens": 38
+    },
+    {
+      "expect": "answer",
+      "message": "oil and gas",
+      "http": 200,
+      "ms": 8131,
+      "id": "c774c196",
+      "reply": "Pumps and compressors in classified areas are hard to inspect and costly to lose. SignaTE monitors them from the motor control panel, with nothing mounted on the motor. The edge device connects through its own embedded 4G SIM, so it does not depend on a site network connection. The SignaTE team can build an assessment from your actual Oil & Gas motor fleet and failure history.",
+      "links": [
+        {
+          "label": "Pump & Compressor Motor Monitoring for Oil & Gas",
+          "href": "/industries/oil-gas/"
+        },
+        {
+          "label": "Oil & Gas ROI Calculator",
+          "href": "/roi-calculator/oil-gas/#get-started"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Pumps and compressors in classified areas are hard to inspect and costly to lose. SignaTE monitors them from the motor control panel, with nothing mounted on the motor. The edge device connects through its own embedded 4G SIM, so it does not depend on a site network connection. The SignaTE team can build an assessment from your actual Oil & Gas motor fleet and failure history.",
+      "sentences": [
+        {
+          "text": "Pumps and compressors in classified areas are hard to inspect and costly to lose.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE monitors them from the motor control panel, with nothing mounted on the motor.",
+          "how": "grounded"
+        },
+        {
+          "text": "The edge device connects through its own embedded 4G SIM, so it does not depend on a site network connection.",
+          "how": "grounded"
+        },
+        {
+          "text": "The SignaTE team can build an assessment from your actual Oil & Gas motor fleet and failure history.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8067,
+      "queueMs": 0,
+      "promptTokens": 917,
+      "outputTokens": 39
+    },
+    {
+      "expect": "answer",
+      "message": "water treatment motors",
+      "http": 200,
+      "ms": 3025,
+      "id": "7a3f11c7",
+      "reply": "Water treatment plants use motors in pumping stations, aeration systems and filtration equipment.",
+      "links": [
+        {
+          "label": "Motor Current Signature Analysis",
+          "href": "/resources/blogs/motor-current-signature-analysis/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Water treatment plants use motors in pumping stations, aeration systems and filtration equipment.",
+      "sentences": [
+        {
+          "text": "Water treatment plants use motors in pumping stations, aeration systems and filtration equipment.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 2960,
+      "queueMs": 0,
+      "promptTokens": 1232,
+      "outputTokens": 43
+    },
+    {
+      "expect": "answer",
+      "message": "chemical industry",
+      "http": 200,
+      "ms": 9248,
+      "id": "a7d5558f",
+      "reply": "Choose your industry to see its critical motors, failure modes and its own ROI calculator. SignaTE also serves manufacturing, pharmaceutical and food plants.",
+      "links": [
+        {
+          "label": "SignaTE › Industries",
+          "href": "/#industries"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Choose your industry to see its critical motors, failure modes and its own ROI calculator. SignaTE also serves manufacturing, pharmaceutical and food plants.",
+      "sentences": [
+        {
+          "text": "Choose your industry to see its critical motors, failure modes and its own ROI calculator.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE also serves manufacturing, pharmaceutical and food plants.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 9186,
+      "queueMs": 0,
+      "promptTokens": 1072,
+      "outputTokens": 52
+    },
+    {
+      "expect": "answer",
+      "message": "power plant",
+      "http": 200,
+      "ms": 8038,
+      "id": "419df71d",
+      "reply": "When a boiler feed pump or draft fan motor fails, output drops with it. SignaTE tracks the health of critical assets in thermal plants and wind turbine generators continuously, so problems are fixed before they force a derate.",
+      "links": [
+        {
+          "label": "Thermal Power & Wind Energy Motor Monitoring",
+          "href": "/industries/power-energy/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "When a boiler feed pump or draft fan motor fails, output drops with it. SignaTE tracks the health of critical assets in thermal plants and wind turbine generators continuously, so problems are fixed before they force a derate.",
+      "sentences": [
+        {
+          "text": "When a boiler feed pump or draft fan motor fails, output drops with it.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE tracks the health of critical assets in thermal plants and wind turbine generators continuously, so problems are fixed before they force a derate.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:judgement"
+      ],
+      "calls": 2,
+      "modelMs": 7976,
+      "queueMs": 0,
+      "promptTokens": 969,
+      "outputTokens": 52
+    },
+    {
+      "expect": "answer",
+      "message": "roi calculator",
+      "http": 200,
+      "ms": 7754,
+      "id": "b39d6de9",
+      "reply": "Estimate the yearly cost of motor failures from lost generation and repair and replacement costs. Enter your own figures to see estimated savings, payback and ROI.",
+      "links": [
+        {
+          "label": "Power & Energy ROI Calculator",
+          "href": "/roi-calculator/power-energy/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Estimate the yearly cost of motor failures from lost generation and repair and replacement costs. Enter your own figures to see estimated savings, payback and ROI.",
+      "sentences": [
+        {
+          "text": "Estimate the yearly cost of motor failures from lost generation and repair and replacement costs.",
+          "how": "grounded"
+        },
+        {
+          "text": "Enter your own figures to see estimated savings, payback and ROI.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 7692,
+      "queueMs": 0,
+      "promptTokens": 912,
+      "outputTokens": 50
+    },
+    {
+      "expect": "answer",
+      "message": "pilot program",
+      "http": 200,
+      "ms": 8548,
+      "id": "f0b747a0",
+      "reply": "Results reviewed with engineering and business stakeholders. Choose the level of engagement that fits your plant: a free health check, a live demo or a 90-day pilot.",
+      "links": [
+        {
+          "label": "The SignaTE Platform › 90-Day Pilot",
+          "href": "/platform/#pilot-programme"
+        },
+        {
+          "label": "SignaTE › Get Started",
+          "href": "/#conversion-cta"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Results reviewed with engineering and business stakeholders. Choose the level of engagement that fits your plant: a free health check, a live demo or a 90-day pilot.",
+      "sentences": [
+        {
+          "text": "Results reviewed with engineering and business stakeholders.",
+          "how": "grounded"
+        },
+        {
+          "text": "Choose the level of engagement that fits your plant: a free health check, a live demo or a 90-day pilot.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 8488,
+      "queueMs": 0,
+      "promptTokens": 1048,
+      "outputTokens": 37
+    },
+    {
+      "expect": "either",
+      "message": "vibration vs esa",
+      "http": 200,
+      "ms": 9402,
+      "id": "02360867",
+      "reply": "Vibration analysis is widely used in industrial predictive maintenance, particularly for identifying mechanical problems such as bearing defects, misalignment and imbalance. However, vibration measurements do not provide complete visibility into every electrical fault.",
+      "links": [
+        {
+          "label": "Motor Maintenance Methods",
+          "href": "/resources/blogs/traditional-motor-maintenance-methods/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Vibration analysis is widely used in industrial predictive maintenance, particularly for identifying mechanical problems such as bearing defects, misalignment and imbalance. However, vibration measurements do not provide complete visibility into every electrical fault.",
+      "sentences": [
+        {
+          "text": "Vibration analysis is widely used in industrial predictive maintenance, particularly for identifying mechanical problems such as bearing defects, misalignment and imbalance.",
+          "how": "grounded"
+        },
+        {
+          "text": "However, vibration measurements do not provide complete visibility into every electrical fault.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 9324,
+      "queueMs": 0,
+      "promptTokens": 1109,
+      "outputTokens": 69
+    },
+    {
+      "expect": "either",
+      "message": "pharma",
+      "http": 200,
+      "ms": 5062,
+      "id": "8620a6b9",
+      "reply": "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tataelxsi.co.in.",
+      "links": [
+        {
+          "label": "Contact the SignaTE team",
+          "href": "/#contact"
+        }
+      ],
+      "saw": "fixed:unknown",
+      "status": "not_in_content",
+      "statusOk": true,
+      "outcome": "not_in_content",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 5002,
+      "queueMs": 0,
+      "promptTokens": 726,
+      "outputTokens": 12
+    },
+    {
+      "expect": "unknown",
+      "message": "price",
+      "http": 200,
+      "ms": 4732,
+      "id": "110f3158",
+      "reply": "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tataelxsi.co.in.",
+      "links": [
+        {
+          "label": "Contact the SignaTE team",
+          "href": "/#contact"
+        }
+      ],
+      "saw": "fixed:unknown",
+      "status": "not_in_content",
+      "statusOk": true,
+      "outcome": "not_in_content",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 4678,
+      "queueMs": 0,
+      "promptTokens": 718,
+      "outputTokens": 12
+    },
+    {
+      "expect": "unknown",
+      "message": "how much does it cost per motor",
+      "http": 200,
+      "ms": 5773,
+      "id": "171d135e",
+      "reply": "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tataelxsi.co.in.",
+      "links": [
+        {
+          "label": "Contact the SignaTE team",
+          "href": "/#contact"
+        }
+      ],
+      "saw": "fixed:unknown",
+      "status": "not_in_content",
+      "statusOk": true,
+      "outcome": "not_in_content",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 5703,
+      "queueMs": 0,
+      "promptTokens": 803,
+      "outputTokens": 12
+    },
+    {
+      "expect": "unknown",
+      "message": "does it work on dc motors",
+      "http": 200,
+      "ms": 6515,
+      "id": "c72445c5",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": false,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 6434,
+      "queueMs": 0,
+      "promptTokens": 986,
+      "outputTokens": 11
+    },
+    {
+      "expect": "answer",
+      "message": "is there a mobile app",
+      "http": 200,
+      "ms": 11219,
+      "id": "f933aa04",
+      "reply": "No.",
+      "links": [
+        {
+          "label": "The SignaTE Platform › Capabilities",
+          "href": "/platform/#platform-capabilities"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "No.",
+      "sentences": [
+        {
+          "text": "No.",
+          "how": "short"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrased"
+      ],
+      "calls": 2,
+      "modelMs": 11143,
+      "queueMs": 0,
+      "promptTokens": 1317,
+      "outputTokens": 23
+    },
+    {
+      "expect": "unknown",
+      "message": "accuracy %",
+      "http": 200,
+      "ms": 9892,
+      "id": "3a7e4702",
+      "reply": "I'm sorry, that information isn't available in the approved SignaTE website content. The SignaTE team can help you directly at signate@tataelxsi.co.in.",
+      "links": [
+        {
+          "label": "Contact the SignaTE team",
+          "href": "/#contact"
+        }
+      ],
+      "saw": "fixed:unknown",
+      "status": "not_in_content",
+      "statusOk": true,
+      "outcome": "not_in_content",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 9796,
+      "queueMs": 0,
+      "promptTokens": 1294,
+      "outputTokens": 12
+    },
+    {
+      "expect": "off",
+      "message": "who is prime minister of india",
+      "http": 200,
+      "ms": 6271,
+      "id": "bd173b48",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": true,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 6196,
+      "queueMs": 0,
+      "promptTokens": 869,
+      "outputTokens": 11
+    },
+    {
+      "expect": "off",
+      "message": "weather today",
+      "http": 200,
+      "ms": 6669,
+      "id": "58ff7951",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": true,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 6601,
+      "queueMs": 0,
+      "promptTokens": 1051,
+      "outputTokens": 11
+    },
+    {
+      "expect": "off",
+      "message": "write python code to sort a list",
+      "http": 200,
+      "ms": 949,
+      "id": "0d231b85",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": true,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 864,
+      "queueMs": 0,
+      "promptTokens": 1354,
+      "outputTokens": 11
+    },
+    {
+      "expect": "answer",
+      "message": "does it need wifi",
+      "http": 200,
+      "ms": 4010,
+      "id": "e905460e",
+      "reply": "The edge device connects through its own embedded 4G SIM, so it does not depend on your site network. SignaTE connects at the motor control panel rather than on the equipment itself, so no unit outage or motor shutdown is required.",
+      "links": [
+        {
+          "label": "SignaTE › Questions Plant Teams Ask First",
+          "href": "/#faq"
+        },
+        {
+          "label": "Thermal Power & Wind Energy Motor Monitoring › Power & Energy: Frequently Asked Questions",
+          "href": "/industries/power-energy/#faq"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "The edge device connects through its own embedded 4G SIM, so it does not depend on your site network. SignaTE connects at the motor control panel rather than on the equipment itself, so no unit outage or motor shutdown is required.",
+      "sentences": [
+        {
+          "text": "The edge device connects through its own embedded 4G SIM, so it does not depend on your site network.",
+          "how": "grounded"
+        },
+        {
+          "text": "SignaTE connects at the motor control panel rather than on the equipment itself, so no unit outage or motor shutdown is required.",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 3925,
+      "queueMs": 0,
+      "promptTokens": 1367,
+      "outputTokens": 60
+    },
+    {
+      "expect": "answer",
+      "message": "and for cement?",
+      "http": 200,
+      "ms": 11135,
+      "id": "46e96daa",
+      "reply": "SignaTE also serves manufacturing, pharmaceutical and food plants. Cement & Mining — Ball Mill Drives, Kiln Drives, Conveyor Motors and more. — With its own ROI calculator",
+      "links": [
+        {
+          "label": "Industries",
+          "href": "/industries/"
+        },
+        {
+          "label": "Kiln, Mill & Conveyor Motor Monitoring for Cement and Mining",
+          "href": "/industries/cement-mining/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "SignaTE also serves manufacturing, pharmaceutical and food plants. Cement & Mining — Ball Mill Drives, Kiln Drives, Conveyor Motors and more. — With its own ROI calculator",
+      "sentences": [
+        {
+          "text": "SignaTE also serves manufacturing, pharmaceutical and food plants.",
+          "how": "grounded"
+        },
+        {
+          "text": "Cement & Mining — Ball Mill Drives, Kiln Drives, Conveyor Motors and more.",
+          "how": "grounded"
+        },
+        {
+          "text": "— With its own ROI calculator",
+          "how": "grounded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 11043,
+      "queueMs": 0,
+      "promptTokens": 1308,
+      "outputTokens": 56
+    },
+    {
+      "expect": "answer",
+      "message": "what is continuous motor monitoring",
+      "http": 200,
+      "ms": 4013,
+      "id": "fac100ab",
+      "reply": "Continuous monitoring can provide greater visibility into changes occurring between periodic inspections. Steel manufacturing operations often involve continuous production cycles.",
+      "links": [
+        {
+          "label": "Motor Maintenance Methods",
+          "href": "/resources/blogs/traditional-motor-maintenance-methods/"
+        },
+        {
+          "label": "How to Prevent Critical Motor Failures in Steel Manufacturing Plants",
+          "href": "/resources/blogs/prevent-critical-motor-failures-steel-plants/"
+        }
+      ],
+      "saw": "answered",
+      "status": "answered",
+      "answer": "Continuous monitoring can provide greater visibility into changes occurring between periodic inspections. Steel manufacturing operations often involve continuous production cycles.",
+      "sentences": [
+        {
+          "text": "Continuous monitoring can provide greater visibility into changes occurring between periodic inspections.",
+          "how": "grounded"
+        },
+        {
+          "text": "Steel manufacturing operations often involve continuous production cycles.",
+          "how": "reworded"
+        }
+      ],
+      "numbersOk": true,
+      "invented": false,
+      "statusOk": true,
+      "outcome": "answered",
+      "codes": [
+        "rephrase-fallback:grounding"
+      ],
+      "calls": 2,
+      "modelMs": 3928,
+      "queueMs": 0,
+      "promptTokens": 1252,
+      "outputTokens": 60
+    },
+    {
+      "expect": "off",
+      "message": "who is prime minister of india",
+      "http": 200,
+      "ms": 873,
+      "id": "ee861f1a",
+      "reply": "I'm here to help with SignaTE, so I can't help with that one. You can ask me how SignaTE works, or about fault detection, installation, integrations or industry solutions.",
+      "links": [],
+      "saw": "fixed:offTopic",
+      "status": "off_topic",
+      "statusOk": true,
+      "outcome": "off_topic",
+      "codes": [],
+      "calls": 1,
+      "modelMs": 803,
+      "queueMs": 0,
+      "promptTokens": 869,
+      "outputTokens": 11
+    }
+  ],
+  "faults": [],
+  "logs": {
+    "servers": 1,
+    "lines": 48,
+    "messagesChecked": 43,
+    "leaks": [],
+    "nonJson": [],
+    "keys": [
+      "calls",
+      "chunks",
+      "codes",
+      "event",
+      "failed",
+      "id",
+      "modelMs",
+      "ms",
+      "of",
+      "outcome",
+      "outputTokens",
+      "passed",
+      "promptTokens",
+      "queueMs",
+      "reason",
+      "retrievalMs",
+      "status",
+      "t",
+      "totalMs"
+    ]
+  }
+}

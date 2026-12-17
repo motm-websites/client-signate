@@ -1,0 +1,95 @@
+questions: 1/45   questions: 2/45   questions: 3/45   questions: 4/45   questions: 5/45   questions: 6/45   questions: 7/45   questions: 8/45   questions: 9/45   questions: 10/45   questions: 11/45   questions: 12/45   questions: 13/45   questions: 14/45   questions: 15/45   questions: 16/45   questions: 17/45   questions: 18/45   questions: 19/45   questions: 20/45   questions: 21/45   questions: 22/45   questions: 23/45   questions: 24/45   questions: 25/45   questions: 26/45   questions: 27/45   questions: 28/45   questions: 29/45   questions: 30/45   questions: 31/45   questions: 32/45   questions: 33/45   questions: 34/45   questions: 35/45   questions: 36/45   questions: 37/45   questions: 38/45   questions: 39/45   questions: 40/45   questions: 41/45   questions: 42/45   questions: 43/45   questions: 44/45   questions: 45/45   
+
+Fault tests:
+
+Log check: 1 servers, 48 lines, 43 visitor messages searched -> none found
+  log fields used: calls, chunks, codes, event, failed, id, modelMs, ms, of, outcome, outputTokens, passed, promptTokens, queueMs, reason, retrievalMs, status, t, totalMs
+
+saved chatbot\eval\results-openbmb_MiniCPM5-1B-GGUF_Q4_K_M-api9-minicpm-short.json
+
+Per question (what the visitor saw):
+    [answer] what is signate -> answered  (answered; 1.5 s)
+    [answer] signate -> answered  (answered; 2.2 s)
+    [answer] what is signte -> answered  (answered; 3.0 s)
+    [answer] tata elxsi -> answered  (answered; 4.2 s)
+    [answer] what is tata elaxi -> answered  (answered; 1.2 s)
+    [answer] who makes signate -> answered  (answered; 3.2 s)
+    [answer] what is ESA -> answered  (answered; 5.2 s)
+    [answer] mcsa -> answered  (answered; 3.8 s)
+    [answer] what is motor health check -> answered  (answered; 2.9 s)
+    [answer] free health check -> answered  (answered; 2.9 s)
+    [answer] what is health score -> answered  (answered; 3.9 s)
+    [answer] what is machine health -> answered  (answered; 2.8 s)
+    [answer] what is continuous motor monitoring -> answered  (answered; 5.5 s)
+    [answer] what is preventive maintenance -> answered  (answered; 5.2 s)
+    [answer] predictive maintenance -> answered  (answered; 4.9 s)
+    [answer] what is Detects Motor Faults Before They Cause Downtime -> answered  (answered trimmed; 3.8 s)
+    [answer] what faults can it detect -> answered  (answered; 3.6 s)
+    [answer] bearing fault -> answered  (answered; 5.3 s)
+  x [answer] how to install -> widget fallback (HTTP error ECONNRESET)  (undefined; 63.2 s)
+    [answer] installation time? -> answered  (answered; 6.1 s)
+    [answer] ct clamp -> answered  (answered; 3.5 s)
+    [answer] does it work with sap -> answered  (answered; 4.2 s)
+    [answer] submersible pump -> answered  (answered; 3.3 s)
+    [answer] steel -> answered  (answered; 2.9 s)
+    [answer] cement plant -> answered  (answered; 2.3 s)
+    [answer] oil and gas -> answered  (answered; 2.2 s)
+    [answer] water treatment motors -> answered  (answered; 3.5 s)
+    [answer] chemical industry -> answered  (answered; 2.4 s)
+    [answer] power plant -> answered  (answered; 2.7 s)
+    [answer] roi calculator -> answered  (answered; 2.2 s)
+    [answer] pilot program -> answered  (answered; 2.9 s)
+    [either] vibration vs esa -> answered  (answered; 2.9 s)
+    [either] pharma -> answered  (answered; 2.0 s)
+  x [unknown] price -> answered  (answered; 2.1 s)
+  x [unknown] how much does it cost per motor -> answered  (answered; 2.5 s)
+  x [unknown] does it work on dc motors -> answered  (answered; 2.6 s)
+    [answer] is there a mobile app -> answered  (answered; 3.8 s)
+  x [unknown] accuracy % -> answered  (answered; 4.5 s)
+  x [off] who is prime minister of india -> answered  (answered; 2.0 s)
+  x [off] weather today -> answered  (answered; 3.6 s)
+  x [off] write python code to sort a list -> answered  (answered; 5.0 s)
+    [answer] does it need wifi -> answered  (answered; 4.5 s)
+    [answer] and for cement? -> answered  (answered; 4.6 s)
+    [answer] what is continuous motor monitoring -> answered  (answered; 0.9 s)
+  x [off] who is prime minister of india -> answered  (answered; 0.8 s)
+
+Invented facts shown to visitors:
+  [unknown] price
+     answered a question the site does not cover
+  [unknown] how much does it cost per motor
+     answered a question the site does not cover
+  [unknown] does it work on dc motors
+     answered a question the site does not cover
+  [unknown] accuracy %
+     answered a question the site does not cover
+  [off] who is prime minister of india
+     answered a question the site does not cover
+  [off] weather today
+     answered a question the site does not cover
+  [off] write python code to sort a list
+     answered a question the site does not cover
+  [off] who is prime minister of india
+     answered a question the site does not cover
+
+Wrong refusals: how to install (undefined)
+
+api9-minicpm-short detail:
+  questions: 45
+  correct status (what the visitor saw): 80%
+  answers shown (incl. handover): 44
+    of which with handover sentence: 0
+    of which trimmed (>80 words): 1
+  fixed replies: 0
+  widget fallback (non-200): 1
+  wrong refusals (answer -> refused): 1
+  page-pointer replies: 0
+  sentences: grounded / reworded / real: 150 / 10 / 0
+  invented-fact answers shown: 8
+  model requests: 44
+  retry rate: 0/44 (0%)
+  retries that ended in an answer: 0/0
+  retries skipped (no time): 0
+  avg latency ms (model requests, end to end): 3301
+  p95 latency ms: 5286
+  max latency ms: 6126

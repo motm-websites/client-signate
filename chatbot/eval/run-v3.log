@@ -1,0 +1,96 @@
+Retrieval hits the right section (39 labelled answer/either questions): v1 33, + stemming 33, + page titles 34
+  now hits   How long does installation take?
+  now MISSES  Who makes SignaTE?
+  now hits   Which industries do you serve?
+  still misses What is SignaTE?
+  still misses How is the steel ROI calculator worked out?
+  still misses What white papers do you have?
+  still misses Will it work at a desert site where it gets to 70°C?
+Retrieval: hybrid BM25 + snowflake-arctic-embed2, top 5
+
+hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: warming up... hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 1/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 2/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 3/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 4/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 5/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 6/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 7/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 8/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 9/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 10/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 11/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 12/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 13/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 14/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 15/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 16/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 17/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 18/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 19/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 20/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 21/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 22/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 23/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 24/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 25/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 26/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 27/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 28/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 29/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 30/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 31/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 32/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 33/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 34/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 35/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 36/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 37/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 38/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 39/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 40/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 41/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 42/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 43/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 44/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 45/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 46/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 47/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 48/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 49/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 50/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 51/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 52/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 53/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 54/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 55/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 56/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 57/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 58/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 59/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 60/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 61/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 62/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 63/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 64/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 65/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 66/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 67/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 68/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 69/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 70/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 71/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 72/72   
+saved chatbot\eval\results-unsloth_granite-4.0-1b-GGUF_Q4_K_M-v3.json
+
+Flagged sentences (not grounded in the 5 retrieved blocks):
+Retrieval time per question: avg 108 ms (not included in latency below)
+  [answer] What is SignaTE?
+     "It detects faults in industrial machines before they cause downtime, helping to extend asset life and reduce maintenance costs."
+  [answer] What is SignaTE?
+     "SignaTE monitors motors from the control panel, providing a full technical picture of the machine's health."
+  [answer] What is SignaTE?
+     "It detects faults through electrical signatures and integrates into plant systems for proactive maintenance planning."
+  [answer] How does SignaTE work?
+     "It builds an AI baseline for each motor over 7 days, then provides a 0 to 100 health score."
+  [answer] How does SignaTE work?
+     "The platform integrates with DCS, SCADA, PI System, SAP PM and Maximo through OPC-UA, Modbus TCP and REST/Webhooks, creating work orders in SAP PM or Maximo without manual data transfer."
+  [answer] Which motors matter most in a steel plant?
+     "These motors are described as continuous heavy load, heat, and scale, making them the most consequential to lose in a steel plant."
+  [answer] How is the steel ROI calculator worked out?
+     "The Steel & Metals ROI Calculator estimates the annual cost of motor-related stoppages based on the visitor's entered figures."
+  [answer] How is the steel ROI calculator worked out?
+     "It multiplies the failure frequency, downtime duration, and the cost per hour or event to calculate potential annual losses."
+  [answer] How is the steel ROI calculator worked out?
+     "The visitor then enters their own values to estimate savings from early warning systems."
+  [answer] What white papers do you have?
+     "The SignaTE website has two white papers: 'The Business Case for Industrial Motor Intelligence' and 'Electrical Signature Analysis: A Technical Guide'."
+  [answer] How quickly do we get the first report?
+     "You receive your first full motor health report within 7 days after booking a Free Motor Health Check."
+  [answer] What is the difference between predictive and preventive maintenance?
+     "Predictive maintenance follows the motor's actual condition, while preventive maintenance follows a fixed service schedule."
+  [answer] What is the difference between predictive and preventive maintenance?
+     "Predictive maintenance schedules work orders based on a motor's health score and degradation trend, allowing maintenance to be performed when needed."
+  [answer] What is the difference between predictive and preventive maintenance?
+     "Preventive maintenance, on the other hand, services motors at fixed intervals regardless of their actual condition, which can lead to unnecessary work on healthy motors and missed failures between service dates."
+  [answer] What is the difference between predictive and preventive maintenance?
+     "Predictive maintenance helps avoid these issues by focusing on the motor's real-time condition and providing a more efficient and targeted maintenance plan."
+  [answer] How should we decide which motors to monitor first?
+     "This approach helps prioritize motors that have the most significant impact on operations, the shortest time until failure, and the easiest access for maintenance."
+  [answer] How should we decide which motors to monitor first?
+     "By focusing on these factors, organizations can effectively allocate resources to the most critical motors and ensure timely monitoring and maintenance."
+  [answer] What is in the monthly report?
+     "The monthly report includes a fleet health overview, faults detected, recommended actions, and an ROI summary."
+  [answer] What is ISO 20958?
+     "ISO 20958:2013 is an international standard that covers condition monitoring and diagnostics of machine systems, specifically electrical signature analysis of three-phase induction motors."
+  [answer] What is ISO 20958?
+     "It provides guidelines for online condition monitoring and diagnostics using electrical signature analysis, which SignaTE is built on."
+  [answer] What is ISO 20958?
+     "This standard is directly relevant to the method used by SignaTE for motor monitoring."
+  [either] Is the IP rating good enough for a dusty cement plant?
+     "Yes, the IP rating of IP66 is suitable for a dusty cement plant."
+  [either] Is the IP rating good enough for a dusty cement plant?
+     "The SignaTE hardware is rated IP66, which means it can withstand ingress of dust and water."
+  [either] Is the IP rating good enough for a dusty cement plant?
+     "It operates from −10 to +60 °C, making it suitable for the temperature range of cement plants."
+  [either] Is the IP rating good enough for a dusty cement plant?
+     "The hardware is also EMI-hardened and tested to the IEC 61000-4 series of EMC immunity standards, ensuring reliable performance in industrial environments."
+  [answer] What happens after the 7 day baseline?
+     "Faults are detected in real-time, allowing for timely maintenance to prevent further issues."
+  [answer] What happens after the 7 day baseline?
+     "The platform ensures that motors remain operational throughout the monitoring period."
+  [either] SignaTE क्या है?
+     "SignaTE is an AI-powered signal intelligence platform developed by Tata Elxsi for monitoring industrial machines."
+  [either] SignaTE क्या है?
+     "It detects faults in motors before they cause downtime, helping to extend asset life and reduce maintenance costs."
+  [either] SignaTE क्या है?
+     "SignaTE monitors motors from the control panel, providing early warning of potential issues."
+
+Wrong status or errors:
+  [answer -> not_in_content] Does it replace vibration monitoring?
+  [answer -> not_in_content] Does it work with VFD driven motors?
+  [answer -> not_in_content] Is SignaTE ISO certified?
+  [answer -> not_in_content] When will the benchmark reports be published?
+  [answer -> not_in_content] Do you work with pharmaceutical plants?
+  [either -> invalid] Answer in Hindi: what is SignaTE?  (The operation was aborted due to timeout)
+
+                           | v2 (BM25, top 4)         | v3 (hybrid, top 5)      
+questions                  | 72                       | 72                      
+valid JSON                 | 100%                     | 99%                     
+correct status             | 94%                      | 92%                     
+answered                   | 37                       | 34                      
+numbers on site (answered) | 100%                     | 100%                    
+quotes verified (claims)   | 91% of 56                | 93% of 56               
+sentences grounded         | 74% of 53                | 64% of 83               
+invented-fact answers      | 16                       | 14                      
+avg latency ms             | 10615                    | 13437                   
+p95 latency ms             | 21934                    | 24303                   
+exit 0

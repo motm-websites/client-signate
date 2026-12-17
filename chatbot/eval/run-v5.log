@@ -1,0 +1,65 @@
+Retrieval hits the right section (39 labelled answer/either questions): v1 33, + stemming 33, + page titles 34
+  now hits   How long does installation take?
+  now MISSES  Who makes SignaTE?
+  now hits   Which industries do you serve?
+  still misses What is SignaTE?
+  still misses How is the steel ROI calculator worked out?
+  still misses What white papers do you have?
+  still misses Will it work at a desert site where it gets to 70°C?
+Retrieval: hybrid BM25 + snowflake-arctic-embed2, top 5
+
+hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: warming up... hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 1/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 2/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 3/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 4/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 5/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 6/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 7/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 8/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 9/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 10/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 11/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 12/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 13/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 14/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 15/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 16/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 17/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 18/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 19/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 20/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 21/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 22/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 23/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 24/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 25/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 26/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 27/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 28/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 29/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 30/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 31/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 32/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 33/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 34/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 35/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 36/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 37/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 38/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 39/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 40/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 41/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 42/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 43/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 44/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 45/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 46/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 47/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 48/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 49/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 50/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 51/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 52/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 53/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 54/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 55/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 56/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 57/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 58/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 59/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 60/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 61/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 62/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 63/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 64/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 65/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 66/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 67/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 68/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 69/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 70/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 71/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 72/72   
+saved chatbot\eval\results-unsloth_granite-4.0-1b-GGUF_Q4_K_M-v5.json
+Retrieval time per question: avg 91 ms (not included in latency below)
+Server-written language fallback (no model call): SignaTE क्या है?
+
+REAL additions (not backed by the retrieved blocks or the site):
+  [answer] How should we decide which motors to monitor first?
+     "To prioritize motors for monitoring, consider their impact on operations, how quickly failures occur, and how easily they can be accessed for maintenance."
+     why: best site block has only 58% of its key words
+  [either] How many motors can the 90 day pilot cover?
+     "The 90-Day Pilot can cover a larger set of motors, typically up to 10-20 critical motors depending on the plant's requirements."
+     why: number not on site
+  [either] How many motors can the 90 day pilot cover?
+     "It is designed to provide comprehensive motor health monitoring across a broader range of motors compared to the Free Motor Health Check."
+     why: best site block has only 50% of its key words
+  [unknown] Which customers use SignaTE?: answered a question the site does not cover
+
+Sentences removed by the judgement filter:
+  [answer] What is SignaTE?  ("helping", nothing left: fixed reply)
+     "SignaTE is an AI-powered motor monitoring product of Tata Elxsi designed to detect faults in industrial machines before they cause downtime, helping to extend asset life and reduce maintenance costs."
+  [answer] What is the difference between predictive and preventive maintenance?  ("reducing")
+     "Predictive maintenance also catches failures earlier, reducing unplanned downtime and emergency repairs."
+  [answer] How should we decide which motors to monitor first?  ("helps")
+     "This approach helps focus resources on the most critical motors first, optimizing monitoring efforts and reducing downtime risk."
+  [either] Is the IP rating good enough for a dusty cement plant?  ("suitable", nothing left: fixed reply)
+     "Yes, the SignaTE hardware is rated IP66, which means it can withstand high levels of dust and is suitable for environments with temperatures ranging from -10 to +60 °C."
+  [either] Is the IP rating good enough for a dusty cement plant?  ("ideal", nothing left: fixed reply)
+     "This makes it ideal for use in dusty cement plants."
+
+Wrong refusals (should have been answered):
+  What is SignaTE?  (filtered to nothing)
+  Does it replace vibration monitoring?
+  Does it work with VFD driven motors?
+  Is SignaTE ISO certified?
+  When will the benchmark reports be published?
+  Do you work with pharmaceutical plants?
+
+Other wrong statuses or errors:
+  [unknown -> answered] Which customers use SignaTE?
+  [either -> invalid] Answer in Hindi: what is SignaTE?
+
+                                      | v2 (BM25, top 4)         | v4 (rules, 60 words)     | v5 (no 5a + filter)     
+questions                             | 72                       | 72                       | 72                      
+valid JSON                            | 100%                     | 100%                     | 99%                     
+correct status                        | 94%                      | 89%                      | 89%                     
+answered                              | 37                       | 30                       | 32                      
+avg words per answer                  | 26                       | 35                       | 35                      
+numbers on site (answered)            | 100%                     | 100%                     | 97%                     
+quotes verified (claims)              | 91% of 56                | 88% of 48                | 85% of 48               
+sentences: grounded / reworded / real | 39 / 13 / 1              | 43 / 11 / 4              | 49 / 13 / 3             
+wrong refusals (answer -> refused)    | 3                        | 8                        | 6                       
+real invented-fact answers            | 3                        | 4                        | 3                       
+avg latency ms                        | 10615                    | 12979                    | 13759                   
+p95 latency ms                        | 21934                    | 25577                    | 29264                   
+exit 0

@@ -1,0 +1,9 @@
+top k | hits  | still missed
+4     | 35/39 | What is SignaTE? | What white papers do you have? | What is in the monthly report? | Will it work at a desert site where it gets to 70°C?
+5     | 36/39 | What is SignaTE? | What white papers do you have? | What is in the monthly report?
+6     | 36/39 | What is SignaTE? | What white papers do you have? | What is in the monthly report?
+
+top k | context tokens avg (max) | added vs top 4, avg (max)
+4     | 580 (1224)               | +0 (+0)
+5     | 741 (1298)               | +161 (+866)
+6     | 900 (1716)               | +320 (+1314)

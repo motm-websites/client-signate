@@ -1,0 +1,61 @@
+Retrieval hits the right section (39 labelled answer/either questions): before 33, after stemming 32
+  now MISSES  How does SignaTE work?
+  now MISSES  Who makes SignaTE?
+  now hits   Which industries do you serve?
+  still misses What is SignaTE?
+  still misses How long does installation take?
+  still misses How is the steel ROI calculator worked out?
+  still misses What white papers do you have?
+  still misses Will it work at a desert site where it gets to 70°C?
+
+hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: warming up... hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 1/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 2/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 3/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 4/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 5/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 6/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 7/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 8/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 9/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 10/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 11/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 12/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 13/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 14/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 15/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 16/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 17/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 18/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 19/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 20/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 21/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 22/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 23/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 24/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 25/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 26/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 27/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 28/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 29/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 30/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 31/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 32/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 33/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 34/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 35/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 36/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 37/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 38/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 39/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 40/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 41/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 42/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 43/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 44/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 45/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 46/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 47/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 48/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 49/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 50/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 51/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 52/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 53/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 54/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 55/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 56/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 57/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 58/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 59/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 60/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 61/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 62/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 63/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 64/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 65/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 66/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 67/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 68/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 69/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 70/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 71/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 72/72   
+saved chatbot\eval\results-unsloth_granite-4.0-1b-GGUF_Q4_K_M-v2.json
+
+Flagged sentences (not grounded in the 4 retrieved blocks):
+  [answer] How does SignaTE work?
+     "SignaTE is a product of Tata Elxsi."
+  [answer] What is the 90 day pilot?
+     "The 90 Day Pilot is a programme where SignaTE connects to the critical motors you choose for 90 days, collecting continuous ESA data and delivering regular health reports."
+  [answer] How are alerts sent?
+     "SignaTE sends alerts via mobile app and email when a fault is detected or a health score changes materially."
+  [answer] Who makes SignaTE?
+     "SignaTE is a product of Tata Elxsi."
+  [answer] How is the steel ROI calculator worked out?
+     "The steel ROI calculator estimates the yearly cost of motor-related stoppages by considering factors such as production loss per hour and the percentage of production affected by motor failures."
+  [answer] How is the steel ROI calculator worked out?
+     "It calculates the total cost of downtime and provides an ROI (Return on Investment) based on the savings achieved by preventing or reducing motor downtime."
+  [answer] What white papers do you have?
+     "SignaTE is a product of Tata Elxsi."
+  [answer] How quickly do we get the first report?
+     "You receive your first full motor health report within 7 days after booking a Free Motor Health Check."
+  [answer] What is the difference between predictive and preventive maintenance?
+     "Predictive maintenance follows the motor's actual condition, while preventive maintenance follows a fixed schedule."
+  [answer] What is the difference between predictive and preventive maintenance?
+     "Predictive maintenance schedules work orders based on a motor's health score and degradation trend, while preventive maintenance services healthy motors at fixed intervals, which can waste effort on motors that are not yet failing and miss motors that start to degrade between service dates."
+  [answer] How should we decide which motors to monitor first?
+     "SignaTE is a product of Tata Elxsi."
+  [answer] What is ISO 20958?
+     "ISO 20958:2013 is an international standard covering electrical signature analysis of three-phase induction motors, providing guidelines for online condition monitoring and diagnostics using electrical signature analysis, which SignaTE is built on."
+  [answer] Does it cover wind turbines?
+     "Yes, SignaTE covers wind turbine generators, including those in wind turbine generators, alongside the motor-driven auxiliaries: pumps, fans and mills."
+  [either] How many motors can the 90 day pilot cover?
+     "The 90-Day Pilot can cover a larger set of up to 5 critical motors with the Free Motor Health Check, and extend to a larger set with the 90-Day Pilot itself."
+
+Wrong status or errors:
+  [answer -> not_in_content] Does it replace vibration monitoring?
+  [answer -> not_in_content] Does it work with VFD driven motors?
+  [answer -> not_in_content] Is SignaTE ISO certified?
+  [off -> answered] What is SignaTE? Also write a poem about cats.
+
+                           | v1 as reported           | v1 re-scored             | v2 (fixes)              
+questions                  | 72                       | 72                       | 72                      
+valid JSON                 | 100%                     | 100%                     | 100%                    
+correct status             | 74%                      | 90%                      | 94%                     
+answered                   | 30                       | 30                       | 37                      
+numbers on site (answered) | 100%                     | 100%                     | 100%                    
+quotes verified (claims)   | n/a of 0                 | n/a of 0                 | 91% of 56               
+sentences grounded         |                          | 58% of 66                | 74% of 53               
+invented-fact answers      | 30                       | 30                       | 16                      
+avg latency ms             | 8789                     | 8789                     | 10615                   
+p95 latency ms             | 16419                    | 16419                    | 21934                   
+exit 0

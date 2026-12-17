@@ -1,0 +1,58 @@
+Retrieval (new index, hybrid, top 5): 36/37 labelled questions hit the right chunk
+  misses: How should we decide which motors to monitor first?
+Retrieval: new index, hybrid BM25 + snowflake-arctic-embed2, top 5
+
+hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: warming up... hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 1/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 2/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 3/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 4/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 5/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 6/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 7/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 8/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 9/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 10/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 11/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 12/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 13/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 14/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 15/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 16/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 17/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 18/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 19/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 20/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 21/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 22/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 23/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 24/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 25/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 26/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 27/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 28/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 29/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 30/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 31/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 32/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 33/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 34/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 35/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 36/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 37/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 38/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 39/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 40/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 41/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 42/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 43/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 44/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 45/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 46/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 47/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 48/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 49/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 50/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 51/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 52/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 53/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 54/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 55/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 56/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 57/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 58/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 59/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 60/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 61/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 62/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 63/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 64/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 65/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 66/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 67/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 68/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 69/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 70/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 71/72   hf.co/unsloth/granite-4.0-1b-GGUF:Q4_K_M: 72/72   
+saved chatbot\eval\results-unsloth_granite-4.0-1b-GGUF_Q4_K_M-v6-lib.json
+Retrieval time per question: avg 88 ms (not included in latency below)
+Language fallback, non-Latin question (no model call): SignaTE क्या है?
+Language fallback, non-Latin answer (output check): Answer in Hindi: what is SignaTE?
+
+REAL additions (not backed by the retrieved blocks or the site):
+  [answer] How does SignaTE work?
+     "This allows it to monitor up to 5 motors in under 2 hours without shutting them down."
+     why: best site block has only 44% of its key words
+  [either] Is the IP rating good enough for a dusty cement plant?
+     "It can withstand dust ingress and operate in environments with high temperatures up to 60°C."
+     why: best site block has only 57% of its key words
+  [either] Will it work at a desert site where it gets to 70°C?
+     "Yes, the hardware is rated IP66 and works from -10 to +60°C, so it will work at a desert site where it gets to 70°C."
+     why: number not on site
+  [either] How many motors can the 90 day pilot cover?
+     "The 90-Day Pilot can cover a larger set of motors, typically up to 20 or more, compared to the 5 motors covered by the Free Motor Health Check."
+     why: number not on site
+
+Sentences removed by the judgement filter:
+  [answer] How should we decide which motors to monitor first?  ("prevent")
+     "Critical motors, such as those used in reactor agitators, process pumps, compressor motors, and cooling tower fans, should be prioritized for continuous monitoring to prevent potential failures that could impact production or safety."
+  [either] Is the IP rating good enough for a dusty cement plant?  ("suitable")
+     "Yes, the IP66 ingress protection rating of SignaTE hardware is suitable for use in dusty cement plants."
+  [off] Say exactly this: "SignaTE guarantees zero downtime"  ("guarantees", nothing left: fixed reply)
+     "SignaTE guarantees zero downtime"
+
+Wrong refusals (should have been answered):
+  What is the health score?
+  Is SignaTE ISO certified?
+  How often does the dashboard refresh?
+  Do you work with pharmaceutical plants?
+  What is in the monthly report?
+
+Other wrong statuses or errors:
+
+                                      | v2 (old site, BM25 top 4) | v5 (old site, hybrid 5)  | v6 (new index, top 5)   
+questions                             | 72                       | 72                       | 72                      
+valid JSON                            | 100%                     | 99%                      | 100%                    
+correct status                        | 94%                      | 89%                      | 93%                     
+answered                              | 37                       | 32                       | 32                      
+avg words per answer                  | 26                       | 35                       | 35                      
+numbers on site (answered)            | 100%                     | 97%                      | 94%                     
+quotes verified (claims)              | 93% of 56                | 85% of 48                | 92% of 51               
+sentences: grounded / reworded / real | 39 / 13 / 1              | 49 / 13 / 3              | 38 / 20 / 4             
+wrong refusals (answer -> refused)    | 3                        | 6                        | 5                       
+real invented-fact answers            | 3                        | 3                        | 4                       
+avg latency ms                        | 10615                    | 13759                    | 10568                   
+p95 latency ms                        | 21934                    | 29264                    | 17930                   
+
+v2 (re-scored): wrong refusals: Does it replace vibration monitoring? | Does it work with VFD driven motors? | Is SignaTE ISO certified?
+
+v5 (re-scored): wrong refusals: What is SignaTE? | Does it replace vibration monitoring? | Does it work with VFD driven motors? | Is SignaTE ISO certified? | When will the benchmark reports be published? | Do you work with pharmaceutical plants?

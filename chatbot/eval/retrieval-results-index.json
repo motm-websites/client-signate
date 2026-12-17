@@ -1,0 +1,247 @@
+{
+  "chunks": 191,
+  "rows": [
+    {
+      "q": "What is SignaTE?",
+      "bm25": 6,
+      "dense": 1,
+      "hybrid": 3
+    },
+    {
+      "q": "How does SignaTE work?",
+      "bm25": 2,
+      "dense": 8,
+      "hybrid": 3
+    },
+    {
+      "q": "Do I need to shut down my motors to install it?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "How long does installation take?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What faults can it detect?",
+      "bm25": 3,
+      "dense": 2,
+      "hybrid": 2
+    },
+    {
+      "q": "Does it replace vibration monitoring?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "Does it need our IT network?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What is the health score?",
+      "bm25": 3,
+      "dense": 8,
+      "hybrid": 5
+    },
+    {
+      "q": "What systems does it integrate with?",
+      "bm25": 1,
+      "dense": 3,
+      "hybrid": 1
+    },
+    {
+      "q": "Is it suitable for hazardous areas?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What temperature range can the hardware handle?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "Is SignaTE ISO certified?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What do I get in the free motor health check?",
+      "bm25": 2,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What is the 90 day pilot?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "How are alerts sent?",
+      "bm25": 4,
+      "dense": 9,
+      "hybrid": 5
+    },
+    {
+      "q": "Who makes SignaTE?",
+      "bm25": 12,
+      "dense": 2,
+      "hybrid": 2
+    },
+    {
+      "q": "How can I contact the team?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "Which industries do you serve?",
+      "bm25": 1,
+      "dense": 3,
+      "hybrid": 1
+    },
+    {
+      "q": "Which motors matter most in a steel plant?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "Can it monitor submersible pumps?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "How is the steel ROI calculator worked out?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "How quickly do we get the first report?",
+      "bm25": 2,
+      "dense": 2,
+      "hybrid": 2
+    },
+    {
+      "q": "How often does the dashboard refresh?",
+      "bm25": 1,
+      "dense": 17,
+      "hybrid": 4
+    },
+    {
+      "q": "What is ESA?",
+      "bm25": 2,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What is the difference between predictive and preventive maintenance?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "How should we decide which motors to monitor first?",
+      "bm25": 23,
+      "dense": 3,
+      "hybrid": 6
+    },
+    {
+      "q": "Do you work with pharmaceutical plants?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What is in the monthly report?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "Can alerts create work orders in SAP PM?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What is ISO 20958?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "Does it cover wind turbines?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "Is the IP rating good enough for a dusty cement plant?",
+      "bm25": 2,
+      "dense": 2,
+      "hybrid": 1
+    },
+    {
+      "q": "Will it work at a desert site where it gets to 70°C?",
+      "bm25": 3,
+      "dense": 2,
+      "hybrid": 1
+    },
+    {
+      "q": "Is it suitable for our food factory?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "How many motors can the 90 day pilot cover?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "What happens after the 7 day baseline?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    },
+    {
+      "q": "How many motors does it cover?",
+      "bm25": 1,
+      "dense": 1,
+      "hybrid": 1
+    }
+  ],
+  "sizes": [
+    {
+      "q": "What is SignaTE?",
+      "prompt": 1123,
+      "chunkEst": 823,
+      "chars": 5354
+    },
+    {
+      "q": "How long does installation take?",
+      "prompt": 1064,
+      "chunkEst": 634,
+      "chars": 4615
+    },
+    {
+      "q": "What is in the monthly report?",
+      "prompt": 904,
+      "chunkEst": 490,
+      "chars": 4036
+    }
+  ]
+}
